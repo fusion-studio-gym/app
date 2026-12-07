@@ -1,0 +1,171 @@
+{
+ "ok": true,
+ "generatedAt": "2026-12-07T12:00:00.000Z",
+ "docs": [
+  {
+   "id": "doc-sintetico",
+   "name": "99. Caso sintético Diciembre 2026",
+   "updated": "2026-12-07T12:00:00.000Z",
+   "url": "",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "SEMANA 1",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "7/12 - PRUEBA&nbsp;DE&#160;FORMATO"
+    },
+    {
+     "t": "p",
+     "text": "A) ENTRADA EN CALOR",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "10 Jumping Jacks",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "B) WODs – 19.30 HS",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "WOD EN PAREJAS - FOR TIME - ENTRE AMBAS PARTES HAY 2&#39; DE DESCANSO",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "PARTE 1 - FOR TIME (TC: 7’)",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "20/16/12/8/4 Cal Row",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "MAX Burpees (RONDA 1)",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "PARTE 2 – AMRAP 6’",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "10 Thrusters\u0007",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "30” Plank",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "SQUAT CLEAN",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "3 Squat Clean (RONDA 2)",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "TIME CAP 20’",
+     "bold": true
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Squat Clean",
+       "",
+       ""
+      ],
+      [
+       "",
+       "RONDA 1",
+       "RONDA 2"
+      ],
+      [
+       "Princ. mujeres",
+       "30",
+       "35"
+      ],
+      [
+       "Interm. mujeres",
+       "35",
+       "40"
+      ],
+      [
+       "Avanzados mujeres",
+       "40",
+       "45"
+      ],
+      [
+       "RX mujeres",
+       "45",
+       "50"
+      ],
+      [
+       "Princ. hombres",
+       "50",
+       "55"
+      ],
+      [
+       "Interm. hombres",
+       "55",
+       "60"
+      ],
+      [
+       "Avanzados hombres",
+       "60",
+       "65"
+      ],
+      [
+       "RX hombres",
+       "70",
+       "75"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "text": "nota rara sin formato &amp; con ampersand",
+     "bold": false
+    },
+    {
+     "t": "p",
+     "text": "WOD B – TEAM WOD – TABATA",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "Air Squats",
+     "level": 0
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "ESTACIÓN 1",
+       "ESTACIÓN 2"
+      ],
+      [
+       "10 Burpees\n5 Clean",
+       "20 Wall Ball\n10 Box Jump"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

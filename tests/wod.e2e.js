@@ -133,7 +133,11 @@ async function adminLogin(page,pw){
     await shot(page,'wod-07-preview-alumnos');
     await page.locator('.adm-main .wod-seg2 button:has-text("Admin y profes")').click();
     pv=await page.locator('.adm-main').innerText();
-    assert.ok(pv.includes('WARM UP')); assert.ok(pv.includes('Activación WOD A'));
+    assert.ok(pv.includes('WARM UP')); assert.ok((await page.locator('.adm-main .wb-warm .wb-grid .wb-gtitle:has-text("WOD A")').count())>=1,'activación WOD A | WOD B lado a lado');
+    // "Reportar problema de formato": baja un .json con los bloques crudos (formato de fixture) y lo que entendió el parser
+    const [dl]=await Promise.all([page.waitForEvent('download'),page.locator('.adm-main button:has-text("Reportar problema de formato")').click()]);
+    const rep=JSON.parse(fs.readFileSync(await dl.path(),'utf8'));
+    assert.ok(dl.suggestedFilename()==='wod-formato-2026-11-23.json' && rep.docs[0].blocks.length>100 && rep.parsed.length===3 && rep.reporte.semana==='2026-11-23');
     await page.evaluate(()=>wodDrivePublish('2026-11-23')); await page.waitForTimeout(300);
     assert.ok(/Publicar SEMANA 4/.test(dialogs[dialogs.length-1]) && !/registro/.test(dialogs[dialogs.length-1]));
     await page.evaluate(()=>{ wodDrive.sel=null; return wodDrivePublish('2026-11-16'); }); await page.waitForTimeout(300);

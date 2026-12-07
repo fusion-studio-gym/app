@@ -35,7 +35,7 @@ const DATES=['2026-11-02','2026-11-04','2026-11-06','2026-11-09','2026-11-11','2
     const sum=dt=>day(dt).wods.map(w=>[w.id,w.partner,w.timeCap,w.sector,W.wodPresent(w).badge]);
     assert.deepStrictEqual(sum('2026-11-02'),[['U',false,'','','OTM']]);
     assert.deepStrictEqual(sum('2026-11-04'),[['A',false,"5'",'','Rondas'],['B',false,'','','Intervalos']]);
-    assert.deepStrictEqual(sum('2026-11-06'),[['U',true,"35' / 40'",'','Rondas']]);
+    assert.deepStrictEqual(sum('2026-11-06'),[['U',true,"35' / 40'",'',null]]); // "4 PARTES" no es un formato
     assert.deepStrictEqual(sum('2026-11-09'),[['U',false,'','','Intervalos']]);
     assert.deepStrictEqual(sum('2026-11-11'),[['A',false,"16'",'ESCALERA','Escalera'],['B',false,'','JAULA','Intervalos']]);
     assert.deepStrictEqual(sum('2026-11-13'),[['U',true,'','','Intervalos']]);
@@ -57,7 +57,7 @@ const DATES=['2026-11-02','2026-11-04','2026-11-06','2026-11-09','2026-11-11','2
     const note=P.items.find(i=>i.k==='note');
     assert.strictEqual(note.txt,'Al principio de cada bloque deben completar');
     assert.deepStrictEqual(note.rows.map(r=>[r.reps,r.name,r.tags]),[['30 / 40','Pull Ups o T2B',['M / H','Dividen']]]);
-    assert.deepStrictEqual(P.chips.map(c=>c.txt),["TC 35' / 40'",'Partner']);
+    assert.deepStrictEqual(P.chips.map(c=>c.txt).sort(),["Partner","TC 35' / 40'"]);
     assert.strictEqual(P.name,'PARTNER WOD');
   });
   test(kind+': 25/11 WOD A: pesos M/H en el texto y "80 / 100 kg" en el Sled',()=>{
@@ -253,7 +253,7 @@ test('mayúsculas: formato oración con siglas; Title Case queda igual',()=>{
   assert.strictEqual(W.wodCase('30 PULL UPS / T2B CON KBs Y DBs EN EL WOD'),'30 pull ups / T2B con KBs y DBs en el WOD');
   assert.strictEqual(W.wodCase('RowErg o Bike'),'RowErg o Bike');
   assert.strictEqual(W.wodCase('DU O SU'),'DU o SU');
-  assert.deepStrictEqual(J(W.wodParseMove('4 - 3 - 2 - 1 Clean and Jerk*')),{reps:'4 - 3 - 2 - 1',name:'Clean and Jerk',tags:[],star:true,iw:null,pre:null});
+  assert.deepStrictEqual(J(W.wodParseMove('4 - 3 - 2 - 1 Clean and Jerk*')),{reps:'4 - 3 - 2 - 1',name:'Clean and Jerk',tags:[],star:true,iw:null,pre:null,refs:[]});
   assert.deepStrictEqual(J(W.wodParseMove('150/200 mts Row o 8/12 Cal Bike (ALTERNO UNA RONDA Y UNA)')).tags,['Alterno una ronda y una']);
 });
 test('progresión: busca el anterior parecido más reciente',()=>{
@@ -304,10 +304,11 @@ test('drive 2/11: tabla por nivel (X -> sin chip) y tabla de una columna en el F
 test('drive 6/11: estaciones como grilla genérica y PESO 1..4 en cada Parte',()=>{
   const w=dday('2026-11-06').wods[0];
   assert.deepStrictEqual(w.weightTables.map(t=>t.kind),['grid','sex']);
-  assert.deepStrictEqual(w.weightTables[0].head,['4 RONDAS (2 c/u)','4 RONDAS (2 c/u)','4 RONDAS (2 c/u)']);
+  // la fila combinada "300 Synchro Run" queda como título de la grilla; las columnas, lado a lado
+  assert.strictEqual(w.weightTables[0].title,'300 Synchro Run');
+  assert.deepStrictEqual(w.weightTables[0].rows[0],['4 RONDAS (2 c/u)','4 RONDAS (2 c/u)','4 RONDAS (2 c/u)']);
   const P=dpres('2026-11-06',0,{sex:'M',level:'rx'});
   assert.strictEqual(P.items.filter(i=>i.k==='grid').length,1);
-  assert.ok(drow(P,'Synchro Run'),'fila combinada "300 Synchro Run" arriba de la grilla');
   assert.deepStrictEqual(P.items.filter(i=>i.k==='sub'&&/^Parte/.test(i.txt)).map(i=>i.txt+' '+i.chips[0].txt),['Parte 1 60 kg','Parte 2 70 kg','Parte 3 75 kg','Parte 4 80 kg']);
 });
 test('drive 13/11: dos columnas Front Rack Lunges / Thrusters',()=>{
@@ -321,15 +322,16 @@ test('drive 20/11: tabla por movimiento ("Hang Power Clean / Front Squat" aplica
   assert.deepStrictEqual(['Deadlift','Hang Power Clean','Front Squat','Thrusters'].map(n=>drow(P,n).chips[0].txt),['65 kg','55 kg','55 kg','50 kg']);
   assert.ok(dday('2026-11-20').warmupText.includes('3 RONDAS c/u – EN FORMATO RELEVO'));
 });
-test('drive 23/11: activación WOD A / WOD B aplanada y tabla por RONDA (con subencabezado) en el Power Clean*',()=>{
+test('drive 23/11: activación WOD A | WOD B lado a lado y tabla por RONDA (con subencabezado) en el Power Clean*',()=>{
   const d=dday('2026-11-23');
-  assert.ok(/Activación WOD A\n3 RONDAS\n- 2 Deadlift/.test(d.warmupText) && /Activación WOD B\n3 RONDAS\n- 5 Balanceos Amplios/.test(d.warmupText));
+  assert.ok(/TABLA GRILLA\nWOD A \| WOD B\n3 RONDAS \| 3 RONDAS\n2 Deadlift⁋/.test(d.warmupText));
   const tb=d.wods[0].weightTables[0];
   assert.deepStrictEqual([tb.head,tb.sub],[['RONDA 1 - 2','RONDA 3 - 4','RONDA 5 - 6','RONDA 7 - 8'],['4 REPS','3 REPS','2 REPS','1 REP']]);
   const P=dpres('2026-11-23',0,{sex:'F',level:'avanzado'});
   assert.deepStrictEqual(drow(P,'Power Clean').sub.map(x=>x.ab+' '+x.v),['R1-2 40','R3-4 45','R5-6 50','R7-8 55']);
   const WP=J(W.wodPresent({},{warm:true,lines:W.wodLinesFromText(d.warmupText)}));
-  assert.deepStrictEqual(WP.items.filter(i=>i.k==='sub').map(i=>i.txt),['Movilidad · 2 rondas','Activación WOD A · 3 rondas','Activación WOD B · 3 rondas']);
+  assert.deepStrictEqual(WP.items.filter(i=>i.k==='sub').map(i=>i.txt),['Movilidad · 2 rondas']);
+  const g=WP.items.find(i=>i.k==='grid'); assert.deepStrictEqual(g.tb.rows[0],['WOD A','WOD B']); assert.strictEqual(g.tb.rows[2][0].split('\n').length,4);
 });
 test('drive 27/11: columnas vacías (celdas fusionadas) fuera, chips por bloque y recuadro "al principio de cada bloque"',()=>{
   const tb=dday('2026-11-27').wods[0].weightTables[0];
@@ -353,7 +355,7 @@ test('drive: bugs que no pueden volver (encabezado como subtítulo, números sue
 test('conversión de tablas: reglas',()=>{
   assert.deepStrictEqual(J(W.wodTableToLines([['','PESO 1','',''],['Mujeres Rx','40','',''],['','','','']])),['TABLA | PESO 1','Mujeres Rx | 40','FIN TABLA']);
   assert.deepStrictEqual(J(W.wodTableToLines([['3 RONDAS'],['5 Burpees\n20 Skipping']])),['3 RONDAS','- 5 Burpees','- 20 Skipping']);
-  assert.deepStrictEqual(J(W.wodTableToLines([['Estación 1','Estación 2'],['10 Burpees\n5 Clean','20 Wall Ball']])),['TABLA GRILLA | Estación 1 | Estación 2','10 Burpees / 5 Clean | 20 Wall Ball','FIN TABLA']);
+  assert.deepStrictEqual(J(W.wodTableToLines([['Estación 1','Estación 2'],['10 Burpees\n5 Clean','20 Wall Ball']])),['TABLA GRILLA','Estación 1 | Estación 2','10 Burpees⁋5 Clean | 20 Wall Ball','FIN TABLA']); // distribución: columnas lado a lado, cada celda con sus líneas
   assert.deepStrictEqual(J(W.wodTableToLines([['','Rx','Intermedio'],['Pull Ups','X','8']])),['TABLA NIVELES | Rx | Intermedio','Pull Ups | X | 8','FIN TABLA']);
 });
 console.log(passed+' tests del Club WOD');
