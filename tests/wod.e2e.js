@@ -11,6 +11,8 @@ const DRIVE=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures','wod-novie
 DRIVE.docs.push({id:'doc-dic',name:'12. Planificación WOD Diciembre 2026',updated:'2026-11-26T13:00:00.000Z',url:'https://docs.google.com/document/d/doc-dic/edit',blocks:[
   {t:'p',text:'SEMANA 5',bold:true},{t:'p',text:'30/11'},{t:'p',text:'B) WOD',bold:true},{t:'p',text:"AMRAP 12'",bold:true},{t:'li',text:'10 Burpees',level:0},
   {t:'p',text:'1/12'},{t:'p',text:'B) WOD',bold:true},{t:'p',text:'FOR TIME',bold:true},{t:'li',text:'50 Wall Ball',level:0}]});
+// un archivo que el script no pudo leer: la app avisa y sigue con los demás
+DRIVE.errores=[{nombre:'13. Planificación WOD (Enero 2027).docx',mensaje:'Exception: Unexpected error while getting the method or property openById on object DocumentApp.'}];
 const EXEC='https://script.google.com/macros/s/TEST/exec';
 // Simula la aplicación web: valida la clave y devuelve DRIVE
 async function mockScript(page){
@@ -109,7 +111,7 @@ async function adminLogin(page,pw){
     await page.evaluate(()=>{ wodDrive.cfgDraft.url='https://script.google.com/macros/s/TEST/edit'; return wodDriveTest(); });
     assert.ok((await page.locator('.summary-sheet').innerText()).includes('tiene que terminar en /exec'));
     await page.evaluate(u=>{ wodDrive.cfgDraft={url:u,token:'clave123'}; return wodDriveTest(); },EXEC);
-    assert.ok((await page.locator('.summary-sheet').innerText()).includes('Conectado: 2 documentos encontrados'));
+    assert.ok((await page.locator('.summary-sheet').innerText()).includes("Conectado: 2 documentos encontrados. 1 no se pudo leer: '13. Planificación WOD (Enero 2027).docx'."));
     await shot(page,'wod-05-conexion');
     await page.evaluate(()=>wodDriveCfgSave());
     await page.waitForFunction(()=>wodDrive.synced && !wodDrive.loading);
@@ -119,6 +121,7 @@ async function adminLogin(page,pw){
     assert.ok(bt.includes('Última actualización: recién'));
     assert.deepStrictEqual(await page.locator('.adm-main .wod-list-row b').allInnerTexts(),['SEMANA 3','SEMANA 4','SEMANA 5'],'desde la semana pasada');
     assert.ok(bt.includes('Ver semanas anteriores (2)'));
+    assert.ok(bt.includes("No pude leer '13. Planificación WOD (Enero 2027).docx'.") && bt.includes('Google no dejó abrir la copia convertida'));
     assert.strictEqual(await page.locator('.adm-main .wod-badge:has-text("Nueva")').count(),3);
     await shot(page,'wod-06-borrador-drive');
     await noHScroll(page);
