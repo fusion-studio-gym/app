@@ -572,14 +572,13 @@ Leyenda: `▌` subtítulo · `[..]` chips de peso · `{..}` etiquetas · `(i)` n
 
 **WOD A** · `TC 7'`
 
-  - **8** Power Clean and Jerk {Carga intermedia}
+  - **8** Power Clean and Jerk {Carga intermedia} [30 kg]
   - **8** Escaleras Chicas o 4 Circuitos de Escalera
 - (i) Rest 2’
   - **8** Escaleras Chicas o 4 Circuitos de Escalera
-  - **MAX** Power Clean and Jerk {Carga pesada}
+  - **MAX** Power Clean and Jerk {Carga pesada} [40 kg]
 - (i) Rest 6’/8’ entre WODs – la pausa debe ser completa antes de pasar al WOD siguiente
-- tabla de pesos: CARGA INTERMEDIA | CARGA PESADA → **no asociada: se muestra completa**
-- ⚠ Tabla de pesos (CARGA INTERMEDIA | CARGA PESADA) sin movimiento o parte asociada: se muestra solo completa.
+- tabla de pesos: CARGA INTERMEDIA | CARGA PESADA
 
 **WOD B** · `Intervalos` · `1' work x 1' rest · x8`
 

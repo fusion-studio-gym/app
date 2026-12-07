@@ -3120,7 +3120,9 @@ function wodApplyWeights(P,w,view){
       let miss=false;
       head.forEach((h,ci)=>{
         const v=kg(ci); if(!v) return;
-        const tg=rows.filter(r=>String(h).split('/').some(p=>wodNameMatch(r.name,p)));
+        // por nombre del movimiento; si no, por una etiqueta igual a la columna ("CARGA PESADA" ↔ "(CARGA PESADA)")
+        let tg=rows.filter(r=>String(h).split('/').some(p=>wodNameMatch(r.name,p)));
+        if(!tg.length) tg=rows.filter(r=>(r.tags||[]).some(t=>wodNormKey(t)===wodNormKey(h)));
         if(tg.length) tg.forEach(r=>r.chips.push({txt:v,kg:true})); else miss=true;
       });
       if(miss) P.fallback.push(ti);
