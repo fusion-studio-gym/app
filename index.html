@@ -11260,7 +11260,8 @@ async function wodDriveSync(){
   wodDrive.loading=true; wodDrive.err=''; renderModal();
   try{
     const j=await wodDriveFetch(wodDrive.cfg.url,wodDrive.cfg.token);
-    const cache={fetchedAt:Date.now(),generatedAt:j.generatedAt||'',docs:j.docs.map(d=>({id:d.id,name:d.name||'',url:d.url||'',updated:d.updated||'',text:wodBlocksToText(d.blocks)}))};
+    // errores: archivos que el script no pudo leer (los demás se muestran igual)
+    const cache={fetchedAt:Date.now(),generatedAt:j.generatedAt||'',docs:j.docs.map(d=>({id:d.id,name:d.name||'',url:d.url||'',updated:d.updated||'',text:wodBlocksToText(d.blocks)})),errores:(Array.isArray(j.errores)?j.errores:[]).map(e=>({nombre:String(e&&e.nombre||''),mensaje:String(e&&e.mensaje||'')}))};
     wodDrive.cache=cache;
     sharedSet(K.WOD_DRIVE_CACHE,cache);
   }catch(e){ wodDrive.err=wodDriveErrTxt(e); }
@@ -11268,6 +11269,15 @@ async function wodDriveSync(){
   if(!wodIndex) await wodLoadIndex();
   await wodEnsureWeeks(wodDriveCur().weeks.map(w=>w.id));
   renderModal();
+}
+// Archivo que el script no pudo leer, en lenguaje simple
+function wodDriveFileErrHTML(e){
+  const m=e.mensaje||'';
+  const why=/openById|DocumentApp|exportaci|HTML/i.test(m)?'Google no dejó abrir la copia convertida. Probá Actualizar de nuevo en unos minutos; si sigue, abrí el archivo en Drive y volvé a guardarlo.'
+    :/Drive is not defined|Drive\.Files/i.test(m)?'Falta activar el servicio "Drive API" en el Apps Script (ver la guía).'
+    :/permission|permiso|access|acceso|authoriz/i.test(m)?'El script no tiene permiso para leerlo. Corré "probar" en el editor y aceptá los permisos.'
+    :'Revisá el archivo en Drive y tocá Actualizar de nuevo.';
+  return `<div class="wod-unk"><b>No pude leer '${escH(e.nombre||'un archivo')}'.</b> ${escH(why)}${m?`<details style="margin-top:4px"><summary style="cursor:pointer;color:var(--text3);font-size:11px">Detalle técnico</summary><div style="font-size:11px;color:var(--text3);overflow-wrap:anywhere">${escH(m)}</div></details>`:''}</div>`;
 }
 function wodDriveCur(){ return wodDrive.cache?wodDriveWeeks(wodDrive.cache,wodToday()):{weeks:[],errors:[]}; }
 function wodAgo(ts){ if(!ts) return 'nunca'; const m=Math.round((Date.now()-ts)/60000); if(m<1) return 'recién'; if(m<60) return 'hace '+m+' min'; const h=Math.round(m/60); if(h<24) return 'hace '+h+' h'; return new Date(ts).toLocaleString('es-AR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}); }
@@ -11304,7 +11314,7 @@ function wodRenderDriveTab(){
   const list=D.cache?(cur.weeks.length?`<div class="wod-card" style="padding:4px 12px">${recent.length?recent.map(row).join(''):'<div class="cc-empty">No hay semanas desde la semana pasada en adelante.</div>'}</div>
       ${old.length?`<button class="wb-tblbtn" onclick="wodDrive.showOld=!wodDrive.showOld;renderModal()">${D.showOld?'Ocultar':'Ver'} semanas anteriores (${old.length})</button>${D.showOld?`<div class="wod-card" style="padding:4px 12px;margin-top:8px">${old.slice().reverse().map(row).join('')}</div>`:''}`:''}`
       :`<div class="cc-empty">No encontré fechas (ej: "23/11") en los documentos de la carpeta.</div>`):'';
-  const gerr=cur.errors.length?`<div class="wod-unk">${cur.errors.map(escH).join('<br>')}</div>`:'';
+  const gerr=((D.cache&&D.cache.errores)||[]).map(wodDriveFileErrHTML).join('')+(cur.errors.length?`<div class="wod-unk">${cur.errors.map(escH).join('<br>')}</div>`:'');
   return head+gerr+list+wodDriveCfgHTML();
 }
 async function wodDriveOpen(id){ wodDrive.sel=id; wodDrive.tab='alumnos'; renderModal(); await wodGetWeek(id); renderModal(); }
@@ -11378,7 +11388,7 @@ async function wodDriveTest(){
   const c=wodDrive.cfgDraft;
   if(c.url && !/\/exec(\?|$)/.test(c.url)){ wodDrive.test='La URL tiene que terminar en /exec (es la de "Aplicación web", no la del editor).'; renderModal(); return; }
   wodDrive.test='Probando...'; renderModal();
-  try{ const j=await wodDriveFetch(c.url,c.token); wodDrive.test='Conectado: '+j.docs.length+' documento'+(j.docs.length===1?'':'s')+' encontrado'+(j.docs.length===1?'':'s')+'.'; }
+  try{ const j=await wodDriveFetch(c.url,c.token); const ne=Array.isArray(j.errores)?j.errores.length:0; wodDrive.test='Conectado: '+j.docs.length+' documento'+(j.docs.length===1?'':'s')+' encontrado'+(j.docs.length===1?'':'s')+'.'+(ne?' '+ne+' no se pudo'+(ne===1?'':'ieron')+' leer: '+j.errores.map(e=>"'"+(e.nombre||'')+"'").join(', ')+'.':''); }
   catch(e){ wodDrive.test=wodDriveErrTxt(e); }
   renderModal();
 }
