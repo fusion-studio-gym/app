@@ -138,10 +138,10 @@ function leerDocumento(id) {
       const p = el.asParagraph();
       const text = p.getText();
       if (!text.trim()) continue; // párrafo vacío: se omite
-      blocks.push({ t: 'p', text: text, heading: String(p.getHeading()), bold: todoEnNegrita(p) });
+      blocks.push({ t: 'p', text: limpiar(text), heading: String(p.getHeading()), bold: todoEnNegrita(p) });
     } else if (tipo === DocumentApp.ElementType.LIST_ITEM) {
       const li = el.asListItem();
-      blocks.push({ t: 'li', text: li.getText(), level: li.getNestingLevel() });
+      blocks.push({ t: 'li', text: limpiar(li.getText()), level: li.getNestingLevel() });
     } else if (tipo === DocumentApp.ElementType.TABLE) {
       blocks.push({ t: 'table', rows: leerTabla(el.asTable()) });
     }
@@ -164,11 +164,22 @@ function leerTabla(tabla) {
         if (t === DocumentApp.ElementType.PARAGRAPH) lineas.push(hijo.asParagraph().getText());
         else if (t === DocumentApp.ElementType.LIST_ITEM) lineas.push(hijo.asListItem().getText());
       }
-      celdas.push(lineas.join('\n').replace(/\u000b/g, '\n').trim());
+      celdas.push(limpiar(lineas.join('\n')).trim());
     }
     filas.push(celdas);
   }
   return filas;
+}
+
+// Texto limpio (la app lo vuelve a limpiar como red de seguridad): entidades HTML decodificadas,
+// saltos de línea suaves como \n, sin caracteres invisibles ni de control, espacios raros como espacio común
+function limpiar(t) {
+  t = String(t == null ? '' : t).replace(/\u000b/g, '\n');
+  if (t.indexOf('&') >= 0) t = textoHtml(t);
+  try { t = t.normalize('NFC'); } catch (e) {}
+  return t.replace(/[\u200B-\u200D\uFEFF\u2060\u00AD]/g, '')
+    .replace(/[\u00A0\u2000-\u200A\u202F\u205F\u3000]/g, ' ')
+    .replace(/[\u0000-\u0008\u000C\u000E-\u001F\u007F\uFFFD]/g, '');
 }
 
 // true solo si todo el texto del párrafo está en negrita
@@ -210,7 +221,7 @@ function htmlABloques(html) {
     const interior = cuerpo.slice(re.lastIndex, hasta);
     re.lastIndex = hasta + tag.length + 3; // saltear "</tag>"
     if (tag === 'table') { blocks.push({ t: 'table', rows: filasHtml(interior) }); continue; }
-    const texto = textoHtml(interior);
+    const texto = limpiar(textoHtml(interior));
     if (!texto.trim()) continue;
     if (tag === 'li') {
       const nivel = /lst-kix_[\w]+-(\d+)/.exec(m[2] || '');
@@ -248,7 +259,7 @@ function filasHtml(html) {
         .replace(/<br\s*\/?>/gi, '\n')
         .replace(/<\/(p|li|h[1-6])>/gi, '\n')
         .split('\n').map(function (l) { return textoHtml(l).trim(); }).filter(function (l) { return l; });
-      celdas.push(lineas.join('\n'));
+      celdas.push(limpiar(lineas.join('\n')));
       const span = /colspan="?(\d+)/i.exec(c[2]);
       for (let k = 1; k < (span ? Number(span[1]) : 1); k++) celdas.push('');
     }
@@ -266,6 +277,9 @@ function textoHtml(html) {
     .replace(/&#(\d+);/g, function (m, n) { return String.fromCharCode(Number(n)); })
     .replace(/&#x([0-9a-f]+);/gi, function (m, n) { return String.fromCharCode(parseInt(n, 16)); })
     .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/&(rsquo|lsquo|rdquo|ldquo|ndash|mdash|hellip|aacute|eacute|iacute|oacute|uacute|ntilde|Aacute|Eacute|Iacute|Oacute|Uacute|Ntilde|uuml|ordm|deg|prime|Prime);/g, function (m, e) {
+      return { rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', ndash: '–', mdash: '—', hellip: '…', aacute: 'á', eacute: 'é', iacute: 'í', oacute: 'ó', uacute: 'ú', ntilde: 'ñ', Aacute: 'Á', Eacute: 'É', Iacute: 'Í', Oacute: 'Ó', Uacute: 'Ú', Ntilde: 'Ñ', uuml: 'ü', ordm: 'º', deg: '°', prime: '′', Prime: '″' }[e];
+    })
     .replace(/&amp;/g, '&')
     .replace(/[ \t]+\n/g, '\n');
 }

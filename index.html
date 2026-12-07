@@ -679,6 +679,17 @@ body.wod-theme .user-row-avatar{background:#000000;border:1px solid #2B35E0;colo
 .wb-gline b{font-family:'Orbitron','Oswald',sans-serif;color:#7C86FF;font-size:12px;}
 .wod-spin{display:inline-block;width:15px;height:15px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:wodspin .8s linear infinite;}
 @keyframes wodspin{to{transform:rotate(360deg)}}
+
+/* Club WOD — parser v2: columna de reps adaptable, texto libre, avisos del admin, etiquetas en subtítulos */
+.wb-card .wb-reps{width:var(--rw,5ch);min-width:0;max-width:none;white-space:nowrap;overflow-wrap:normal;}
+.wb-reps.lg{font-size:11px;}
+.wb-reps.xl{font-size:10px;letter-spacing:-.2px;}
+.wb-text{font-size:13px;line-height:1.45;color:#d6d8f0;padding:6px 0;overflow-wrap:anywhere;}
+.wb-sub .wb-tag{font-family:'Inter',sans-serif;letter-spacing:0;text-transform:none;}
+.wb-sub .wb-chip{font-family:'Inter',sans-serif;letter-spacing:0;}
+.wb-warn{margin-top:8px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.35);border-radius:8px;padding:6px 10px;font-size:11px;color:#fcd34d;}
+.wb-warn summary{cursor:pointer;display:flex;align-items:center;gap:6px;font-weight:700;}
+.wb-warn div{margin-top:4px;color:#e5d3a1;overflow-wrap:anywhere;}
 </style>
 </head>
 <body>
@@ -2195,16 +2206,34 @@ const WOD_LEVEL_COLOR={principiante:'#555555',intermedio:'#7C86FF',avanzado:'#2B
 const WOD_FEELINGS=[['liviano','Liviano'],['bien','Bien'],['duro','Duro'],['limite','Al límite']];
 const WOD_SCORE_LABEL={time:'Tiempo',reps:'Repeticiones',rounds:'Rondas',completed:'Completado'};
 const WOD_SEX_LABEL={F:'Mujer',M:'Hombre'};
-// Limpia caracteres invisibles que trae el copiar/pegar de Word
-function wodCleanRaw(s){ return String(s==null?'':s).replace(/[​-‍﻿⁠]/g,'').replace(/ /g,' ').replace(/\r/g,''); }
+// ---- CAPA 1: normalización (red de seguridad para todo texto que entra) ----
+// Entidades HTML (nombradas y numéricas): nunca deben llegar a la pantalla
+const WOD_ENTITIES={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ',ensp:' ',emsp:' ',thinsp:' ',ndash:'–',mdash:'—',minus:'-',lsquo:'‘',rsquo:'’',sbquo:'‚',ldquo:'“',rdquo:'”',bdquo:'„',hellip:'…',prime:'′',Prime:'″',bull:'•',middot:'·',deg:'°',ordm:'º',ordf:'ª',times:'×',divide:'÷',laquo:'«',raquo:'»',iexcl:'¡',iquest:'¿',copy:'©',reg:'®',trade:'™',frac12:'½',frac14:'¼',frac34:'¾',sup1:'¹',sup2:'²',sup3:'³',
+  aacute:'á',eacute:'é',iacute:'í',oacute:'ó',uacute:'ú',Aacute:'Á',Eacute:'É',Iacute:'Í',Oacute:'Ó',Uacute:'Ú',ntilde:'ñ',Ntilde:'Ñ',uuml:'ü',Uuml:'Ü',agrave:'à',egrave:'è',igrave:'ì',ograve:'ò',ugrave:'ù',acirc:'â',ecirc:'ê',ocirc:'ô',ccedil:'ç',Ccedil:'Ç',auml:'ä',euml:'ë',iuml:'ï',ouml:'ö'};
+function wodDecodeEntities(s){
+  return String(s).replace(/&(#x[0-9a-f]+|#\d+|[a-z][a-z0-9]*);/gi,(m,e)=>{
+    if(e[0]==='#'){ const n=e[1]==='x'||e[1]==='X'?parseInt(e.slice(2),16):parseInt(e.slice(1),10); return n>0&&n<0x110000?String.fromCodePoint(n):''; }
+    if(Object.prototype.hasOwnProperty.call(WOD_ENTITIES,e)) return WOD_ENTITIES[e];
+    const l=e.toLowerCase(); return Object.prototype.hasOwnProperty.call(WOD_ENTITIES,l)?WOD_ENTITIES[l]:m;
+  });
+}
+// Texto limpio: entidades decodificadas, Unicode NFC, sin invisibles ni caracteres de control (salvo salto de línea y tab)
+function wodCleanRaw(s){
+  let t=String(s==null?'':s);
+  if(t.indexOf('&')>=0) t=wodDecodeEntities(wodDecodeEntities(t)); // dos pasadas: "&amp;#39;" también
+  try{ t=t.normalize('NFC'); }catch(e){}
+  return t.replace(/[​-‍﻿⁠­]/g,'').replace(/[  -   　]/g,' ').replace(/\r\n?/g,'\n').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F�]/g,'');
+}
+// Clave para comparar nombres (movimientos, columnas): sin tildes, sin comillas, minúsculas, guiones y espacios unificados
+function wodNormKey(s){ return wodCleanRaw(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[’‘′`´'"“”″«»*]/g,'').replace(/[–—]/g,'-').replace(/\s+/g,' ').trim(); }
 // Para comparar: sin acentos, mayúsculas, comillas y guiones unificados
 function wodFold(s){ return wodCleanRaw(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/[’‘′`´]/g,"'").replace(/[”“″]/g,'"').replace(/[–—]/g,'-').replace(/\s+/g,' ').trim(); }
 function wodLevelOf(w){
-  const f=wodFold(w);
-  if(/^PRINCIPIANTES?$/.test(f)) return 'principiante';
-  if(/^INTERMEDI[OA]S?$/.test(f)) return 'intermedio';
-  if(/^AVANZAD[OA]S?$/.test(f)) return 'avanzado';
-  if(/^RX$/.test(f)) return 'rx';
+  const f=wodFold(w).replace(/[.:]+$/,'').trim();
+  if(/^PRINC(IPIANTES?)?$/.test(f)) return 'principiante';
+  if(/^INTER(M|MEDI[OA]S?)?$/.test(f)) return 'intermedio';
+  if(/^AVANZ(AD[OA]S?)?$/.test(f)) return 'avanzado';
+  if(/^R\.?X$/.test(f)) return 'rx';
   return null;
 }
 const WOD_BULLET_RE=/^\s*(?:[-•·▪◦●○■□➢►✓–—]|o(?=\t))\s*/;
@@ -2222,13 +2251,18 @@ function wodCells(s){
 }
 function wodLooksWeight(s){ return /^(?:[\dXx][\d\s.,\/xX-]*|-)$/.test(String(s).trim()); }
 // Fila de tabla de pesos: "Mujeres principiante  30  35 ..." -> {sex,level,label,cells}
-const WOD_SEXROW_RE=/^\s*(mujer(?:es)?|hombre(?:s)?)\s+(principiantes?|intermedi[oa]s?|avanzad[oa]s?|rx)\b\s*[:|]?\s*(.*)$/i;
+// Fila de tabla de pesos: sexo + nivel en cualquier orden y ortografía ("Mujeres principiante", "Hombres RX", "Princ. mujeres") -> {sex,level,label,cells}
+const WOD_SEX_W='mujer(?:es)?|damas?|fem(?:enino)?|hombres?|varon(?:es)?|masc(?:ulino)?';
+const WOD_LVL_W='princ(?:ipiantes?)?\\.?|interm(?:edi[oa]s?)?\\.?|avanz(?:ad[oa]s?)?\\.?|r\\.?x';
+const WOD_SEXROW_RE=new RegExp('^\\s*(?:('+WOD_SEX_W+')\\s+('+WOD_LVL_W+')|('+WOD_LVL_W+')\\s+('+WOD_SEX_W+'))(?![\\p{L}])\\s*[:|]?\\s*(.*)$','iu');
 function wodSexRow(line){
   const m=WOD_SEXROW_RE.exec(wodCleanRaw(line)); if(!m) return null;
-  let cells=wodCells(m[3]);
+  const sexW=m[1]||m[4], lvW=m[2]||m[3], lv=wodLevelOf(lvW);
+  if(!lv) return null;
+  let cells=wodCells(m[5]||'');
   if(cells.length===1 && /\s/.test(cells[0]) && cells[0].split(/\s+/).every(wodLooksWeight)) cells=cells[0].split(/\s+/);
-  const sx=/^m/i.test(m[1])?'F':'M';
-  return { sex:sx, level:wodLevelOf(m[2]), label:(sx==='F'?'Mujeres ':'Hombres ')+WOD_LEVEL_LABEL[wodLevelOf(m[2])].toLowerCase().replace('rx','Rx'), cells };
+  const sx=/^(m|d|f)/i.test(sexW)?'F':'M';
+  return { sex:sx, level:lv, label:(sx==='F'?'Mujeres ':'Hombres ')+(lv==='rx'?'Rx':WOD_LEVEL_LABEL[lv].toLowerCase()), cells };
 }
 // Fecha al principio de la línea: "23/11", "23/11 - FERIADO", "Lunes 2/11", "2/11/2026"
 const WOD_DATE_RE=/^\s*(?:(?:lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo)\s+)?(\d{1,2})\s*\/\s*(\d{1,2})(?:\s*\/\s*(\d{4}|\d{2}))?\s*(?:[-–—:]\s*(.*?))?\s*$/i;
@@ -2256,17 +2290,23 @@ function wodMonday(date){ return calAddDays(date,-((calWeekday(date)+6)%7)); }
 // Encabezados de sección: se interpreta por la palabra (WARM UP / WOD), no por la letra
 function wodSectionOf(line){
   const f=wodFold(line);
-  if(/^(?:[A-Z]\s*\)\s*)?WARM\s*-?\s*UPS?\b/.test(f)) return 'warmup';
-  if(/^[A-Z]\s*\)\s*WODS?\s*:?$/.test(f)) return 'wod';
+  if(/^(?:[A-Z]\s*\)\s*)?(WARM\s*-?\s*UPS?|ENTRADA EN CALOR|CALENTAMIENTO)\b/.test(f)) return 'warmup';
+  if(/^[A-Z]\s*\)\s*WODS?\b/.test(f)) return 'wod';
   return null;
 }
+// Lo que viene después del rótulo de sección ("B) WODs – 19.30 HS" -> "19.30 HS")
+function wodSectionRest(line){ const m=/^\s*(?:[A-Za-z]\s*\)\s*)?(?:warm\s*-?\s*ups?|entrada en calor|calentamiento|wods?)\b\s*[-–—:]?\s*(.*)$/i.exec(wodCleanRaw(line)); return m?m[1].trim():'';
+}
 // "WOD A – SECTOR ESCALERA" / "PARTNER WOD B" -> {id, rest}
+// Nombre de WOD: "WOD", "WOD A", "PARTNER WOD", "TEAM WOD", "WOD EN PAREJAS", "PARTNER WOD B"... -> {id, partner, name, rest, plain}
+// Lo que va después del nombre (después de "-", "–" o ":") queda en rest: formato/TC/sector -> chips, lo demás -> nota.
 function wodHeaderOf(line){
   const f=wodFold(line);
-  const m=/^(PARTNER\s+)?WOD\s+([A-H])(?:\s*[-:]\s*(.*)|\s*)$/.exec(f);
-  if(m) return { id:m[2], partner:!!m[1], rest:(m[3]||'').trim() };
-  if(/^WODS?$/.test(f)) return { id:null, partner:false, rest:'' };
-  return null;
+  const m=/^(PARTNER\s+|TEAM\s+)?WODS?(\s+EN\s+(?:PAREJAS|EQUIPOS?|TRIOS|CUARTETOS))?(?:\s+([A-H]))?\s*(?:$|[-:]\s*(.*)$)/.exec(f);
+  if(!m) return null;
+  const letter=m[3]||null, kind=(m[1]||'').trim();
+  const base=kind==='PARTNER'?'Partner WOD':kind==='TEAM'?'Team WOD':m[2]?'WOD'+wodTitleCase(m[2]).replace(/^ En /,' en '):'WOD';
+  return { id:letter, partner:!!(m[1]||m[2]), name:base+(letter?' '+letter:''), rest:(m[4]||'').trim(), plain:!m[1]&&!m[2]&&!letter };
 }
 function wodFmtTc(s){ return s.replace(/\s+/g,' ').replace(/\s*\/\s*/g,' / ').trim(); }
 // Línea de estructura (para encontrar WODs parecidos): primera línea de formato, sin TC, sin comentarios ni cantidad de rondas
@@ -2317,7 +2357,7 @@ function parseWodText(text, opts){
     if(!day){ if(t && !/^\/\//.test(t)) orphans.push({line:ln,text:t}); return; }
     day.rawLines.push(raw); day.endLine=ln;
     const sec=!wodIsBullet(raw) && wodSectionOf(t);
-    if(sec){ day.section=sec; if(sec==='wod') day.wodHeaderLine=ln; return; }
+    if(sec){ day.section=sec; if(sec==='wod') day.wodHeaderLine=ln; const rest=wodSectionRest(t); if(rest) (sec==='wod'?day.wodLines:day.warm).push({raw:'('+rest+')',ln}); return; }
     const item={raw,ln};
     if(day.section==='wod') day.wodLines.push(item);
     else if(day.section==='warmup') day.warm.push(item);
@@ -2365,19 +2405,21 @@ function finishDay(d,warnings){
     d.flags=flags; return;
   }
   // dividir en WODs por "WOD A / WOD B"
-  const groups=[]; let cur={id:'U',header:null,items:[]}; groups.push(cur);
+  const groups=[]; let cur={id:null,header:null,items:[],initial:true}; groups.push(cur);
   d.wodLines.forEach(it=>{
     const h=!wodIsBullet(it.raw) && wodHeaderOf(it.raw.trim());
-    if(h && h.id){ cur={id:h.id,header:h,headerLine:it.ln,items:[]}; groups.push(cur); return; }
-    if(h && !h.id){ cur.plainHeader=true; return; } // "WOD" suelto = título del único WOD
+    if(h){
+      const empty=!cur.items.some(x=>x.raw.trim());
+      if(!h.id && cur.initial && !cur.header && empty){ if(h.plain) cur.plainHeader=true; else cur.header=h; cur.headerLine=it.ln; return; }
+      if(h.plain){ cur.plainHeader=true; return; } // "WOD" suelto en el medio: es el título del que sigue
+      cur={id:h.id,header:h,headerLine:it.ln,items:[]}; groups.push(cur); return;
+    }
     cur.items.push(it);
   });
-  const lettered=groups.filter(g=>g.id!=='U');
-  if(lettered.length){
-    const u=groups[0];
-    if(u.items.some(x=>x.raw.trim())) lettered[0].items=u.items.concat(lettered[0].items);
-    groups.splice(0,1);
-  }
+  // lo que había antes del primer nombre de WOD va al primero (si no era un WOD con nombre propio)
+  if(groups.length>1 && !groups[0].header){ const u=groups.shift(); if(u.items.some(x=>x.raw.trim())) groups[0].items=u.items.concat(groups[0].items); }
+  // WODs sin letra: U, U2, U3... (el único WOD del día sigue siendo "U", como siempre)
+  let nU=0; groups.forEach(g=>{ if(!g.id){ nU++; g.id=nU===1?'U':'U'+nU; } });
   const usedIds={};
   groups.forEach(g=>{
     if(usedIds[g.id]) warnings.push({line:g.headerLine||d.line,msg:calDM(d.date)+': hay dos "WOD '+g.id+'"'});
@@ -2399,19 +2441,23 @@ function wodTablaKind(t){ const m=WOD_TABLA_RE.exec(wodFold(t)); return m?(m[1]=
 function wodPipeCells(t){ return wodCleanRaw(t).split('|').map(x=>x.trim()); }
 // Arma una tabla a partir de sus líneas internas (sin TABLA/FIN TABLA). Devuelve {tb, bad:[filas no reconocidas]}
 function wodTablaBuild(kind,headLine,lines){
+  lines=lines.slice();
   const head=wodPipeCells(headLine).slice(1);
   const bad=[];
-  if(kind==='grid') return {tb:{kind:'grid',head,rows:lines.map(wodPipeCells)},bad};
+  const titleL=lines.find(l=>/^TITULO$/.test(wodFold(wodPipeCells(l)[0])));
+  const title=titleL?wodPipeCells(titleL).slice(1).join(' ').trim():'';
+  lines=lines.filter(l=>l!==titleL);
+  if(kind==='grid'){ const all=(head.length?[head]:[]).concat(lines.map(l=>wodPipeCells(l))); return {tb:{kind:'grid',title,head:[],rows:all.map(r=>r.map(c=>c.split(WOD_CELL_NL).map(x=>x.trim()).filter(Boolean).join('\n')))},bad}; }
   if(kind==='level'){
     const levels=head.map(wodLevelOf);
-    return {tb:{kind:'level',levels,head,rows:lines.map(l=>{ const c=wodPipeCells(l); return {label:c[0],cells:c.slice(1)}; })},bad};
+    return {tb:{kind:'level',title,levels,head,rows:lines.map(l=>{ const c=wodPipeCells(l); return {label:c[0],cells:c.slice(1)}; })},bad};
   }
-  const tb={kind:'sex',head:head.filter((h,i)=>h||head.slice(i).some(Boolean)),rows:[]};
+  const tb={kind:'sex',title,head:head.filter((h,i)=>h||head.slice(i).some(Boolean)),rows:[]};
   lines.forEach(l=>{
     const c=wodPipeCells(l);
-    if(/^SUBENCABEZADO$/.test(wodFold(c[0]))){ tb.sub=c.slice(1); return; }
+    if(/^SUBENCABEZADO$/.test(wodFold(c[0]))){ tb.sub=tb.sub?tb.sub.map((x,i)=>[x,c[i+1]].filter(Boolean).join(' · ')):c.slice(1); return; }
     const sr=wodSexRow(c[0]);
-    if(sr && sr.level) tb.rows.push({sex:sr.sex,level:sr.level,label:sr.label,cells:c.slice(1)});
+    if(sr && sr.level) tb.rows.push({sex:sr.sex,level:sr.level,label:sr.label,orig:c[0],cells:c.slice(1)});
     else bad.push(l);
   });
   return {tb,bad};
@@ -2506,7 +2552,7 @@ function buildWod(g,d,warnings){
   const moves=[]; movLines.forEach(l=>wodMoveNames(l).forEach(n=>{ if(!moves.includes(n)) moves.push(n); }));
   const id=g.id;
   return {
-    id, title:id==='U'?(partner?'Partner WOD':'WOD'):'WOD '+id, sector, titleExtra:sector?'':titleExtra, partner, timeCap,
+    id, title:g.header&&g.header.name&&!/^WOD [A-H]$/.test(g.header.name)?g.header.name:(/^U/.test(id)?(partner?'Partner WOD':'WOD'):'WOD '+id), sector, titleExtra:sector?'':titleExtra, partner, timeCap,
     structure:wodStructKey(textLines), movements:moves,
     contentLines:content, weightTables:tables
   };
@@ -2603,7 +2649,11 @@ function wodFlatCell(c,out){
   if(L.length===1 && (wodIsSubtitle(wodFold(L[0])) || !/^\d/.test(L[0]))){ out.push(L[0]); return; }
   L.forEach(l=>out.push(/^\(/.test(l)?l:'- '+l));
 }
-// Tabla del documento -> líneas internas
+const WOD_CELL_NL='⁋'; // salto de línea dentro de una celda de grilla (solo interno)
+function wodHeadCell(c){ return wodCellJoin(c).replace(/[“”"]/g,'').trim(); }
+// ---- CAPA 4: tablas del documento -> líneas internas. Se clasifican por su FORMA:
+//   pesos (filas sexo × nivel) · por nivel (columnas = niveles) · una celda/columna (se aplana a texto)
+//   · distribución (columnas con listas de movimientos, lado a lado) · grilla genérica (tal cual)
 function wodTableToLines(rows){
   let R=(rows||[]).map(r=>(r||[]).map(c=>wodCleanRaw(c).replace(/\u000b/g,'\n').trim()));
   R=R.filter(r=>r.some(Boolean));
@@ -2613,35 +2663,40 @@ function wodTableToLines(rows){
   const keep=[]; for(let ci=0;ci<n;ci++) if(R.some(r=>r[ci])) keep.push(ci);
   R=R.map(r=>keep.map(ci=>r[ci]));
   const nc=keep.length, out=[];
-  // 1) pesos: filas "Mujeres/Hombres + nivel"
+  // título general: una fila con una sola celda escrita, arriba de todo, en una tabla de varias columnas
+  let title='';
+  if(nc>1 && R.length>1 && R[0].filter(Boolean).length===1 && R[0][0]){ title=wodHeadCell(R[0][0]); R=R.slice(1); }
+  // 1) pesos: filas "Mujeres/Hombres + nivel" (cualquier orden y ortografía)
   const di=R.findIndex(r=>wodIsSexLabel(r[0]));
   if(di>=0){
     const heads=R.slice(0,di).filter(h=>h.slice(1).some(Boolean));
-    out.push('TABLA'+(heads[0]?' | '+heads[0].slice(1).map(wodCellJoin).join(' | '):''));
-    if(heads[1]) out.push('SUBENCABEZADO | '+heads[1].slice(1).map(wodCellJoin).join(' | '));
+    // una fila de encabezado con una sola celda escrita (además de la primera) también es título
+    out.push('TABLA'+(heads[0]?' | '+heads[0].slice(1).map(wodHeadCell).join(' | '):''));
+    if(title) out.push('TITULO | '+title);
+    heads.slice(1).forEach(h=>out.push('SUBENCABEZADO | '+h.slice(1).map(wodHeadCell).join(' | ')));
     R.slice(di).forEach(r=>{ if(wodIsSexLabel(r[0])) out.push(r.map(wodCellJoin).join(' | ')); });
     out.push('FIN TABLA'); return out;
   }
   // 2) por nivel: encabezado Rx / Avanzado / Intermedio / Principiante, filas = movimientos
   const h0=R[0], hs=h0[0]?h0:h0.slice(1);
   if(R.length>1 && hs.length>=2 && hs.every(c=>wodLevelOf(c))){
-    out.push('TABLA NIVELES | '+hs.map(wodCellJoin).join(' | '));
+    out.push('TABLA NIVELES | '+hs.map(wodHeadCell).join(' | '));
+    if(title) out.push('TITULO | '+title);
     R.slice(1).forEach(r=>out.push((h0[0]?['']:[]).concat(r).map(wodCellJoin).join(' | ')));
     out.push('FIN TABLA'); return out;
   }
-  // 3) una celda o una columna: texto normal (título + ítems)
-  if(nc===1){ R.forEach(r=>wodFlatCell(r[0],out)); return out; }
-  // 4) "WOD A / WOD B" (activación del warm up): una columna detrás de la otra
-  if(h0.every(c=>/^WOD\s+[A-H]$/.test(wodFold(c)))){
-    h0.forEach((h,ci)=>{ if(ci) out.push(''); out.push('Activación '+h.trim()); R.slice(1).forEach(r=>{ if(r[ci]) wodFlatCell(r[ci],out); }); });
+  // 3) una celda o una columna: texto normal. Si la primera celda es un título (palabra clave o corta en mayúsculas), va como título.
+  if(nc===1){
+    if(title) out.push(title);
+    const first=wodCellLines(R[0][0]);
+    const isTitle=first.length===1 && (wodIsSubtitle(wodFold(first[0])) || (wodLooksCapsText(first[0]) && first[0].split(/\s+/).length<=6) || /:$/.test(first[0]));
+    R.forEach((r,ri)=>{ wodCellLines(r[0]).forEach(l=>{ if(ri===0 && isTitle) out.push(l); else out.push(/^\(/.test(l)?l:'- '+l); }); });
     return out;
   }
-  // 5) grilla genérica (estaciones, partes en columnas...)
-  let body=R;
-  while(body.length && body[0][0] && body[0].slice(1).every(c=>!c)){ const L=wodCellLines(body[0][0]); L.forEach(l=>out.push(/^\d/.test(l)?'- '+l:l)); body=body.slice(1); }
-  if(!body.length) return out;
-  out.push('TABLA GRILLA | '+body[0].map(wodCellJoin).join(' | '));
-  body.slice(1).forEach(r=>out.push(r.map(wodCellJoin).join(' | ')));
+  // 4) distribución / 5) grilla genérica: columnas lado a lado (las celdas conservan sus líneas)
+  out.push('TABLA GRILLA');
+  if(title) out.push('TITULO | '+title);
+  R.forEach(r=>out.push(r.map(c=>wodCellLines(c).join(WOD_CELL_NL).replace(/\|/g,'/')).join(' | ')));
   out.push('FIN TABLA');
   return out;
 }
@@ -2692,82 +2747,102 @@ function wodDriveWeeks(resp,today){
   });
   return {weeks,errors:global};
 }
-// ---- Presentación del WOD (solo visual: el texto del borrador no cambia) ----
-// Mayúsculas -> formato oración, respetando siglas. Texto que ya viene en minúsculas/Title Case no se toca.
-const WOD_ACR={wods:'WODs',wod:'WOD',tc:'TC',rx:'Rx',t2b:'T2B',k2c:'K2C',bmu:'BMU',hspu:'HSPU',kbs:'KBs',kb:'KB',dbs:'DBs',db:'DB',otm:'OTM',emom:'EMOM',amrap:'AMRAP',oh:'OH',hr:'HR'};
+// ---- Presentación del WOD (solo visual: el texto guardado no cambia) ----
+// Siglas que se respetan al pasar MAYÚSCULAS a formato oración. Lista única: agregar acá las nuevas.
+const WOD_ACRONYMS=['WOD','WODs','TC','Rx','T2B','K2C','BMU','HSPU','DU','KB','KBs','DB','DBs','OTM','EMOM','AMRAP','OH','HR','SkyErg','RowErg','BikeErg','HIIT','RM','1RM','GHD','AbMat','HS','MU','DL','PC','SC','C2B','TTB','HSW','KTE','SDHP','BJ','WB','HPC','HSC','PJ','SJ','OHS','FS','BS','EMOM','E2MOM','E3MOM','OT2M','OT3M','OT4M','c/l','c/u'];
+const WOD_ACR={}; WOD_ACRONYMS.forEach(a=>{ WOD_ACR[a.toLowerCase()]=a; });
 function wodCase(s){
   s=String(s==null?'':s);
   const up=(s.match(/[A-ZÁÉÍÓÚÑÜ]/g)||[]).length, low=(s.match(/[a-záéíóúñü]/g)||[]).length;
-  if(up<3 || low>Math.max(2,up*0.15)) return s;
+  if(up<3 || low>Math.max(2,up*0.15)) return s; // ya viene en minúsculas o Title Case: se deja como está
   let t=s.toLowerCase();
-  t=t.replace(/(^|[^\p{L}\d])(wods|wod|tc|rx|t2b|k2c|bmu|hspu|kbs|kb|dbs|db|otm|emom|amrap|oh|hr)(?=$|[^\p{L}\d])/gu,(m,a,w)=>a+WOD_ACR[w]);
-  t=t.replace(/(^|[^\p{L}])du(\s*(?:o|\/)\s*)su(?=$|[^\p{L}])/gu,'$1DU$2SU').replace(/(^|[^\p{L}])du(?=$|[^\p{L}])/gu,'$1DU');
+  t=t.replace(/(^|[^\p{L}\d])([\p{L}\d]+)(?=$|[^\p{L}\d])/gu,(m,a,w)=>a+(Object.prototype.hasOwnProperty.call(WOD_ACR,w)?WOD_ACR[w]:w));
+  t=t.replace(/\bc\s*\/\s*(l|u)\b/g,'c/$1');
+  t=t.replace(/(^|[^\p{L}])(?:du|DU)(\s*(?:o|\/)\s*)su(?=$|[^\p{L}])/gu,'$1DU$2SU').replace(/(\d\s*)su(?=$|[^\p{L}])/gu,'$1SU'); // "su" sola es palabra en castellano
+  t=t.replace(/\b(bloque|parte|secuencia|estaci[oó]n|sector|circuito|serie|wod)\s+([a-h])(?=$|[^\p{L}\d])/giu,(m,a,b)=>a+' '+b.toUpperCase());
   t=t.replace(/\bWOD ([a-h])(?=$|[^\p{L}])/gu,(m,x)=>'WOD '+x.toUpperCase());
   t=t.replace(/(^|[\s(,])([mh])(?=\s*:)/g,(m,a,x)=>a+x.toUpperCase());
   t=t.replace(/^([*¿¡"(\s]*)(\p{L})/u,(m,a,b)=>a+b.toUpperCase());
   return t;
 }
 function wodTitleCase(s){ return String(s||'').toLowerCase().replace(/(^|\s)(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()); }
-// Una línea de movimiento: reps a la izquierda, nombre, etiquetas (paréntesis o después de guion), pesos M/H en el texto, *
+// Referencia a una columna de tabla de pesos dentro de un texto: RONDA 1, PESO 2, PARTE 3, BLOQUE 4 (también "RONDA 1 - 2")
+function wodRefKeys(s){
+  const f=wodFold(s), out=[]; let m; const re=/\b(RONDAS?|PESOS?|PARTE|BLOQUE)\s*(\d+)(?:\s*-\s*(\d+))?/g;
+  while((m=re.exec(f))){ const k=m[1].replace(/S$/,''); out.push(k+' '+m[2]+(m[3]?'-'+m[3]:'')); }
+  return out;
+}
+// Una línea de movimiento: cantidad (primer token numérico completo, o MAX) a la izquierda, nombre, etiquetas, pesos M/H, *
 function wodParseMove(raw){
-  let s=wodCleanRaw(raw).replace(/[’‘′]/g,"'").replace(/[”“″]/g,'"').trim(), star=false, iw=null, pre=null, reps='';
+  let s=wodCleanRaw(raw).replace(/[’‘′´]/g,"'").replace(/[”“″]/g,'"').replace(/\s+/g,' ').trim(), star=false, iw=null, pre=null, reps='';
   const tags=[];
   if(/\*/.test(s)){ star=true; s=s.replace(/\*/g,''); }
+  // pesos dentro del texto: (M: 45/50/55/60, H: 60/70/80/90) o (MUJERES: ..., HOMBRES: ...)
   s=s.replace(/\(\s*(m(?:ujeres)?|f)\s*:\s*([\d\/.,\s]+?)\s*[,;]\s*(h(?:ombres)?)\s*:\s*([\d\/.,\s]+?)\s*\)/i,(m,a,b,c,d)=>{
     const sp=x=>x.split('/').map(v=>v.trim()).filter(Boolean); iw={F:sp(b),M:sp(d)}; return ' ';
   });
-  const pm=/^(MIN(?:UTO)?|PARTE|BLOQUE)\s*(\d+)\s*:\s*/i.exec(s);
-  if(pm){ pre=(/^min/i.test(pm[1])?'Minuto':wodTitleCase(pm[1]))+' '+pm[2]; s=s.slice(pm[0].length); }
+  const pm=/^(MIN(?:UTO)?|PARTE|BLOQUE|ESTACI[OÓ]N|RONDA)\s*(\d+|[A-H])\s*:\s*/i.exec(s);
+  if(pm){ pre=wodTitleCase(pm[1])+' '+pm[2].toUpperCase(); s=s.slice(pm[0].length); }
   const mh=/^(\d+)\s*\(\s*(?:mujeres|m)\s*\)\s*\/\s*(\d+)\s*\(\s*(?:hombres|h)\s*\)\s*/i.exec(s);
   if(mh){ reps=mh[1]+' / '+mh[2]; s=s.slice(mh[0].length); tags.push('M / H'); }
   else {
-    const rm=/^(\d+(?:[.,]\d+)?(?:\s*[\/\-–—]\s*\d+(?:[.,]\d+)?)*\s*['"]?)(?=\s|$)\s*/.exec(s);
-    if(rm && s.slice(rm[0].length).trim()){ reps=rm[1].replace(/\s*[–—-]\s*/g,' - ').trim(); s=s.slice(rm[0].length); }
+    const rm=/^((?:\d+(?:[.,]\d+)?\s*['"]?(?:\s*(?:[\/\-–—]|\sa\s)\s*\d+(?:[.,]\d+)?\s*['"]?)*)|MAX\b)(?=\s|$)\s*/i.exec(s);
+    if(rm && s.slice(rm[0].length).trim()){ reps=rm[1].toUpperCase()==='MAX'?'MAX':rm[1].replace(/\s*[–—-]\s*/g,' - ').replace(/\s*\/\s*/g,m=>/\s/.test(m)?' / ':'/').trim(); s=s.slice(rm[0].length); }
   }
   s=s.replace(/\(([^)]*)\)/g,(m,t)=>{ if(t.trim()) tags.push(t.trim()); return ' '; }).replace(/\(([^)]*)$/,(m,t)=>{ if(t.trim()) tags.push(t.trim()); return ' '; });
   const parts=s.split(/\s+[-–—]\s+/); s=parts.shift(); parts.forEach(p=>{ if(p.trim()) tags.push(p.trim()); });
-  const name=s.replace(/\s+/g,' ').replace(/\s+([,.;:])/g,'$1').trim();
-  return {reps, name:wodCase(name), tags:[...new Set(tags.map(wodCase))], star, iw, pre};
+  const name=s.replace(/\s+/g,' ').replace(/\s+([,.;:])/g,'$1').replace(/^[-–—:,\s]+/,'').trim();
+  const T=[...new Set(tags.map(wodCase))];
+  return {reps, name:wodCase(name), tags:T, star, iw, pre, refs:wodRefKeys(T.join(' ')+' '+(pre||''))};
 }
-// Líneas con formato del WOD: badge, chips y lo que sobra (texto que no es formato)
+// ---- Metadatos: formato, TC, partner. Por segmento ("A - B - C"): un segmento es metadato solo si es TODO formato;
+// si tiene otras palabras, se deja entero como texto (así nunca se pierde una palabra) ----
 function wodFormatInfo(line){
   const out={badge:null,chips:[],residue:[],consumed:false};
-  const lad=/^(\d+(?:\s*-\s*\d+){2,})$/.exec(wodFold(line));
+  const whole=wodFold(line);
+  const lad=/^(\d+(?:\s*-\s*\d+){2,})$/.exec(whole);
   if(lad){ out.badge='Escalera'; out.chips.push({k:'ladder',txt:lad[1].replace(/\s*-\s*/g,'-')}); out.consumed=true; return out; }
-  const segs=wodCleanRaw(line).trim().split(/\s+[-–—]\s+/);
-  segs.forEach(seg=>{
-    let r=' '+wodFold(seg)+' ', m, took=false;
-    const take=re=>{ const x=re.exec(r); if(x){ r=r.replace(re,' '); took=true; } return x; };
-    take(/\bPARTNER\s+WODS?\b/); take(/^\s*WODS?(?:\s+[A-H])?(?=\s|$)/);
-    if((m=take(/\bTC\s*:?\s*((?:\d+ *'? *(?:\/ *)?)+)/))) out.chips.push({k:'tc',txt:'TC '+wodFmtTc(m[1]).replace(/\s*\/\s*$/,'')});
-    if(take(/\bFOR\s*TIME\b/)) out.badge=out.badge||'For time';
-    if((m=take(/\bAMRAP\b\s*(\d+\s*'?)?/))){ out.badge=out.badge||'AMRAP'; if(m[1]) out.chips.push({k:'clock',txt:m[1].replace(/\s/g,'').replace(/'?$/,"'")}); }
-    if((m=take(/\b(OTM|EMOM)\b\s*(?:X\s*)?(\d+\s*'?)?/))){ out.badge=out.badge||m[1]; if(m[2]) out.chips.push({k:'clock',txt:m[2].replace(/\s/g,'').replace(/'?$/,"'")}); }
+  const q=x=>String(x||'').replace(/\s/g,'');
+  wodCleanRaw(line).trim().split(/\s+[-–—]\s+/).forEach(seg=>{
+    let r=' '+wodFold(seg)+' ', m; const badge=[], chips=[];
+    const take=re=>{ const x=re.exec(r); if(x) r=r.replace(re,' '); return x; };
+    if(take(/\b(PARTNER|TEAM)\s+WODS?\b|\bWODS?\s+EN\s+(PAREJAS|EQUIPOS?|TRIOS)\b/)) chips.push({k:'partner',txt:/TEAM/.test(seg.toUpperCase())?'Team':/EQUIPO/.test(seg.toUpperCase())?'Equipos':'Partner'});
+    take(/^\s*WODS?(?:\s+[A-H])?(?=\s|$)/);
+    if(take(/\b(EN\s+)?(PAREJAS|PARTNER)\b/)) chips.push({k:'partner',txt:'Partner'});
+    if((m=take(/\(?\s*\b(?:TC|TIME\s*CAP)\s*:?\s*((?:\d+\s*['"]?\s*(?:\/\s*)?)+)\)?/))) chips.push({k:'tc',txt:'TC '+wodFmtTc(m[1]).replace(/\s*\/\s*$/,'')});
+    if(take(/\bFOR\s*TIME\b/)) badge.push('For time');
+    if((m=take(/\bAMRAP\b\s*(\d+\s*'?)?/))){ badge.push('AMRAP'); if(m[1]) chips.push({k:'clock',txt:q(m[1]).replace(/'?$/,"'")}); }
+    if((m=take(/\b(?:E(\d)MOM|OT(\d)M)\b\s*(?:X\s*(\d+))?(?:\s*\(\s*(\d+\s*')\s*\))?/))){ const n=m[1]||m[2]; badge.push(m[1]?'EMOM':'OTM'); chips.push({k:'clock',txt:(m[1]?'E'+n+'MOM':'OT'+n+'M')+(m[3]?' x '+m[3]:'')+(m[4]?' ('+q(m[4])+')':'')}); }
+    if((m=take(/\b(OTM|EMOM)\b\s*(?:X\s*)?(\d+\s*'?)?/))){ badge.push(m[1]); if(m[2]) chips.push({k:'clock',txt:/'/.test(m[2])?q(m[2]):'x '+q(m[2])}); }
     if((m=take(/(\d+\s*['"]?(?:\s*\d+\s*")?)\s*WORK'?\s*X\s*(\d+\s*['"]?)\s*(REST|WORK)?'?\s*(?:\(\s*X\s*(\d+)\s*(,\s*ALTERNO\s*)?\))?\s*(?:\(\s*(\d+\s*')\s*\))?/))){
-      out.badge=out.badge||'Intervalos';
-      const q=x=>x.replace(/\s/g,'');
+      badge.push('Intervalos');
       let txt=q(m[1])+' work x '+q(m[2])+(m[3]?' '+m[3].toLowerCase():'');
       if(m[4]) txt+=' · x'+m[4];
       if(m[6]) txt+=' ('+q(m[6])+')';
-      out.chips.push({k:'interval',txt});
-      if(m[5]) out.chips.push({k:'alt',txt:'Alterno'});
+      chips.push({k:'interval',txt});
+      if(m[5]) chips.push({k:'alt',txt:'Alterno'});
     }
-    if((m=take(/^\s*(\d+(?:\s*-\s*\d+){2,})\s*$/))){ out.badge=out.badge||'Escalera'; out.chips.push({k:'ladder',txt:m[1].replace(/\s*-\s*/g,'-')}); }
-    if(take(/\bALTERNO\b/) && !out.chips.some(c=>c.k==='alt')) out.chips.push({k:'alt',txt:'Alterno'});
-    const rest=r.replace(/[\s\-·,:;()]+/g,'');
-    if(took) out.consumed=true;
-    if(rest) out.residue.push(seg.trim());
+    if((m=take(/\b(TABATA|CHIPPER|LADDER|ESCALERA|DEATH\s+BY)\b/))) badge.push({TABATA:'Tabata',CHIPPER:'Chipper',LADDER:'Escalera',ESCALERA:'Escalera'}[m[1]]||'Death by');
+    if(take(/\(\s*ALTERNO\s*\)|\bALTERNO\b/)) chips.push({k:'alt',txt:'Alterno'});
+    if(r.replace(/[\s\-·,:;()]+/g,'')){ out.residue.push(seg.trim()); return; } // segmento con otras palabras: queda como texto
+    if(!badge.length && !chips.length) return;
+    out.consumed=true; if(!out.badge && badge.length) out.badge=badge[0];
+    chips.forEach(c=>{ if(!out.chips.some(x=>x.txt===c.txt)) out.chips.push(c); });
   });
   return out;
 }
+// Subtítulo por palabra clave: parte, bloque, rondas, minuto, estación, secuencia, buy in/out...
 function wodIsSubtitle(f){
-  return /^ACTIVACION\b/.test(f) || /^(BLOQUE|PARTE|RONDAS?|MIN(UTO)?)\s*\d+\b/.test(f) || /^\d+\s*(RONDAS?|PARTES)\b/.test(f) || /^WOD\s+[A-H]$/.test(f)
-    || /^[\d'"\s]+X[\d'"\s()X,]+$/.test(f) || (/\b\d+\s*RONDAS?\b/.test(f) && f.split(' ').length<=5);
+  return /^ACTIVACION\b/.test(f) || /^(BLOQUE|PARTE|RONDAS?|MIN(UTO)?|ESTACION|SECUENCIA|CIRCUITO|SERIE)\s*(\d+|[A-H])\b/.test(f)
+    || /^(MID\s+)?(BUY\s*-?\s*IN|BUY\s*-?\s*OUT|CASH\s*-?\s*OUT)\b/.test(f) || /^\d+\s*(RONDAS?|PARTES|VUELTAS|SERIES)\b/.test(f) || /^WOD\s+[A-H]$/.test(f)
+    || /^[\d'"\s]+X[\d'"\s()X,]+$/.test(f) || (/\b\d+\s*RONDAS?\b/.test(f) && f.split(' ').length<=5) || /^(\d+\s*-\s*){2,}\d+$/.test(f) || /^(\d+\s*[º°ª]\s*-\s*)+\d+\s*[º°ª]$/.test(f);
 }
+// Nota por palabra clave: descansos e instrucciones
 function wodIsNote(f){
-  return /^(REST|DESCANSO|AL PRINCIPIO|AL FINAL|SI ES NECESARIO|OBJETIVOS? GRUPAL|EL OBJETIVO|ALTERNAN|BUSCAR|REPETICIONES POR|DEBE|LA PAUSA|PUEDEN|\*)/.test(f);
+  return /^(REST|DESCANSO|PAUSA|AL PRINCIPIO|AL FINAL|SI ES NECESARIO|OBJETIVOS?\b|EL OBJETIVO|ALTERNAN|ALTERNO\s+\w|BUSCAR|BUSCO|REPETICIONES POR|DEBE|LA PAUSA|PUEDEN|ARMAR|NOTA|IMPORTANTE|ENTRE\b|CADA\b|\*)/.test(f);
 }
-function wodLooksCapsText(s){ const up=(s.match(/[A-ZÁÉÍÓÚÑ]/g)||[]).length, low=(s.match(/[a-záéíóúñ]/g)||[]).length; return up>=6 && low<=Math.max(2,up*0.15) && s.trim().split(/\s+/).length>=3; }
+function wodLooksCapsText(s){ const up=(s.match(/[A-ZÁÉÍÓÚÑ]/g)||[]).length, low=(s.match(/[a-záéíóúñ]/g)||[]).length; return up>=2 && low<=Math.max(2,up*0.15); }
+function wodStartsQty(s){ return /^\s*(\d|MAX\b)/i.test(wodCleanRaw(s)); }
 // Líneas de texto (warm up) -> mismo formato que contentLines
 function wodLinesFromText(text){
   const out=[]; let coll=null;
@@ -2784,22 +2859,19 @@ function wodLinesFromText(text){
   });
   return out;
 }
-// Columnas paralelas (BLOQUE 1 | BLOQUE 3) -> una columna detrás de la otra; si son bloques numerados, en orden
+// Columnas paralelas escritas con tabs (BLOQUE 1 | BLOQUE 3) -> una columna detrás de la otra; si son bloques numerados, en orden
 function wodFlatten(lines){
   const out=[]; let i=0;
   while(i<lines.length){
     const L=lines[i];
     if(L.t!=='cols'){ out.push(L); i++; continue; }
-    // corridas de columnas separadas por líneas vacías: se concatenan columna por columna
     const n=L.cells.length, cols=Array.from({length:n},()=>[]); let j=i;
     while(j<lines.length){
       while(j<lines.length && lines[j].t==='cols' && lines[j].cells.length===n){ lines[j].cells.forEach((c,ci)=>cols[ci].push(c)); j++; }
       let k=j; while(k<lines.length && lines[k].t==='blank') k++;
       if(k<lines.length && lines[k].t==='cols' && lines[k].cells.length===n) j=k; else break;
     }
-    const groups=cols;
-    const split=[]; groups.forEach(g=>{ let curG=[]; g.forEach(c=>{ if(curG.length && !c.mov && /^(?:BLOQUE|PARTE)\s*\d+/.test(wodFold(c.s))){ split.push(curG); curG=[]; } curG.push(c); }); if(curG.length) split.push(curG); });
-    groups.length=0; split.forEach(g=>groups.push(g));
+    const groups=[]; cols.forEach(g=>{ let curG=[]; g.forEach(c=>{ if(curG.length && !c.mov && /^(?:BLOQUE|PARTE)\s*\d+/.test(wodFold(c.s))){ groups.push(curG); curG=[]; } curG.push(c); }); if(curG.length) groups.push(curG); });
     const num=g=>{ const m=/^(?:BLOQUE|PARTE)\s*(\d+)/.exec(wodFold(g[0].s)); return m?+m[1]:null; };
     if(groups.length>1 && groups.every(g=>num(g)!==null)) groups.sort((a,b)=>num(a)-num(b));
     groups.forEach((g,gi)=>{ if(gi) out.push({t:'blank'}); g.forEach(c=>out.push(c.mov?{t:'mov',s:c.s}:{t:'text',s:c.s})); });
@@ -2807,89 +2879,181 @@ function wodFlatten(lines){
   }
   return out;
 }
-function wodSubText(raw,tcDup){
-  let t=wodCleanRaw(raw).trim().replace(/[’‘′]/g,"'").replace(/[”“″]/g,'"').replace(/\s+[-–—]\s+/g,' · ').replace(/\bTC\s*:\s*/gi,'TC ');
-  if(tcDup) t=t.replace(new RegExp('\\s*·?\\s*'+tcDup.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*$','i'),'');
-  return wodCase(t.replace(/^[\s·]+|[\s·:]+$/g,''));
+// Texto de un subtítulo: separa etiquetas (paréntesis) y chips de formato/TC propios de esa parte
+function wodSubParts(raw,wodTc){
+  let t=wodCleanRaw(raw).trim().replace(/[’‘′´]/g,"'").replace(/[”“″]/g,'"').replace(/\s+/g,' ');
+  const chips=[], tags=[];
+  // paréntesis: si es formato/TC va a chip; si no, etiqueta
+  t=t.replace(/\(([^)]*)\)/g,(m,inner)=>{ const fi=wodFormatInfo(inner); if(fi.consumed&&!fi.residue.length){ fi.chips.forEach(c=>chips.push(c)); if(fi.badge&&!fi.chips.length) chips.push({k:'fmt',txt:fi.badge}); } else if(inner.trim()) tags.push(inner.trim()); return ' '; });
+  const segs=t.split(/\s+[-–—]\s+/).map(x=>x.trim()).filter(Boolean);
+  const keep=[];
+  segs.forEach((seg,i)=>{
+    const fi=i>0?wodFormatInfo(seg):null;
+    if(fi && fi.consumed && !fi.residue.length){ if(fi.badge) chips.push({k:'fmt',txt:fi.badge}); fi.chips.forEach(c=>chips.push(c)); }
+    else keep.push(seg);
+  });
+  const uniq=[]; chips.forEach(c=>{ if(!(wodTc && c.k==='tc' && c.txt===wodTc) && !uniq.some(x=>x.txt===c.txt)) uniq.push(c); });
+  return {txt:wodCase(keep.join(' · ').replace(/[\s:·]+$/,'')), tags:tags.map(wodCase), chips:uniq};
 }
-// Arma la vista de un WOD: {name, badge, chips, items}. items: sub | row | note | gap. Los pesos se agregan con wodApplyWeights.
+// Grilla: "data" (celdas cortas, por ronda/movimiento) -> tabla real; "layout" (listas de movimientos) -> columnas lado a lado,
+// con cada línea parseada como movimiento (así también reciben chips de peso)
+function wodGridItem(tb){
+  const rows=(tb.rows||[]).map(r=>r.map(c=>String(c||'')));
+  const n=Math.max(1,...rows.map(r=>r.length));
+  // datos: todas las celdas de una línea y el cuerpo (sin la primera fila ni la primera columna) mayormente números
+  const body=[]; rows.slice(1).forEach(r=>r.slice(1).forEach(c=>{ if(c.trim()) body.push(c); }));
+  const isData=rows.length>=2 && rows.every(r=>r.every(c=>!c.includes('\n'))) && body.length>0 && body.filter(c=>/^\s*([\dX—-]|max\b)/i.test(c)).length>=body.length*0.6;
+  if(isData) return {k:'grid',tb,mode:'data',rows};
+  const cols=[];
+  for(let c=0;c<n;c++){
+    const titles=[], lines=[];
+    rows.forEach(r=>{ const L=String(r[c]||'').split('\n').filter(Boolean); if(L.length===1 && !lines.length && (!wodStartsQty(L[0])||wodIsSubtitle(wodFold(L[0])))) titles.push(L[0]); else L.forEach(l=>lines.push(l)); });
+    const rws=[]; lines.forEach(l=>{
+      // esquema suelto ("16 - 12 - 8") dentro de una columna: rótulo de lo que sigue, no un movimiento
+      if(/^(\d+\s*[º°ª]?\s*(?:[-–—\/]|\sa\s)\s*)+\d+\s*[º°ª]?$/.test(wodCleanRaw(l).trim())){ rws.push({k:'row',scheme:true,reps:'',name:wodCleanRaw(l).trim().replace(/\s*[–—-]\s*/g,' - '),tags:[],chips:[],sub:[]}); return; }
+      const mv=wodParseMove(l); if(!mv.name && !mv.reps && mv.tags.length && rws.length){ mv.tags.forEach(t=>rws[rws.length-1].tags.push(t)); return; }
+      rws.push({k:'row',reps:mv.reps,name:mv.name||mv.tags.join(' · '),tags:mv.name?mv.tags:[],star:mv.star,iw:mv.iw,refs:mv.refs,chips:[],sub:[]}); });
+    if(titles.length||rws.length) cols.push({titles,rows:rws});
+  }
+  return {k:'grid',tb,mode:'layout',cols};
+}
+// Texto de un subtítulo en una sola línea (para títulos de grillas)
+function wodSubText(raw){ const p=wodSubParts(raw,''); return [p.txt].concat(p.tags.map(t=>'('+t+')')).concat(p.chips.map(c=>c.txt)).filter(Boolean).join(' '); }
+// ---- CAPA 3: clasificación de cada línea de un WOD -> {name, badge, chips, items, warnings}
+// Prioridad (la primera que aplica gana):
+//   0. Se descarta: "TABLA DE PESOS RECOMENDADOS" (rótulo de la tabla), "...", "REGISTRO:" viejo.
+//   1. METADATO: la línea es solo formato / TC / partner / alterno. En la cabecera del WOD o suelta -> chips del WOD;
+//      si es un segundo formato distinto, o está entre partes -> subtítulo de esa parte con sus chips.
+//   2. SUBTÍTULO por palabra clave (PARTE, BLOQUE, N RONDAS, MINUTO, ESTACIÓN, SECUENCIA, BUY IN/OUT, esquema 20-40-60).
+//   3. NOTA por palabra clave (REST, AL PRINCIPIO, SI ES NECESARIO, OBJETIVOS, EL OBJETIVO, BUSCAR...). "AL PRINCIPIO/AL FINAL" se lleva
+//      adentro los movimientos que siguen.
+//   4. SUBTÍTULO genérico: línea corta en mayúsculas seguida de movimientos ("SQUAT CLEAN", "BARBELL COMPLEX (x4, x5, o x6)").
+//   5. MOVIMIENTO: ítem de lista, o línea que empieza con cantidad (número o MAX).
+//   6. NOTA genérica: línea larga (5+ palabras) o entre paréntesis.
+//   7. TEXTO LIBRE: lo que no encaja; se muestra limpio tal cual y queda una advertencia para el admin.
 function wodPresent(w,opts){
   opts=opts||{};
-  // las tablas de pesos/niveles se muestran como chips y en "Ver tabla completa"; las grillas, en su lugar
-  const lines=wodFlatten((opts.lines||(w&&w.contentLines)||[]).map(l=>{ if(l.t!=='table') return l; const tb=w&&w.weightTables&&w.weightTables[l.i]; return tb&&tb.kind==='grid'?{t:'tablex',tb}:null; }).filter(Boolean));
-  const chips=[]; let badge=null;
-  const addChip=c=>{ if(!chips.some(x=>x.txt===c.txt)) chips.push(c); };
-  if(!opts.warm){
-    if(w.timeCap) addChip({k:'tc',txt:'TC '+w.timeCap});
-    if(w.partner) addChip({k:'partner',txt:'Partner'});
-    if(w.sector) addChip({k:'sector',txt:'Sector '+wodTitleCase(w.sector)});
-  }
-  const tcTxt=w&&w.timeCap?'TC '+w.timeCap:'';
+  w=w||{};
+  const lines=wodFlatten((opts.lines||w.contentLines||[]).map(l=>{ if(l.t!=='table') return l; const tb=w.weightTables&&w.weightTables[l.i]; return tb&&tb.kind==='grid'?{t:'tablex',tb}:null; }).filter(Boolean));
+  const extra=!opts.warm && w.titleExtra ? w.titleExtra : ''; // lo que venía después del nombre del WOD
+  const chips=[], warnings=[]; let badge=null;
+  const addChip=c=>{ if(c && String(c.txt||'').trim() && !chips.some(x=>x.txt===c.txt)) chips.push(c); };
+  if(!opts.warm){ if(w.partner) addChip({k:'partner',txt:'Partner'}); if(w.sector) addChip({k:'sector',txt:'Sector '+wodTitleCase(w.sector)}); }
   const items=[]; let header=!opts.warm, cur=null, lastRow=null;
+  const wodTc=()=>{ const c=chips.find(x=>x.k==='tc'); return c?c.txt:''; };
   const pushRow=(s)=>{
     const mv=wodParseMove(s);
-    if(mv.pre) pushSub(mv.pre,mv.pre);
-    const row={k:'row',reps:mv.reps,name:mv.name,tags:mv.tags,star:mv.star,iw:mv.iw,chips:[],sub:[]};
-    // una aclaración suelta ("(DIVIDEN)") se pega al movimiento anterior, nunca queda sola
-    if(!row.name && !row.reps && row.tags.length){ const prev=lastRow; if(prev){ row.tags.forEach(t=>{ if(!prev.tags.includes(t)) prev.tags.push(t); }); return; } }
-    if(!row.name && !row.reps && !row.tags.length) return;
-    lastRow=row;
+    if(mv.pre) pushSub({txt:mv.pre,tags:[],chips:[]},mv.pre);
+    const row={k:'row',reps:mv.reps,name:mv.name,tags:mv.tags,star:mv.star,iw:mv.iw,refs:mv.refs,chips:[],sub:[]};
+    if(!row.name && !row.reps && row.tags.length){ // aclaración suelta "(DIVIDEN)": se pega al movimiento anterior
+      if(lastRow){ row.tags.forEach(t=>{ if(!lastRow.tags.includes(t)) lastRow.tags.push(t); }); return; }
+      pushNote(row.tags.join(' · '),false); return;
+    }
+    if(!row.name && !row.reps) return;
+    // cantidad sin movimiento ("10 – 8 – 6 – 4 – 2 (RONDAS A COMPLETAR)"): es el esquema de la parte, no una fila suelta
+    if(!row.name){ if(/^(\d+\s*-\s*){2,}\d+$/.test(row.reps) && !badge) badge='Escalera'; pushSub({txt:row.reps,tags:row.tags,chips:[]},s); return; }
+    header=false; lastRow=row;
     if(cur && cur.k==='note' && cur.absorb){ cur.rows.push(row); return; }
     items.push(row); cur=row;
   };
-  const pushSub=(txt,raw)=>{
+  const pushSub=(p,raw)=>{
+    header=false;
+    if(!p.txt && !p.chips.length && !p.tags.length) return;
     const last=items[items.length-1];
-    if(last && last.k==='sub' && cur===last){ last.txt+=' · '+txt; last.raw+=' '+raw; return; }
-    const it={k:'sub',txt,raw,chips:[]}; items.push(it); cur=it;
+    if(last && last.k==='sub' && cur===last && p.txt && /^(BLOQUE|PARTE|ESTACION|SECUENCIA|CIRCUITO|SERIE|MIN(UTO)?|RONDA|WOD|ACTIVACION|BUY|MID|CASH)\b/.test(wodFold(last.raw)) && !/\d+\s*RONDAS?|-.*\d/.test(wodFold(last.raw).replace(/^(BLOQUE|PARTE|ESTACION|SECUENCIA|CIRCUITO|SERIE|MIN(UTO)?|RONDA)\s*(\d+|[A-H])/,''))){ last.txt=[last.txt,p.txt].filter(Boolean).join(' · '); last.raw+=' '+raw; p.tags.forEach(t=>last.tags.push(t)); p.chips.forEach(c=>last.chipsFmt.push(c)); return; }
+    if(!p.txt){ // solo chips de formato: se suman a la parte actual o a la anterior
+      const host=(last&&last.k==='sub')?last:null;
+      if(host){ p.chips.forEach(c=>{ if(!host.chipsFmt.some(x=>x.txt===c.txt)) host.chipsFmt.push(c); }); return; }
+      p={txt:p.chips.map(c=>c.txt).join(' · '),tags:p.tags,chips:[]};
+    }
+    const it={k:'sub',txt:p.txt,raw,tags:p.tags.slice(),chipsFmt:p.chips.slice(),chips:[]}; items.push(it); cur=it;
   };
-  lines.forEach(L=>{
-    if(L.t==='tablex'){ if(L.tb && L.tb.kind==='grid'){ items.push({k:'grid',tb:L.tb}); cur=null; header=false; } return; }
+  const pushNote=(raw,absorb,icon,noMerge)=>{
+    const f=wodFold(raw);
+    const it={k:'note',raw:raw.replace(/^\*\s*/,''),icon:icon||(/^(REST|DESCANSO|PAUSA)\b/.test(f)?'rest':'info'),rows:[],absorb:!!absorb};
+    // una instrucción cortada en dos líneas se une (solo líneas de texto común, nunca aclaraciones ni lo que va después del nombre)
+    if(!noMerge && cur && cur.k==='note' && !cur.noMerge && !cur.rows.length && !it.absorb && !cur.absorb && cur.icon===it.icon && cur.raw && !/[.:]$/.test(cur.raw.trim())){ cur.raw+=' '+it.raw; return; }
+    it.noMerge=!!noMerge;
+    items.push(it); cur=it;
+  };
+  if(extra){ const fx=wodFormatInfo(extra); if(fx.consumed){ if(fx.badge) badge=fx.badge; fx.chips.forEach(addChip); } fx.residue.forEach(x=>pushNote(x,false,null,true)); if(!fx.consumed && !fx.residue.length) pushNote(extra,false,null,true); }
+  const nextMov=i=>{ for(let k=i+1;k<lines.length;k++){ if(lines[k].t==='blank') continue; return lines[k].t==='mov'; } return false; };
+  lines.forEach((L,i)=>{
+    if(L.t==='tablex'){ if(L.tb && L.tb.kind==='grid'){ items.push(wodGridItem(L.tb)); cur=null; header=false; } return; }
     if(L.t==='blank'){ if(cur && ((cur.k==='note' && cur.absorb && !cur.rows.length) || cur.k==='sub')) return; if(items.length && items[items.length-1].k!=='gap') items.push({k:'gap'}); cur=null; return; }
     if(L.t==='mov'){ pushRow(L.s); return; }
-    const t=L.s.trim(), f=wodFold(t);
-    if(/^\*?TABLA DE PESOS/.test(f) || /^(\.{2,}|…)$/.test(t) || /^REGISTRO\s*:/.test(f)) return;
-    if(wodIsSubtitle(f)){
-      header=false;
-      const fi=wodFormatInfo(t); if(!badge && fi.badge) badge=fi.badge;
-      if(/^\d+\s*RONDAS?\b/.test(f) && !badge) badge='Rondas';
-      const pm=/^(PARTE|BLOQUE|MIN(?:UTO)?)\s*(\d+)\s*:\s*(.+)$/.exec(f);
-      if(pm){ const rest=t.replace(/^[^:]*:\s*/,''); pushSub((/^MIN/.test(pm[1])?'Minuto':wodTitleCase(pm[1]))+' '+pm[2],t); pushRow(rest); return; }
-      pushSub(wodSubText(t,tcTxt),t); return;
-    }
+    const t=wodCleanRaw(L.s).trim(), f=wodFold(t);
+    if(!t) return;
+    // 0. descartables
+    if(/^\*?\s*TABLA DE PESOS/.test(f) || /^(\.{2,}|…)$/.test(t) || /^REGISTRO\s*:/.test(f)) return;
+    // 1. metadato
     const fi=wodFormatInfo(t);
-    if(fi.consumed){
-      if(!badge && fi.badge) badge=fi.badge;
-      if(header){
+    if(fi.consumed && !wodIsSubtitle(f)){
+      const onlyTc=!fi.badge && fi.chips.every(c=>c.k==='tc');
+      const otherFmt=fi.badge && badge && fi.badge!==badge;
+      if((header && !otherFmt) || onlyTc){
+        if(fi.badge && !badge) badge=fi.badge;
         fi.chips.forEach(addChip);
-        fi.residue.forEach(r=>{ const it={k:'note',txt:wodCase(r),icon:'info',rows:[]}; items.push(it); cur=it; });
+        fi.residue.forEach(r=>pushNote(r,false));
         return;
       }
-      const txt=wodSubText(t,tcTxt); if(txt) pushSub(txt,t); return;
+      if(!badge && fi.badge) badge=fi.badge;
+      const p=wodSubParts(t,wodTc());
+      // la línea es solo formato: el subtítulo es el formato mismo
+      if(!p.txt && fi.badge) p.txt=fi.badge;
+      pushSub({txt:p.txt,tags:p.tags,chips:p.chips.filter(c=>!(c.k==='fmt'&&c.txt===p.txt))},t);
+      return;
     }
+    // 2. subtítulo por palabra clave
+    if(wodIsSubtitle(f)){
+      if(/^\d+\s*RONDAS?\b/.test(f) && !badge && !items.some(x=>x.k==='row')) badge='Rondas';
+      if(/^(\d+\s*-\s*){2,}\d+$/.test(f) && !badge) badge='Escalera';
+      // "ETIQUETA: 40 Pull Ups" -> subtítulo + movimiento
+      const pm=/^([^:]{2,40}?)\s*:\s*(.+)$/.exec(t);
+      if(pm && wodStartsQty(pm[2]) && /\p{L}{2,}/u.test(pm[2].replace(/\b(TC|MIN|SEG|MTS|CAL)\b/gi,'')) && !/\bTC\s*$/i.test(pm[1]) && wodIsSubtitle(wodFold(pm[1]))){ pushSub(wodSubParts(pm[1],wodTc()),t); pushRow(pm[2]); return; }
+      pushSub(wodSubParts(t,wodTc()),t); return;
+    }
+    // 3. nota por palabra clave
+    if(wodIsNote(f)){ pushNote(t,/^AL (PRINCIPIO|FINAL)\b/.test(f)); header=false; return; }
+    // 4. subtítulo genérico: corta, en mayúsculas, seguida de movimientos
+    const nw=t.replace(/\([^)]*\)/g,'').trim().split(/\s+/).length;
+    if(!wodStartsQty(t) && nw<=6 && wodLooksCapsText(t.replace(/\([^)]*\)/g,'')) && nextMov(i)){ pushSub(wodSubParts(t,wodTc()),t); return; }
+    // 5. movimiento: empieza con cantidad
+    if(wodStartsQty(t)){ pushRow(t); return; }
+    // aclaración entre paréntesis suelta
+    if(/^\(.*\)$/.test(t)){ if(lastRow && !nextMov(i) && cur===lastRow){ lastRow.tags.push(wodCase(t.slice(1,-1).trim())); return; } pushNote(t.slice(1,-1).trim(),false,null,true); return; }
+    // 6. nota genérica: línea larga
+    if(t.split(/\s+/).length>=5 || wodLooksCapsText(t) && t.split(/\s+/).length>=3){ pushNote(t,false); header=false; return; }
+    // 7. texto libre
     header=false;
-    if(wodIsNote(f) || wodLooksCapsText(t)){
-      const it={k:'note',raw:t.replace(/^\*\s*/,''),icon:/^(REST|DESCANSO)\b/.test(f)?'rest':'info',rows:[],absorb:/^AL (PRINCIPIO|FINAL)\b/.test(f)};
-      if(cur && cur.k==='note' && cur.raw && !cur.rows.length && !it.absorb && cur.icon===it.icon && !cur.absorb){ cur.raw+=' '+it.raw; return; }
-      items.push(it); cur=it; return;
-    }
-    pushRow(t);
+    items.push({k:'text',txt:wodCase(t)}); cur=null;
+    warnings.push('Línea mostrada como texto libre: "'+t+'"');
   });
   items.forEach(it=>{ if(it.k==='note' && it.raw!=null) it.txt=wodCase(it.raw); });
+  // limpieza: nada vacío
+  for(let k=items.length-1;k>=0;k--){ const it=items[k]; if((it.k==='sub'&&!String(it.txt||'').trim()&&!it.chipsFmt.length) || (it.k==='note'&&!String(it.txt||'').trim()&&!it.rows.length) || (it.k==='text'&&!String(it.txt||'').trim())) items.splice(k,1); }
+  for(let k=items.length-1;k>0;k--) if(items[k].k==='gap'&&items[k-1].k==='gap') items.splice(k,1);
   while(items.length && items[items.length-1].k==='gap') items.pop();
   while(items.length && items[0].k==='gap') items.shift();
-  if(!badge){ const all=lines.filter(l=>l.t==='text').map(l=>wodFold(l.s)); if(all.some(f=>/^\d+\s*RONDAS?\b/.test(f))) badge='Rondas'; }
-  const name=opts.warm?'WARM UP':(w.partner&&w.id==='U'?'PARTNER WOD':(w.title||'WOD').toUpperCase());
-  return {name,badge:opts.warm?null:badge,chips,items,top:[],fallback:[]};
+  const name=opts.warm?'WARM UP':(w.partner&&/^U/.test(w.id||'')&&(!w.title||w.title==='WOD')?'PARTNER WOD':String(w.title||'WOD').toUpperCase());
+  return {name,badge:opts.warm?null:badge,chips,items,top:[],fallback:[],warnings};
 }
 // Recorre todas las filas (también las que están dentro de notas)
-function wodEachRow(P,fn){ P.items.forEach(it=>{ if(it.k==='row') fn(it); if(it.k==='note') it.rows.forEach(fn); }); }
+function wodEachRow(P,fn){ P.items.forEach(it=>{ if(it.k==='row') fn(it); if(it.k==='note') it.rows.forEach(fn); if(it.k==='grid'&&it.cols) it.cols.forEach(c=>c.rows.forEach(fn)); }); }
 function wodNameMatch(name,label){
   const words=wodFold(label).replace(/[^A-Z0-9 ]/g,' ').split(/\s+/).filter(x=>x.length>=2);
   if(!words.length) return false;
   const re=new RegExp('(^|[^A-Z0-9])'+words.map(x=>x.replace(/S$/,'')+'S?').join('\\s+')+'($|[^A-Z0-9])');
   return re.test(wodFold(name).replace(/[^A-Z0-9 ]/g,' ').replace(/\s+/g,' '));
 }
-function wodBlockKey(h){ const f=wodFold(h), m=/^(BLOQUE|PARTE|PESO)\s*(\d+)/.exec(f); if(m) return {re:new RegExp('\\b'+m[1]+'\\s*'+m[2]+'\\b'),ab:(m[1]==='BLOQUE'?'B':'P')+m[2]}; const r=/^RONDAS?\s*(\d+)\s*-\s*(\d+)/.exec(f); if(r) return {re:new RegExp('\\bRONDAS?\\s*'+r[1]+'\\s*-\\s*'+r[2]+'\\b'),ab:'R'+r[1]+'-'+r[2]}; return null; }
+// Columna que nombra una parte de la clase: BLOQUE 1, PARTE A, PESO 2, ESTACIÓN 3, RONDA 1, RONDA 1 - 2, "1° - 2°", "3º"
+function wodBlockKey(h){
+  const raw=wodFold(h), ord=/[º°ª]/.test(raw), f=raw.replace(/\s*[º°ª]/g,'').replace(/\s*·.*$/,'').trim(); let m;
+  if((m=/^(BLOQUE|PARTE|PESOS?|ESTACION|SECUENCIA)\s*(\d+|[A-H])$/.exec(f))){ const k=m[1].replace(/^PESOS$/,'PESO'); return {re:new RegExp('\\b'+(k==='PESO'?'PESOS?':k)+'\\s*'+m[2]+'\\b'),ab:{BLOQUE:'B',PARTE:'P',PESO:'P',ESTACION:'E',SECUENCIA:'S'}[k]+m[2]}; }
+  if((m=/^(?:RONDAS?\s*)?(\d+)\s*-\s*(\d+)$/.exec(f)) && (ord||/^RONDA/.test(f))) return {re:new RegExp('\\bRONDAS?\\s*'+m[1]+'\\s*-\\s*'+m[2]+'\\b'),ab:'R'+m[1]+'-'+m[2]};
+  if((m=/^RONDAS?\s*(\d+)$/.exec(f)) || (ord && (m=/^(\d+)$/.exec(f)))) return {re:new RegExp('\\bRONDA\\s*'+m[1]+'\\b'),ab:'R'+m[1]};
+  return null;
+}
 function wodKg(v){ v=String(v||'').trim(); return !v||/^x$/i.test(v)?null:(/^[\d\/\s.,-]+$/.test(v)?v+' kg':v); }
 // Valores de pesos dentro del texto según nivel: 4 = P/I/A/Rx · 3 = P/I/A (Rx usa el tercero) · otro = todos juntos
 function wodInlinePick(vals,level){
@@ -2900,6 +3064,8 @@ function wodInlinePick(vals,level){
 }
 // Agrega chips de peso según lo elegido en "Ver pesos de" ({sex:'F'|'M', level})
 function wodApplyWeights(P,w,view){
+  P.warnings=P.warnings||[];
+  const fb=P.fallback; P.fallback={ push:(ti)=>{ if(fb.includes(ti)) return; fb.push(ti); const tb=(w.weightTables||[])[ti]||{}; P.warnings.push('Tabla '+(tb.kind==='level'?'por nivel':'de pesos')+(tb.title?' «'+tb.title+'»':(tb.head&&tb.head.length?' ('+tb.head.join(' | ')+')':''))+' sin movimiento o parte asociada: se muestra solo completa.'); } };
   const sex=view&&view.sex==='M'?'M':'F', level=view&&WOD_LEVELS.includes(view.level)?view.level:'intermedio';
   const rows=[]; wodEachRow(P,r=>rows.push(r));
   const subs=P.items.filter(it=>it.k==='sub');
@@ -2920,35 +3086,56 @@ function wodApplyWeights(P,w,view){
     }
     const tr=(tb.rows||[]).find(x=>x.sex===sex&&x.level===level);
     if(!tr){ P.fallback.push(ti); return; }
-    const head=tb.head||[];
-    if(tr.cells.length===1 && !head.length){
-      const st=rows.filter(r=>r.star);
-      if(st.length) st.forEach(r=>r.chips.push({txt:wodKg(tr.cells[0]),kg:true}));
-      else P.top.push({label:'Tu peso',txt:wodKg(tr.cells[0])});
-      return;
-    }
+    const head=tb.head||[], vals=tr.cells;
+    const kg=ci=>wodKg(vals[ci]);
+    // destino del título general de la tabla ("Squat Clean" arriba de RONDA 1..5): un movimiento o un subtítulo con ese nombre
+    const titleT=tb.title?rows.filter(r=>wodNameMatch(r.name,tb.title)).concat(subs.filter(sb=>wodNameMatch(sb.txt,tb.title))):[];
+    const star=rows.filter(r=>r.star);
+    const putCompact=compact=>{ const tsub=titleT.filter(x=>x.k==='sub'); const t=tsub.length?tsub:titleT.length?titleT:star; if(t.length) t.forEach(x=>{ if(x.k==='row') x.sub=compact; else x.chips.push(...compact.map(c=>({txt:c.ab+' '+wodKg(c.v),kg:true}))); }); else P.top.push({label:'Tu peso'+(tb.title?' · '+wodCase(tb.title):''),compact}); };
+    // 1) columnas = RONDA N / PESO N / PARTE N / BLOQUE N -> el subtítulo o el movimiento que tiene esa referencia
     const keys=head.map(wodBlockKey);
     if(head.length && keys.every(Boolean)){
-      const tgt=keys.map(k=>subs.filter(sb=>k.re.test(wodFold(sb.raw))));
-      if(tgt.every(t=>t.length)){ tgt.forEach((t,ci)=>t.forEach(sb=>{ const v=wodKg(tr.cells[ci]); if(v) sb.chips.push({txt:v,kg:true}); })); return; }
-      const compact=keys.map((k,ci)=>({ab:k.ab,v:tr.cells[ci]})).filter(x=>wodKg(x.v));
-      const st=rows.filter(r=>r.star);
-      if(st.length) st.forEach(r=>{ r.sub=compact; });
+      // si un subtítulo tiene la referencia, el chip va ahí (no se repite en sus movimientos); si no, en el movimiento que la tiene
+      const inTitle=x=>!tb.title||!titleT.length||wodNameMatch(x.k==='row'?x.name:x.txt,tb.title);
+      const tgt=keys.map(k=>{ const sb=subs.filter(x=>k.re.test(wodFold(x.raw)+' '+wodFold((x.tags||[]).join(' ')))&&(!tb.title||!titleT.length||true)); return (sb.length?sb:rows.filter(x=>k.re.test(wodFold(x.tags.join(' ')+' '+(x.refs||[]).join(' '))))).filter(inTitle); });
+      if(tgt.every(t=>t.length)){ tgt.forEach((t,ci)=>t.forEach(x=>{ const v=kg(ci); if(v) x.chips.push({txt:v,kg:true}); })); return; }
+      putCompact(keys.map((k,ci)=>({ab:k.ab,v:vals[ci]})).filter(x=>wodKg(x.v)));
+      return;
+    }
+    // 1b) columnas = esquema de reps o rondas ("10 | 8 | 6 | 4 | 2", "10 RONDAS | 8 RONDAS"): al subtítulo con ese esquema,
+    //     o a las líneas que dicen LADDER/ESCALERA, o al movimiento con *; si no hay, "Tu peso" arriba
+    const nums=head.map(h=>{ const m=/^(\d+)(?:\s*(?:RONDAS?|REPS?|REPETICIONES))?$/.exec(wodFold(h)); return m?m[1]:null; });
+    if(head.length>=2 && nums.every(Boolean)){
+      const seq=nums.join('-');
+      const compact=nums.map((nn,ci)=>({ab:nn,v:vals[ci]})).filter(x=>wodKg(x.v));
+      const sch=subs.filter(x=>wodFold(x.txt+' '+x.raw).replace(/[^0-9]+/g,'-').replace(/^-|-$/g,'').includes(seq));
+      const lad=rows.filter(x=>/\b(LADDER|ESCALERA)\b/.test(wodFold(x.name)));
+      const t=sch.length?sch:lad.length?lad:star;
+      if(t.length) t.forEach(x=>{ if(x.k==='row') x.sub=compact; else x.chips.push(...compact.map(c=>({txt:c.ab+' → '+wodKg(c.v),kg:true}))); });
       else P.top.push({label:'Tu peso',compact});
       return;
     }
-    if(head.length){
+    // 2) columnas = nombres de movimientos ("Front Squat | Thrusters", "Hang Power Clean / Front Squat") -> chip en esos movimientos
+    if(head.length && head.some(h=>String(h||'').trim())){
       let miss=false;
       head.forEach((h,ci)=>{
-        const v=wodKg(tr.cells[ci]); if(!v) return;
-        const tg=rows.filter(r=>h.split('/').some(p=>wodNameMatch(r.name,p)));
+        const v=kg(ci); if(!v) return;
+        // por nombre del movimiento; si no, por una etiqueta igual a la columna ("CARGA PESADA" ↔ "(CARGA PESADA)")
+        let tg=rows.filter(r=>String(h).split('/').some(p=>wodNameMatch(r.name,p)));
+        if(!tg.length) tg=rows.filter(r=>(r.tags||[]).some(t=>wodNormKey(t)===wodNormKey(h)));
         if(tg.length) tg.forEach(r=>r.chips.push({txt:v,kg:true})); else miss=true;
       });
       if(miss) P.fallback.push(ti);
       return;
     }
+    // 3) título general de la tabla = movimiento o subtítulo
+    if(titleT.length){ if(vals.length===1){ titleT.forEach(x=>x.chips.push({txt:kg(0),kg:true})); } else putCompact(vals.map((v,ci)=>({ab:String(ci+1),v})).filter(x=>wodKg(x.v))); return; }
+    // 4) una columna sin título: el movimiento con *; si no hay, "Tu peso" arriba
+    if(vals.length===1){ if(star.length) star.forEach(r=>r.chips.push({txt:kg(0),kg:true})); else P.top.push({label:'Tu peso',txt:kg(0)}); return; }
+    // 5) no se puede asociar: solo la tabla completa
     P.fallback.push(ti);
   });
+  P.fallback=fb;
   return P;
 }
 // </wod-core>
@@ -10791,7 +10978,8 @@ function wodViewPickerHTML(k,view){
 function wodChipHTML(c){ return `<span class="wb-chip">${hcIcon(WOD_CHIP_IC[c.k]||'check',12,'#c8cbff')}${escH(c.txt)}</span>`; }
 function wodKgHTML(c){ return `<span class="wb-kg">${escH(c.txt)}</span>`; }
 function wodRowHTML(r){
-  return `<div class="wb-row">${r.reps?`<div class="wb-reps">${escH(r.reps)}</div>`:''}<div class="wb-main">
+  const L=String(r.reps||'').length;
+  return `<div class="wb-row">${r.reps?`<div class="wb-reps${L>12?' xl':L>8?' lg':''}">${escH(r.reps)}</div>`:''}<div class="wb-main">
     <span class="wb-name">${escH(r.name)}</span>${r.tags.map(t=>`<span class="wb-tag">${escH(t)}</span>`).join('')}${r.chips.map(wodKgHTML).join('')}
     ${r.sub&&r.sub.length?`<div class="wb-compact">${r.sub.map(x=>`<span class="wb-kg sm"><b>${escH(x.ab)}</b> ${escH(x.v)}</span>`).join('')}</div>`:''}
   </div></div>`;
@@ -10799,9 +10987,10 @@ function wodRowHTML(r){
 function wodItemsHTML(items){
   return items.map(it=>{
     if(it.k==='gap') return '<div class="wb-gap"></div>';
-    if(it.k==='sub') return `<div class="wb-sub"><span>${escH(it.txt)}</span>${it.chips.map(wodKgHTML).join('')}</div>`;
+    if(it.k==='sub') return `<div class="wb-sub"><span>${escH(it.txt)}</span>${(it.tags||[]).map(t=>`<span class="wb-tag">${escH(t)}</span>`).join('')}${(it.chipsFmt||[]).map(wodChipHTML).join('')}${it.chips.map(wodKgHTML).join('')}</div>`;
+    if(it.k==='text') return `<div class="wb-text">${escH(it.txt)}</div>`;
     if(it.k==='row') return wodRowHTML(it);
-    if(it.k==='grid') return wodGridHTML(it.tb);
+    if(it.k==='grid') return wodGridHTML(it);
     if(it.k==='note') return `<div class="wb-note"><div class="wb-note-ic">${it.icon==='rest'?WOD_SVG.clock:WOD_SVG.info}</div><div style="min-width:0;flex:1"><div>${escH(it.txt)}</div>${it.rows.length?`<div class="wb-note-rows">${it.rows.map(wodRowHTML).join('')}</div>`:''}</div></div>`;
     return '';
   }).join('');
@@ -10812,12 +11001,15 @@ function wodCardHTML(w,opts){
   const view=opts.view||{sex:'F',level:'intermedio'};
   const P=wodApplyWeights(wodPresent(w),w,view);
   const tables=(w.weightTables||[]).map((tb,i)=>({tb,i})).filter(x=>x.tb.kind!=='grid');
-  // una sola vez y en un solo lugar: si alguna tabla no se pudo asociar, arranca desplegada
-  const open=opts.key&&wodTblOpen[opts.key]!==undefined?wodTblOpen[opts.key]:P.fallback.length>0;
+  // una sola vez y en un solo lugar, colapsada (si no se pudo asociar, solo aparece acá con la fila del usuario resaltada)
+  const open=!!(opts.key&&wodTblOpen[opts.key]);
+  // columna de reps: se ensancha según el número más largo de la tarjeta (con tope); nunca se parte en dos líneas
+  let rw=0; wodEachRow(P,x=>{ rw=Math.max(rw,String(x.reps||'').length); });
+  const warn=opts.admin&&P.warnings.length?`<details class="wb-warn"><summary>${hcIcon('alert',13,'#f59e0b')} ${P.warnings.length} aviso${P.warnings.length===1?'':'s'} del formato</summary>${P.warnings.map(x=>`<div>${escH(x)}</div>`).join('')}</details>`:'';
   const top=P.top.map(t=>`<div class="wb-top">${escH(t.label)}: ${t.txt?wodKgHTML({txt:t.txt}):''}${t.compact?t.compact.map(x=>`<span class="wb-kg sm"><b>${escH(x.ab)}</b> ${escH(x.v)}</span>`).join(''):''}</div>`).join('');
   const full=tables.length?`<button class="wb-tblbtn" onclick="wodToggleTbl('${opts.key}',${open?'true':'false'})">${hcIcon('list',14)} ${open?'Ocultar tabla de pesos':'Ver tabla completa de pesos'}</button>${open?tables.map(x=>wodFullTableHTML(x.tb,view,(opts.key||'')+'_'+x.i)).join(''):''}`:'';
-  return `<div class="wb-card">
-    <div class="wb-head"><div class="wb-name-t">${escH(P.name)}</div>${P.badge?`<span class="wb-badge">${escH(P.badge)}</span>`:''}</div>
+  return `<div class="wb-card" style="--rw:${Math.max(3,Math.min(rw,12))+1}ch">
+    <div class="wb-head"><div class="wb-name-t">${escH(P.name)}</div>${P.badge?`<span class="wb-badge">${escH(P.badge)}</span>`:''}</div>${warn}
     ${P.chips.length?`<div class="wb-chips">${P.chips.map(wodChipHTML).join('')}</div>`:''}
     ${top}<div class="wb-body">${wodItemsHTML(P.items)}</div>
     ${full}${opts.bottom||''}
@@ -10839,11 +11031,16 @@ function wodFullTableHTML(tb,view,k){
   return `<div class="wt-wrap"><table class="wt">${head}<tbody>${rows.map(r=>`<tr class="${r.sex===view.sex&&r.level===view.level?'pick':''}"><th>${escH(r.label)}</th>${r.cells.map(c=>`<td>${num(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
     ${tb.rows.some(r=>r.sex===other)?`<div class="wt-more" onclick="wodTblBoth['${k}']=${both?'false':'true'};wodRerender()">${both?'Ocultar '+(other==='M'?'Hombres':'Mujeres'):'Ver también '+(other==='M'?'Hombres':'Mujeres')}</div>`:''}`;
 }
-// Grilla genérica (estaciones de un Partner WOD, etc.): cada columna es una tarjetita
-function wodGridHTML(tb){
-  const n=Math.max((tb.head||[]).length,...(tb.rows||[]).map(r=>r.length),1);
-  const cols=[]; for(let c=0;c<n;c++) cols.push({title:(tb.head||[])[c]||'',lines:(tb.rows||[]).map(r=>r[c]).filter(Boolean)});
-  return `<div class="wb-grid" style="--n:${Math.min(n,4)}">${cols.filter(c=>c.title||c.lines.length).map(c=>`<div class="wb-gcell">${c.title?`<div class="wb-gtitle">${escH(wodSubText(c.title))}</div>`:''}${c.lines.map(l=>{ const mv=wodParseMove(l); return `<div class="wb-gline">${mv.reps?`<b>${escH(mv.reps)}</b> `:''}${escH(mv.name)}${mv.tags.map(t=>` <span class="wb-tag">${escH(t)}</span>`).join('')}</div>`; }).join('')}</div>`).join('')}</div>`;
+// Grilla: tabla real (datos cortos) o columnas lado a lado (listas de movimientos, con sus chips de peso)
+function wodGridHTML(it){
+  const tb=it.tb||it;
+  const title=tb.title?`<div class="wb-gtitle" style="margin:10px 0 0">${escH(wodSubText(tb.title))}</div>`:'';
+  if(!it.mode) it=wodGridItem(tb);
+  if(it.mode==='data'){
+    const rows=it.rows;
+    return title+`<div class="wt-wrap"><table class="wt"><thead><tr>${rows[0].map(h=>`<th>${escH(wodCase(h))}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(r=>`<tr>${r.map((c,i)=>i===0?`<th>${escH(wodCase(c))}</th>`:`<td>${escH(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  }
+  return title+`<div class="wb-grid" style="--n:${Math.min(it.cols.length,4)}">${it.cols.map(c=>`<div class="wb-gcell">${c.titles.length?`<div class="wb-gtitle">${escH(c.titles.map(t=>wodSubText(t)).join(' · '))}</div>`:''}${c.rows.map(r=>r.scheme?`<div class="wb-gline" style="color:#7C86FF;font-family:'Orbitron','Oswald',sans-serif;font-size:11px;font-weight:700">${escH(r.name)}</div>`:`<div class="wb-gline">${r.reps?`<b>${escH(r.reps)}</b> `:''}${escH(r.name)}${r.tags.map(t=>` <span class="wb-tag">${escH(t)}</span>`).join('')}${r.chips.map(x=>' '+wodKgHTML(x)).join('')}${r.sub&&r.sub.length?`<div class="wb-compact">${r.sub.map(x=>`<span class="wb-kg sm"><b>${escH(x.ab)}</b> ${escH(x.v)}</span>`).join('')}</div>`:''}</div>`).join('')}</div>`).join('')}</div>`;
 }
 // Warm Up (solo Admin y Profesor) con el mismo estilo de tarjeta
 function wodWarmCardHTML(text,flagPre){
@@ -10864,7 +11061,7 @@ function wodStaffDayHTML(d,opts){
   return `<div class="wod-day">
     <div class="wod-day-head"><div><span class="wod-day-date">${wodDayTxt(d.date)}</span>${d.label?` <span class="wod-label">${escH(d.label)}</span>`:''}</div>${opts.right||''}</div>
     ${warn}${d.warmupText?wodWarmCardHTML(d.warmupText,flags.includes('pre')):''}
-    ${(d.wods||[]).map(w=>wodCardHTML(w,{view,key:'s_'+d.date+'_'+w.id})).join('')}
+    ${(d.wods||[]).map(w=>wodCardHTML(w,{view,key:'s_'+d.date+'_'+w.id,admin:opts.admin})).join('')}
     ${!d.warmupText&&!(d.wods||[]).length?`<div style="font-size:12px;color:var(--text3);padding:4px 0 8px">Sin clase.</div>`:''}
     ${d.editedAt?`<div style="font-size:10px;color:var(--text3);margin-top:4px">Corregido por ${escH(d.editedBy||'Admin')} · ${new Date(d.editedAt).toLocaleString('es-AR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}</div>`:''}
   </div>`;
@@ -11261,9 +11458,10 @@ async function wodDriveSync(){
   try{
     const j=await wodDriveFetch(wodDrive.cfg.url,wodDrive.cfg.token);
     // errores: archivos que el script no pudo leer (los demás se muestran igual)
-    const cache={fetchedAt:Date.now(),generatedAt:j.generatedAt||'',docs:j.docs.map(d=>({id:d.id,name:d.name||'',url:d.url||'',updated:d.updated||'',text:wodBlocksToText(d.blocks)})),errores:(Array.isArray(j.errores)?j.errores:[]).map(e=>({nombre:String(e&&e.nombre||''),mensaje:String(e&&e.mensaje||'')}))};
+    const cache={fetchedAt:Date.now(),generatedAt:j.generatedAt||'',docs:j.docs.map(d=>({id:d.id,name:d.name||'',url:d.url||'',updated:d.updated||'',text:wodBlocksToText(d.blocks),blocks:Array.isArray(d.blocks)?d.blocks:null})),errores:(Array.isArray(j.errores)?j.errores:[]).map(e=>({nombre:String(e&&e.nombre||''),mensaje:String(e&&e.mensaje||'')}))};
     wodDrive.cache=cache;
-    sharedSet(K.WOD_DRIVE_CACHE,cache);
+    // se guardan también los bloques crudos (para "Reportar problema de formato"); si no entran, sin ellos
+    sharedSet(K.WOD_DRIVE_CACHE,cache).then(ok=>{ if(!ok) sharedSet(K.WOD_DRIVE_CACHE,Object.assign({},cache,{docs:cache.docs.map(d=>Object.assign({},d,{blocks:null}))})); });
   }catch(e){ wodDrive.err=wodDriveErrTxt(e); }
   wodDrive.loading=false; wodDrive.synced=true;
   if(!wodIndex) await wodLoadIndex();
@@ -11292,7 +11490,8 @@ function wodDriveState(w){
 // Advertencias de la semana: las del parser + tablas que no se pudieron asociar a un movimiento o bloque
 function wodDriveWarnings(w){
   const out=w.errors.map(m=>({err:true,m})).concat(w.warnings.map(m=>({err:false,m})));
-  w.days.forEach(d=>(d.wods||[]).forEach(x=>{ const P=wodApplyWeights(wodPresent(x),x,{sex:'F',level:'intermedio'}); if(P.fallback.length) out.push({err:false,m:calDM(d.date)+' · '+x.title+': no encontré a qué movimiento corresponde la tabla (se muestra completa en "Ver tabla completa de pesos")'}); }));
+  // avisos del parser por WOD: líneas en texto libre y tablas sin asociar
+  w.days.forEach(d=>(d.wods||[]).forEach(x=>{ const P=wodApplyWeights(wodPresent(x),x,{sex:'F',level:'intermedio'}); (P.warnings||[]).forEach(m=>out.push({err:false,m:calDM(d.date)+' · '+x.title+': '+m})); }));
   return out;
 }
 function wodDocLinksHTML(docs){ return (docs||[]).filter(d=>d.url).map(d=>`<a class="wb-tblbtn" style="text-decoration:none;margin-top:8px" href="${escH(d.url)}" target="_blank" rel="noopener">${hcIcon('file',14)} Abrir documento${docs.length>1?' · '+escH(d.name):''}</a>`).join(''); }
@@ -11323,14 +11522,30 @@ function wodDriveWeekHTML(w){
   const st=wodDriveState(w), warns=wodDriveWarnings(w), errs=warns.filter(x=>x.err);
   const tabs=`<div class="wod-seg2" style="margin:12px 0">${[['alumnos','Como lo ven los alumnos'],['staff','Admin y profes']].map(([k,l])=>`<button class="${wodDrive.tab===k?'on':''}" onclick="wodDrive.tab='${k}';renderModal()">${l}</button>`).join('')}</div>`;
   const view=wodViewFor(null,null);
-  const days=w.days.map(d=>wodDrive.tab==='staff'?wodStaffDayHTML(d,{view}):`<div class="wod-day"><div class="wod-day-head"><div><span class="wod-day-date">${wodDayTxt(d.date)}</span>${d.label?` <span class="wod-label">${escH(d.label)}</span>`:''}</div></div>${(d.wods||[]).length?d.wods.map(x=>wodCardHTML(x,{view,key:'p_'+d.date+'_'+x.id})).join(''):'<div style="font-size:12px;color:var(--text3)">Sin WOD para los alumnos.</div>'}</div>`).join('');
+  const days=w.days.map(d=>wodDrive.tab==='staff'?wodStaffDayHTML(d,{view,admin:true}):`<div class="wod-day"><div class="wod-day-head"><div><span class="wod-day-date">${wodDayTxt(d.date)}</span>${d.label?` <span class="wod-label">${escH(d.label)}</span>`:''}</div></div>${(d.wods||[]).length?d.wods.map(x=>wodCardHTML(x,{view,key:'p_'+d.date+'_'+x.id,admin:true})).join(''):'<div style="font-size:12px;color:var(--text3)">Sin WOD para los alumnos.</div>'}</div>`).join('');
   const pub=st.k==='same'?`<div style="font-size:12px;color:var(--green);text-align:center;margin-top:10px">${hcIcon('checkCircle',13)} Publicada, sin cambios</div>`
     :`<button class="adm-btn adm-btn-orange" style="width:100%;justify-content:center;min-height:48px;font-size:14px;margin-top:10px;${errs.length?'opacity:.45':''}" onclick="wodDrivePublish('${w.id}')">${hcIcon('send',15)} ${st.k==='new'?'Publicar':'Publicar cambios'}</button>${errs.length?'<div style="font-size:11px;color:var(--red);text-align:center;margin-top:4px">Corregí los errores en el documento y tocá Actualizar.</div>':''}`;
   return `<button class="adm-btn adm-btn-ghost" style="margin-bottom:12px;min-height:40px" onclick="wodDrive.sel=null;renderModal()">← Semanas</button>
     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><div><div style="font-family:var(--font-display);font-size:16px;letter-spacing:1px">${escH(w.label||'Semana')}</div><div style="font-size:11px;color:var(--text3)">${wodWeekRangeTxt(w.id)}</div></div><span class="wod-badge ${st.cls}">${st.txt}</span></div>
     ${warns.length?`<div style="margin-top:12px">${warns.map(x=>`<div class="${x.err?'wod-unk':'wb-note'}" style="margin:6px 0">${x.err?'':`<div class="wb-note-ic">${WOD_SVG.info}</div>`}<div>${escH(x.m)}</div></div>`).join('')}</div>`:''}
     ${pub}${wodDocLinksHTML(w.docs)}
+    <button class="wb-tblbtn" style="margin-top:8px;font-size:12px;min-height:38px;color:#9a9db8" onclick="wodDriveReport('${w.id}')">${hcIcon('alert',13)} Reportar problema de formato</button>
     ${tabs}${(w.days.some(d=>wodHasWeights(d.wods)))?wodViewPickerHTML('_staff',view):''}${days}${pub}`;
+}
+// Descarga un .json con los bloques crudos de los documentos de esa semana (mismo formato que devuelve el script)
+// y lo que entendió el parser. Ese archivo se agrega tal cual a tests/fixtures/drive/ como caso de prueba nuevo.
+function wodDriveReport(id){
+  const w=wodDriveCur().weeks.find(x=>x.id===id); if(!w){ showToast('Tocá Actualizar y probá de nuevo'); return; }
+  const ids=w.docs.map(d=>d.id);
+  const docs=((wodDrive.cache&&wodDrive.cache.docs)||[]).filter(d=>ids.includes(d.id)).map(d=>({id:d.id,name:d.name,url:d.url,updated:d.updated,blocks:d.blocks||null,text:d.blocks?undefined:d.text}));
+  const parsed=w.days.map(d=>({date:d.date,label:d.label,raw:d.raw,wods:(d.wods||[]).map(x=>({wod:x,vista:wodApplyWeights(wodPresent(x),x,{sex:'F',level:'intermedio'})}))}));
+  const data={ok:true,generatedAt:(wodDrive.cache&&wodDrive.cache.generatedAt)||'',reporte:{semana:id,etiqueta:w.label,avisos:wodDriveWarnings(w).map(x=>x.m),creado:new Date().toISOString()},docs,parsed};
+  try{
+    const blob=new Blob([JSON.stringify(data,null,1)],{type:'application/json'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='wod-formato-'+id+'.json';
+    document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1000);
+    showToast(docs.some(d=>d.blocks)?'Archivo descargado':'Archivo descargado (sin los bloques crudos: tocá Actualizar y volvé a descargarlo)');
+  }catch(e){ showToast('No se pudo descargar el archivo'); }
 }
 // Cuántos registros de alumnos hay en una semana (para avisar antes de republicar)
 async function wodWeekLogCount(id){
