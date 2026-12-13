@@ -7,7 +7,7 @@ const block=(a,b)=>{ const m=html.match(new RegExp('// <'+a+'>[\\s\\S]*?// </'+b
 function grabFn(name){ const s=html.indexOf('function '+name+'('); let i=html.indexOf('{',s),d=0; for(;i<html.length;i++){ if(html[i]==='{')d++; else if(html[i]==='}'){ d--; if(!d) break; } } return html.slice(s,i+1); }
 const ctx={}; vm.createContext(ctx);
 vm.runInContext([grabFn('hashStr'),block('block-calendar','block-calendar').replace(/function getBlockCalInfo[\s\S]*$/,''),block('wod-core','wod-core'),
-  'this.W={parseWodText,wodStreak,wodWeekCount,wodValidateLog,wodFmtResult,wodSimilar,wodDiff,wodProgressPairs,wodBlocksToText,wodDriveWeeks,wodTableToLines,wodDocRef,wodPresent,wodApplyWeights,wodLinesFromText,wodCase,wodParseMove,wodCells,wodSexRow,wodDateLine,wodWeekSig,wodStatusOf,wodTeacherListed};'].join('\n'),ctx);
+  'this.W={wodCellKind,wodIsHeadText,wodWodExtra,wodHeaderOf,parseWodText,wodStreak,wodWeekCount,wodValidateLog,wodFmtResult,wodSimilar,wodDiff,wodProgressPairs,wodBlocksToText,wodDriveWeeks,wodTableToLines,wodDocRef,wodPresent,wodApplyWeights,wodLinesFromText,wodCase,wodParseMove,wodCells,wodSexRow,wodDateLine,wodWeekSig,wodStatusOf,wodTeacherListed};'].join('\n'),ctx);
 const W=ctx.W, J=x=>JSON.parse(JSON.stringify(x));
 const fx=n=>fs.readFileSync(path.join(__dirname,'fixtures',n),'utf8');
 let passed=0;
@@ -304,8 +304,9 @@ test('drive 2/11: tabla por nivel (X -> sin chip) y tabla de una columna en el F
 test('drive 6/11: estaciones como grilla genérica y PESO 1..4 en cada Parte',()=>{
   const w=dday('2026-11-06').wods[0];
   assert.deepStrictEqual(w.weightTables.map(t=>t.kind),['grid','sex']);
-  // la fila combinada "300 Synchro Run" queda como título de la grilla; las columnas, lado a lado
-  assert.strictEqual(w.weightTables[0].title,'300 Synchro Run');
+  // la fila combinada "300 Synchro Run" es cantidad + movimiento: estilo por contenido → fila de movimiento arriba de la grilla (no título)
+  assert.strictEqual(w.weightTables[0].title,'');
+  assert.ok(w.contentLines.some(l=>l.t==='mov'&&l.s==='300 Synchro Run'));
   assert.deepStrictEqual(w.weightTables[0].rows[0],['4 RONDAS (2 c/u)','4 RONDAS (2 c/u)','4 RONDAS (2 c/u)']);
   const P=dpres('2026-11-06',0,{sex:'M',level:'rx'});
   assert.strictEqual(P.items.filter(i=>i.k==='grid').length,1);
@@ -357,5 +358,38 @@ test('conversión de tablas: reglas',()=>{
   assert.deepStrictEqual(J(W.wodTableToLines([['3 RONDAS'],['5 Burpees\n20 Skipping']])),['3 RONDAS','- 5 Burpees','- 20 Skipping']);
   assert.deepStrictEqual(J(W.wodTableToLines([['Estación 1','Estación 2'],['10 Burpees\n5 Clean','20 Wall Ball']])),['TABLA GRILLA','Estación 1 | Estación 2','10 Burpees⁋5 Clean | 20 Wall Ball','FIN TABLA']); // distribución: columnas lado a lado, cada celda con sus líneas
   assert.deepStrictEqual(J(W.wodTableToLines([['','Rx','Intermedio'],['Pull Ups','X','8']])),['TABLA NIVELES | Rx | Intermedio','Pull Ups | X | 8','FIN TABLA']);
+});
+test('estilo por contenido: tipo de cada celda, esté donde esté',()=>{
+  const K=W.wodCellKind;
+  [['60 T2B/K2C','qm'],['4 - 3 - 2 - 1 Clean*','qm'],['40/50 DU o 100 SU','qm'],['40','num'],['8/12','num'],['150/200 mts','num'],['1º','num'],['X','num'],['40 kg','num'],
+   ['Mujeres','label'],['Rx','label'],['Avanzados','label'],['Mujeres intermedio','label'],['4 RONDAS (2 c/u)','sub'],['RONDA 1','sub'],['PESO 2','sub'],
+   ['Pull Ups','txt'],['Dividen como quieren','txt'],['A LOS 4’','txt'],['','empty']].forEach(([c,k])=>assert.strictEqual(K(c),k,c));
+  // rótulo de columna: por contenido, nunca una cantidad + movimiento
+  assert.ok(W.wodIsHeadText('ESTACIÓN 1')); assert.ok(W.wodIsHeadText('K2C/T2B')); assert.ok(!W.wodIsHeadText('60 T2B/K2C')); assert.ok(!W.wodIsHeadText('Wall Walk/HSPU'));
+});
+test('estilo por contenido: tablas → líneas (la fila combinada "60 T2B/K2C" no es título)',()=>{
+  assert.deepStrictEqual(J(W.wodTableToLines([['60 T2B/K2C','',''],['ESTACIÓN 1','ESTACIÓN 2','ESTACIÓN 3'],['10 Burpees','20 Wall Ball','Remo']])),['- 60 T2B/K2C','TABLA GRILLA','ESTACIÓN 1 | ESTACIÓN 2 | ESTACIÓN 3','10 Burpees | 20 Wall Ball | Remo','FIN TABLA']);
+  assert.deepStrictEqual(J(W.wodTableToLines([['SQUAT CLEAN','',''],['','RONDA 1','RONDA 2'],['Princ. mujeres','30','35']])).slice(0,2),['TABLA | RONDA 1 | RONDA 2','TITULO | SQUAT CLEAN']);
+  // una columna: cada línea por su contenido, no solo la primera
+  assert.deepStrictEqual(J(W.wodTableToLines([['5 Burpees'],['BUY OUT\n20 Skipping']])),['- 5 Burpees','BUY OUT','- 20 Skipping']);
+});
+test('texto después del nombre del WOD: chips, sector, nombre o nota según contenido',()=>{
+  const X=x=>J(W.wodWodExtra(x));
+  assert.deepStrictEqual(X('“LA NAVIDAD” – FOR TIME – TC 18’'),{badge:'For time',chips:[{k:'tc',txt:"TC 18'"}],name:'La navidad',notes:[]});
+  assert.deepStrictEqual(X('MURPH - FOR TIME'),{badge:'For time',chips:[],name:'Murph',notes:[]});
+  assert.deepStrictEqual(X('SECTOR JAULA'),{badge:null,chips:[{k:'sector',txt:'Sector Jaula'}],name:'',notes:[]});
+  assert.deepStrictEqual(X('INTENSIDAD ALTA').notes,['INTENSIDAD ALTA']);
+  assert.deepStrictEqual(X('EN TRIOS O CUARTETOS').notes,['EN TRIOS O CUARTETOS']);
+  assert.deepStrictEqual(X("2' REST ENTRE EL BLOQUE OTM Y AMRAP").notes,["2' REST ENTRE EL BLOQUE OTM Y AMRAP"]);
+  // encabezados: con o sin separador (sin separador solo comillas o formato), sector en cualquier segmento
+  assert.strictEqual(W.wodHeaderOf('WOD A “LA NAVIDAD”').id,'A');
+  assert.strictEqual(W.wodHeaderOf('WOD C AMRAP 10’').rest,'AMRAP 10’');
+  assert.strictEqual(W.wodHeaderOf('WOD SE HACE EN PAREJAS'),null);
+  assert.strictEqual(W.wodHeaderOf('WOD AMRAP 12’').id,null);
+  const P=J(W.parseWodText('15/12\nA) WARM UP\n- 10 Air Squats\nB) WODs\nWOD A – SECTOR JAULA – AMRAP 12’ – BUSCAR UN RITMO CONSTANTE\n- 10 Burpees',{ref:'2026-12-01'}));
+  const w=P.weeks[0].days[0].wods[0];
+  assert.strictEqual(w.sector,'JAULA');
+  const Pr=J(W.wodPresent(w));
+  assert.deepStrictEqual([Pr.badge,Pr.chips.map(c=>c.txt),Pr.items[0].k,Pr.items[0].txt],['AMRAP',['Sector Jaula',"12'"],'note','Buscar un ritmo constante']);
 });
 console.log(passed+' tests del Club WOD');

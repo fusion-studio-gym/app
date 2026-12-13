@@ -2,7 +2,9 @@
 
 Generado por `node tests/parser.test.js` a partir de `tests/fixtures/drive/`. Vista de pesos usada: **Mujer · Intermedio**.
 
-Leyenda: `▌` subtítulo · `[..]` chips de peso · `{..}` etiquetas · `(i)` nota · `(¶)` texto libre (no se reconoció) · `⚠` advertencia del parser.
+Leyenda: `▌` subtítulo · `[..]` chips de peso · `{..}` etiquetas · `(i)` nota · `(¶)` texto libre (no se reconoció) · `⚠` advertencia del parser · _«..»_ nombre del WOD.
+
+En tablas y grillas cada celda muestra su estilo, decidido por su contenido (nunca por la columna o fila): `**60** T2B` cantidad + movimiento · `#40` número/peso (Orbitron) · `‹Mujeres›` etiqueta · `▌RONDA 1` rótulo · texto normal sin marca. `«..»` = rótulo de columna.
 
 ## 8. Planificación WOD Agosto 2026.docx
 
@@ -173,7 +175,7 @@ Leyenda: `▌` subtítulo · `[..]` chips de peso · `{..}` etiquetas · `(i)` n
   - **6** Front Rack Complex {Pesos 4 | Esquema de cortes obligatorio: 2 + 2 + 1 + 1} [35 kg]
   - **4** Front Rack Complex {Pesos 5 | Esquema de cortes obligatorio: 2 + 2} [40 kg]
   - **2** Front Rack Complex {Pesos 6 | Esquema de cortes obligatorio: 1 + 1} [45 kg]
-- tabla de pesos: PESOS 1 | PESOS 2 | PESOS 3 | PESOS 4 | PESOS 5 | PESOS 6
+- tabla de pesos: ▌PESOS 1 | ▌PESOS 2 | ▌PESOS 3 | ▌PESOS 4 | ▌PESOS 5 | ▌PESOS 6
 
 ### SEMANA 4 (2026-08-24)
 
@@ -203,7 +205,7 @@ Leyenda: `▌` subtítulo · `[..]` chips de peso · `{..}` etiquetas · `(i)` n
 
 **WOD A** · `OTM` · `x 6` `Alterno`
 
-- (i) 2' rest entre el bloque OTM y AMRAP
+- (i) 2’ rest entre el bloque OTM y AMRAP
   - **6/8/10** Cal Bike, 10/12/14 Cal Bike {mujeres | hombres | Máximo 3 personas}
   - **4/6/8** BMU o 8/12/16 Pull Ups/T2B {Busco mantener repeticiones}
 - ▌AMRAP 6'
@@ -225,7 +227,7 @@ Leyenda: `▌` subtítulo · `[..]` chips de peso · `{..}` etiquetas · `(i)` n
 **PARTNER WOD** · `For time` · `Partner` `TC 25' / 30'`
 
 - Tu peso: 35 kg
-- (i) En trios o cuartetos
+- (i) En tríos o cuartetos
   - **800/1000** Sky {Uno o dos en el sky, mientras uno o dos sostienen en deadlift hold}
   - **40** Synchro Deadlift {Dos trabajan en synchro mientras los otros descansan}
   - **500/800** mts Synchro Run {Todos corren en simultáneo}
@@ -298,7 +300,7 @@ Leyenda: `▌` subtítulo · `[..]` chips de peso · `{..}` etiquetas · `(i)` n
   - Hang Power Clean
   - Front Squat
   - Push Jerk
-- tabla de pesos: 1° - 2° | 3° - 4° | 5° - 6°
+- tabla de pesos: #1° - 2° | #3° - 4° | #5° - 6°
 
 ### SEMANA 2 (2026-09-07)
 
@@ -309,7 +311,7 @@ Leyenda: `▌` subtítulo · `[..]` chips de peso · `{..}` etiquetas · `(i)` n
   - **8** Burpees
   - **4** Hang Power Clean [35 kg]
   - BMU/Pull Ups/T2B
-- [grilla] RONDA | BMU | Pull Ups / T2B // 1º | 2 | 4 // 2º | 2 | 4 // 3º | 4 | 8 // 4º | 4 | 8 // 5º | 6 | 12 // 6º | 6 | 12 // 7º | 8 | 16 // 8º | 8 | 16
+- [grilla] RONDA | BMU | Pull Ups / T2B // #1º | #2 | #4 // #2º | #2 | #4 // #3º | #4 | #8 // #4º | #4 | #8 // #5º | #6 | #12 // #6º | #6 | #12 // #7º | #8 | #16 // #8º | #8 | #16
 - (i) Rest 6’/8’ entre WODs – la pausa debe ser completa antes de pasar al WOD siguiente
 
 **WOD B** · `OTM` · `OT4M x 4 (16')`
@@ -566,7 +568,7 @@ Leyenda: `▌` subtítulo · `[..]` chips de peso · `{..}` etiquetas · `(i)` n
   - **8** HR Push Ups
   - **12** Squats
 - (i) Cada 4’ realizo
-- [grilla] A LOS 4’ | A LOS 8’ | A LOS 12’ // 20 Single DB Hang Snatch | 20 Single DB Hang Clean and Jerk | 40/50 DU o 100 SU // A LOS 16’ | A LOS 20’ | A LOS 24’ // 20 Single DB Hang Snatch | 20 Single DB Hang Clean and Jerk | 40/50 DU o 100 SU
+- [grilla] A LOS 4’ | A LOS 8’ | A LOS 12’ // **20** Single DB Hang Snatch | **20** Single DB Hang Clean and Jerk | **40/50** DU o 100 SU // A LOS 16’ | A LOS 20’ | A LOS 24’ // **20** Single DB Hang Snatch | **20** Single DB Hang Clean and Jerk | **40/50** DU o 100 SU
 
 #### 2026-10-07
 
@@ -584,13 +586,13 @@ Leyenda: `▌` subtítulo · `[..]` chips de peso · `{..}` etiquetas · `(i)` n
 
   - Sprint Burpees
   - Max
-- [columnas] 1º - 2º: **8/10** Sprint Burpees {debajo de 30"} ; Sky ‖ 3º - 4º · Wall Walk/HSPU:  ‖ 5º - 6º · Single DB/KB Snatch:  ‖ 7º - 8º · Sled Push: 
+- [columnas] 1º - 2º: **8/10** Sprint Burpees {debajo de 30"} ; Sky ‖ 3º - 4º: Wall Walk/HSPU ‖ 5º - 6º: Single DB/KB Snatch ‖ 7º - 8º: Sled Push
 
 #### 2026-10-09
 
 **PARTNER WOD** · `Partner` `TC 35' / 40'`
 
-- [columnas] For time ; **300/500** mts Run ‖ PARTE A · 30 - 20 - 10: Deadlift {Dividen como quieren} [50 kg] ; 16 - 12 - 8 ; Single DB/KB Box Step Up {Dividen como quieren} ‖ For time ; **40** Synchro Burpees ‖ PARTE B · 30 - 20 - 10: Front Squat {Dividen como quieren} [35 kg] ; 16 - 12 - 8 ; Single DB/KB Box Step Up {Dividen como quieren} ‖ For time ; **300/500** mts Run ‖ PARTE C · 30 - 20 - 10: Clean and Jerk {Dividen como quieren} [25 kg] ; 16 - 12 - 8 ; Single DB/KB Box Step Up {Dividen como quieren} ‖ For time ; **40** Synchro Burpees
+- [columnas] FOR TIME: **300/500** mts Run ‖ PARTE A · 30 - 20 - 10: Deadlift {Dividen como quieren} [50 kg] ; 16 - 12 - 8 ; Single DB/KB Box Step Up {Dividen como quieren} ‖ FOR TIME: **40** Synchro Burpees ‖ PARTE B · 30 - 20 - 10: Front Squat {Dividen como quieren} [35 kg] ; 16 - 12 - 8 ; Single DB/KB Box Step Up {Dividen como quieren} ‖ FOR TIME: **300/500** mts Run ‖ PARTE C · 30 - 20 - 10: Clean and Jerk {Dividen como quieren} [25 kg] ; 16 - 12 - 8 ; Single DB/KB Box Step Up {Dividen como quieren} ‖ FOR TIME: **40** Synchro Burpees
 - tabla de pesos: Deadlift | Front Squat | Clean and Jerk
 
 ### SEMANA 2 (2026-10-12)
@@ -688,14 +690,14 @@ Leyenda: `▌` subtítulo · `[..]` chips de peso · `{..}` etiquetas · `(i)` n
   - Wall Ball
   - Cal Bike
   - Rest
-- [grilla] Mujeres | 1º | 2º | 3º | 4º // Single DB/KB Burpee Step Box | 6 | 8 | 8 | 10 // Wall Ball | 12 | 15 | 15 | 18 // Cal Bike (M/H) | 8/12 |  |  | 
+- [grilla] ‹Mujeres› | #1º | #2º | #3º | #4º // Single DB/KB Burpee Step Box | #6 | #8 | #8 | #10 // Wall Ball | #12 | #15 | #15 | #18 // Cal Bike (M/H) | #8/12 |  |  | 
 - (i) Rest 6’/8’ entre WODs – debe ser una pausa completa antes de prepararse para el WOD siguiente
 - ▌OTM x 16 `Alterno`
   - Hang Power Clean [30 kg]
   - T2B/K2C
   - RowErg
   - Rest
-- [grilla] Mujeres | 1º | 2º | 3º | 4º // Hang Power Clean | 10 | 12 | 12 | 14 // T2B / K2C | 10 | 12 | 12 | 14 // RowErg (M/H) | 150/200 mts |  |  | 
+- [grilla] ‹Mujeres› | #1º | #2º | #3º | #4º // Hang Power Clean | #10 | #12 | #12 | #14 // T2B / K2C | #10 | #12 | #12 | #14 // RowErg (M/H) | #150/200 mts |  |  | 
 
 #### 2026-10-23
 
@@ -708,7 +710,7 @@ Leyenda: `▌` subtítulo · `[..]` chips de peso · `{..}` etiquetas · `(i)` n
   - **12** Synchro Burpees
   - **20** Single DB/KB Step Box {Dividen como quieren}
   - "Jerk ladder" = puede ser push o split jerk {Dividen como quieren} [10 30 · 8 30 · 6 35 · 4 40 · 2 45]
-- tabla de pesos: 10 | 8 | 6 | 4 | 2
+- tabla de pesos: #10 | #8 | #6 | #4 | #2
 
 ### SEMANA 4 (2026-10-26)
 
@@ -725,7 +727,7 @@ Leyenda: `▌` subtítulo · `[..]` chips de peso · `{..}` etiquetas · `(i)` n
   - BMU/Pull Ups/T2B/K2C [T2B/K2C: 10, Pull Ups: 10]
   - **1/2/3** Front Squat {Desde rack} [40/45 kg]
   - **6/8/12** Box Jump
-- tabla por nivel: Rx | Avanzados | Intermedio | Principiante
+- tabla por nivel: ‹Rx› | ‹Avanzados› | ‹Intermedio› | ‹Principiante› // T2B/K2C | #6 | #12 | #10 | #8 // Pull Ups | #X | #12 | #10 | #8 // BMU | #3 | #X | #X | #X
 - tabla de pesos: (una columna)
 
 #### 2026-10-27
@@ -808,7 +810,7 @@ Leyenda: `▌` subtítulo · `[..]` chips de peso · `{..}` etiquetas · `(i)` n
   - **2** "Barbell Complex {1 power clean + 1 hang squat clean}
 - (i) Al final de cada bloque de ronda realizan:
   - **40** Pull Ups/T2B {Cambios obligatorios cada 5 o 10 repeticiones}
-- tabla de pesos: 10 RONDAS | 8 RONDAS | 6 RONDAS | 4 RONDAS | 2 RONDAS
+- tabla de pesos: ▌10 RONDAS | ▌8 RONDAS | ▌6 RONDAS | ▌4 RONDAS | ▌2 RONDAS
 
 #### 2026-10-31
 
@@ -845,7 +847,7 @@ Leyenda: `▌` subtítulo · `[..]` chips de peso · `{..}` etiquetas · `(i)` n
   - BMU/Pull Ups/T2B/K2C [T2B/K2C: 10, Pull Ups: 10]
   - **2/3/4** Front Squat {Desde rack} [40/45 kg]
   - **150/200** mts Row o 8/12 Cal Bike {Alterno una ronda y una}
-- tabla por nivel: Rx | Avanzados | Intermedio | Principiante
+- tabla por nivel: ‹Rx› | ‹Avanzados› | ‹Intermedio› | ‹Principiante› // T2B/K2C | #4/6 | #12 | #10 | #8 // Pull Ups | #X | #12 | #10 | #8 // BMU | #2/3 | #X | #X | #X
 - tabla de pesos: (una columna)
 
 #### 2026-11-04
@@ -874,7 +876,8 @@ Leyenda: `▌` subtítulo · `[..]` chips de peso · `{..}` etiquetas · `(i)` n
 **PARTNER WOD** · `Partner` `TC 35' / 40'`
 
 - ▌4 partes
-- [grilla «300 Synchro Run»] 4 RONDAS (2 c/u) | 4 RONDAS (2 c/u) | 4 RONDAS (2 c/u) // 4 Burpees | 4 Box Jump | 4 Single DB Devil Press // 4 - 3 - 2 - 1 Clean* | 4 - 3 - 2 - 1 Push Jerk* | 4 - 3 - 2 - 1 Clean and Jerk*
+  - **300** Synchro Run
+- [grilla] ▌4 RONDAS (2 c/u) | ▌4 RONDAS (2 c/u) | ▌4 RONDAS (2 c/u) // **4** Burpees | **4** Box Jump | **4** Single DB Devil Press // **4 - 3 - 2 - 1** Clean* | **4 - 3 - 2 - 1** Push Jerk* | **4 - 3 - 2 - 1** Clean and Jerk*
 - ▌Parte 1 [30 kg]
   - **4** Clean / 4 Jerk / 4 Clean and Jerk {Peso 1}
 - ▌Parte 2 [35 kg]
@@ -883,7 +886,7 @@ Leyenda: `▌` subtítulo · `[..]` chips de peso · `{..}` etiquetas · `(i)` n
   - **2** Clean / 2 Jerk / 2 Clean and Jerk {Peso 3}
 - ▌Parte 4 [45 kg]
   - **1** Clean / 1 Jerk / 1 Clean and Jerk {Peso 4}
-- tabla de pesos: PESO 1 | PESO 2 | PESO 3 | PESO 4
+- tabla de pesos: ▌PESO 1 | ▌PESO 2 | ▌PESO 3 | ▌PESO 4
 
 ### SEMANA 2 (2026-11-09)
 
@@ -1009,7 +1012,7 @@ Leyenda: `▌` subtítulo · `[..]` chips de peso · `{..}` etiquetas · `(i)` n
   - Power Clean [R1-2 35 · R3-4 35 · R5-6 40 · R7-8 45/50]
   - **8 / 10 / 12** Step Burpee
 - (i) Rest 6’/8’ entre WODs – debe ser una pausa completa antes de prepararse para el WOD B
-- tabla de pesos: RONDA 1 - 2 | RONDA 3 - 4 | RONDA 5 - 6 | RONDA 7 - 8
+- tabla de pesos: ▌RONDA 1 - 2 | ▌RONDA 3 - 4 | ▌RONDA 5 - 6 | ▌RONDA 7 - 8
 
 **WOD B** · `Intervalos` · `Sector Jaula` `2' work x 2' work · x4` `Alterno`
 
@@ -1055,7 +1058,48 @@ Leyenda: `▌` subtítulo · `[..]` chips de peso · `{..}` etiquetas · `(i)` n
   - **24** Synchro Burpee Touch and Go
   - **24** Hang Power Clean {Dividen}
   - **24** Thrusters {Dividen}
-- tabla de pesos: BLOQUE 1 | BLOQUE 2 | BLOQUE 3 | BLOQUE 4
+- tabla de pesos: ▌BLOQUE 1 | ▌BLOQUE 2 | ▌BLOQUE 3 | ▌BLOQUE 4
+
+## 98. Caso sintético Diciembre 2026 · regla de estilo por contenido
+
+### SEMANA 3 (2026-12-14)
+
+#### 2026-12-14
+
+**WOD A** · _«La navidad»_ · `For time` · `TC 18'`
+
+- [grilla] **60** T2B/K2C | **40** Wall Ball | **20** Burpees // **30** T2B/K2C | **20** Wall Ball | **10** Burpees // Dividen como quieren |  | 
+
+**WOD B** · `AMRAP` · `Sector Jaula` `12'`
+
+- (i) Buscar un ritmo constante sin cortar
+  - **60** T2B/K2C
+- [columnas] ESTACIÓN 1: **10** Burpees ; **5** Clean ‖ ESTACIÓN 2: **20** Wall Ball ; Rx: Wall Ball 9 kg ‖ ESTACIÓN 3: Remo ; **15** Cal Row
+
+#### 2026-12-16
+
+**PARTNER WOD** · _«Murph»_ · `For time` · `Partner`
+
+  - **1600** mts Run
+  - **100** Pull Ups [Banda]
+  - **200** Push Ups
+  - **300** Air Squats
+  - **1600** mts Run
+- tabla por nivel: ‹Rx› | ‹Avanzados› | ‹Intermedio› | ‹Principiante› // **60** T2B/K2C | #60 | #50 | #40 | #X // Pull Ups | Strict | Kipping | Banda | 
+
+#### 2026-12-18
+
+**WOD C** · `AMRAP` · `10'`
+
+  - **10** Thrusters
+  - **10** Box Jump
+
+**WOD D**
+
+- (i) Intensidad alta
+  - **5** Deadlift [50 kg]
+  - **10** Thrusters [25 kg]
+- tabla de pesos: Deadlift | Thrusters
 
 ## 99. Caso sintético Diciembre 2026
 
@@ -1076,7 +1120,7 @@ Leyenda: `▌` subtítulo · `[..]` chips de peso · `{..}` etiquetas · `(i)` n
 - ▌Squat clean [R1 35 kg, R2 40 kg]
   - **3** Squat Clean {Ronda 2}
 - (i) nota rara sin formato & con ampersand
-- tabla de pesos «Squat Clean»: RONDA 1 | RONDA 2
+- tabla de pesos «Squat Clean»: ▌RONDA 1 | ▌RONDA 2
 
 **WOD B** · `Tabata` · `Team`
 
