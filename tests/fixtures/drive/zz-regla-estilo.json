@@ -1,0 +1,265 @@
+{
+"ok": true,
+"generatedAt": "2026-12-13T12:00:00.000Z",
+"docs": [
+{
+"id": "doc-regla-render",
+"name": "98. Caso sintético Diciembre 2026 · regla de estilo por contenido",
+"updated": "2026-12-13T12:00:00.000Z",
+"url": "",
+"blocks": [
+{
+"t": "p",
+"text": "SEMANA 3",
+"bold": true
+},
+{
+"t": "p",
+"text": "14/12",
+"bold": false
+},
+{
+"t": "p",
+"text": "A) WARM UP",
+"bold": true
+},
+{
+"t": "li",
+"text": "10 Air Squats",
+"level": 0
+},
+{
+"t": "p",
+"text": "B) WODs",
+"bold": true
+},
+{
+"t": "p",
+"text": "WOD A “LA NAVIDAD” – FOR TIME – TC 18’",
+"bold": true
+},
+{
+"t": "table",
+"rows": [
+[
+"60 T2B/K2C",
+"40 Wall Ball",
+"20 Burpees"
+],
+[
+"30 T2B/K2C",
+"20 Wall Ball",
+"10 Burpees"
+],
+[
+"Dividen como quieren",
+"",
+""
+]
+]
+},
+{
+"t": "p",
+"text": "WOD B – SECTOR JAULA – AMRAP 12’ – BUSCAR UN RITMO CONSTANTE SIN CORTAR",
+"bold": true
+},
+{
+"t": "table",
+"rows": [
+[
+"60 T2B/K2C",
+"",
+""
+],
+[
+"ESTACIÓN 1",
+"ESTACIÓN 2",
+"ESTACIÓN 3"
+],
+[
+"10 Burpees\n5 Clean",
+"20 Wall Ball\nRx: Wall Ball 9 kg",
+"Remo\n15 Cal Row"
+]
+]
+},
+{
+"t": "p",
+"text": "16/12",
+"bold": false
+},
+{
+"t": "p",
+"text": "A) WARM UP",
+"bold": true
+},
+{
+"t": "li",
+"text": "200 mts Run",
+"level": 0
+},
+{
+"t": "p",
+"text": "B) WODs",
+"bold": true
+},
+{
+"t": "p",
+"text": "PARTNER WOD – MURPH – FOR TIME",
+"bold": true
+},
+{
+"t": "li",
+"text": "1600 mts Run",
+"level": 0
+},
+{
+"t": "li",
+"text": "100 Pull Ups",
+"level": 0
+},
+{
+"t": "li",
+"text": "200 Push Ups",
+"level": 0
+},
+{
+"t": "li",
+"text": "300 Air Squats",
+"level": 0
+},
+{
+"t": "li",
+"text": "1600 mts Run",
+"level": 0
+},
+{
+"t": "table",
+"rows": [
+[
+"",
+"Rx",
+"Avanzados",
+"Intermedio",
+"Principiante"
+],
+[
+"60 T2B/K2C",
+"60",
+"50",
+"40",
+"X"
+],
+[
+"Pull Ups",
+"Strict",
+"Kipping",
+"Banda",
+""
+]
+]
+},
+{
+"t": "p",
+"text": "18/12",
+"bold": false
+},
+{
+"t": "p",
+"text": "A) WARM UP",
+"bold": true
+},
+{
+"t": "li",
+"text": "10 Jumping Jacks",
+"level": 0
+},
+{
+"t": "p",
+"text": "B) WODs",
+"bold": true
+},
+{
+"t": "p",
+"text": "WOD C AMRAP 10’",
+"bold": true
+},
+{
+"t": "li",
+"text": "10 Thrusters",
+"level": 0
+},
+{
+"t": "li",
+"text": "10 Box Jump",
+"level": 0
+},
+{
+"t": "p",
+"text": "WOD D - INTENSIDAD ALTA",
+"bold": true
+},
+{
+"t": "li",
+"text": "5 Deadlift",
+"level": 0
+},
+{
+"t": "li",
+"text": "10 Thrusters",
+"level": 0
+},
+{
+"t": "table",
+"rows": [
+[
+"",
+"Deadlift",
+"Thrusters"
+],
+[
+"Mujeres principiante",
+"40",
+"20"
+],
+[
+"Mujeres intermedio",
+"50",
+"25"
+],
+[
+"Mujeres avanzado",
+"60",
+"30"
+],
+[
+"Mujeres Rx",
+"70",
+"35"
+],
+[
+"Hombres principiante",
+"60",
+"30"
+],
+[
+"Hombres intermedio",
+"80",
+"40"
+],
+[
+"Hombres avanzado",
+"100",
+"45"
+],
+[
+"Hombres Rx",
+"120",
+"50"
+]
+]
+}
+]
+}
+]
+}
