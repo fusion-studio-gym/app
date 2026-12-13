@@ -22,7 +22,7 @@
 <meta name="apple-mobile-web-app-title" content="Fusion Studio">
 <meta name="application-name" content="Fusion Studio">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 @font-face {
   font-family:'UAV OSD Sans Mono';
@@ -701,6 +701,108 @@ body.wod-theme .user-row-avatar{background:#000000;border:1px solid #2B35E0;colo
 .wb-warn{margin-top:8px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.35);border-radius:8px;padding:6px 10px;font-size:11px;color:#fcd34d;}
 .wb-warn summary{cursor:pointer;display:flex;align-items:center;gap:6px;font-weight:700;}
 .wb-warn div{margin-top:4px;color:#e5d3a1;overflow-wrap:anywhere;}
+/* ===== Club WOD — TIPOGRAFÍA: Orbitron es la fuente principal (--font-display). --font-body (Inter) queda solo
+   para oraciones largas (notas, indicaciones, anuncios: clase .is-long o texto corrido) y campos donde se escribe.
+   Para cambiar la tipografía del Club WOD, tocar solo estas dos variables. ===== */
+body.wod-theme{--font-display:'Orbitron','Oswald',sans-serif;--font-body:'Inter',sans-serif;font-family:var(--font-body);}
+body.wod-theme :is(.nav-title,.modal-title,.club-pick-title,.tab-bar-item,.admin-tab,.adm-btn,.auth-btn,.wod-chip,.wod-seg button,.wod-seg2 button,.wb-tblbtn,
+  .wb-chip,.wb-badge,.wod-badge,.badge,.wb-kg,.wb-tag,.wod-label,.wod-kicker,.wod-flabel,.wod-sec,.wod-lvl,.wb-name,.wq-t,.wq-lbl,.wb-gline,.wod-cal-d,.wod-cal-h,
+  .wod-stat-l,.wod-legend,.wod-list-row,.wod-list-res,.wod-today-res,.user-row-name,.admin-section-title,.wod-vp-t,.wt-more,.wod-res-meta b,.wod-mbtn,.wb-text,
+  .wod-day-date,.wt th,.wt td,.wd-row,.wt-pop-t){font-family:var(--font-display);}
+body.wod-theme :is(input,textarea,select,.adm-inp,.toast){font-family:var(--font-body);}
+body.wod-theme .is-long,body.wod-theme .wb-note,body.wod-theme .wb-text.is-long{font-family:var(--font-body) !important;letter-spacing:0 !important;}
+/* Orbitron es más ancha: tamaños y espaciado ajustados para que nada se corte a 360px */
+body.wod-theme .tab-bar-item{font-size:8.5px;letter-spacing:.6px;}
+body.wod-theme .admin-tab{font-size:11px;letter-spacing:.3px;}
+body.wod-theme .adm-btn{font-size:11.5px;letter-spacing:.3px;}
+body.wod-theme .auth-btn{font-size:13px;letter-spacing:1.5px;}
+body.wod-theme .wod-chip{font-size:11px;letter-spacing:.2px;}
+body.wod-theme .wod-seg button,body.wod-theme .wod-seg2 button{font-size:10.5px;letter-spacing:.2px;}
+body.wod-theme .wb-tblbtn{font-size:11.5px;letter-spacing:.3px;}
+body.wod-theme .wb-chip{font-size:10px;letter-spacing:.2px;}
+body.wod-theme .wb-badge{font-size:9.5px;}
+body.wod-theme .wod-badge,body.wod-theme .badge{font-size:9px;letter-spacing:.3px;}
+body.wod-theme .wb-kg{font-size:10.5px;}
+body.wod-theme .wb-kg.sm{font-size:9.5px;}
+body.wod-theme .wb-tag{font-size:9px;}
+body.wod-theme .wod-label{font-size:9px;letter-spacing:.6px;}
+body.wod-theme .wod-flabel{font-size:10px;letter-spacing:.3px;}
+body.wod-theme .wod-lvl{font-size:9.5px;}
+body.wod-theme .wb-name,body.wod-theme .wq-t{font-size:12.5px;letter-spacing:.1px;line-height:1.45;}
+body.wod-theme .wq-lbl{font-size:10.5px;letter-spacing:0;}
+body.wod-theme .wb-gline{font-size:12px;}
+body.wod-theme .wod-cal-d{font-size:11.5px;}
+body.wod-theme .wod-cal-h{font-size:9px;}
+body.wod-theme .wod-stat-l,body.wod-theme .wod-legend{font-size:9px;letter-spacing:.2px;}
+body.wod-theme .wod-list-row{font-size:11.5px;}
+body.wod-theme .wod-today-res{font-size:11.5px;}
+body.wod-theme .user-row-name{font-size:12.5px;}
+body.wod-theme .wod-vp-t,body.wod-theme .wod-kicker{font-size:9.5px;}
+body.wod-theme .wt th,body.wod-theme .wt td{font-size:11px;}
+body.wod-theme .wod-hello{font-size:19px;}
+body.wod-theme .wod-page-title{font-size:15px;}
+body.wod-theme .wod-res-val{font-size:19px;}
+/* Texto corrido (más de ~8 palabras): fuente del cuerpo, tamaño de lectura */
+body.wod-theme .wb-name.is-long,body.wod-theme .wq-t.is-long{font-size:13.5px;}
+/* En tablas una celda nunca se corta a mitad de palabra: si no entra, la tabla se desliza */
+.wt th,.wt td,.wt th *,.wt td *{overflow-wrap:normal;word-break:normal;hyphens:manual;}
+
+/* ===== Club WOD — tablas: en celular (< 600px) las de más de 2 columnas van a un pop-up; en pantallas anchas, en línea ===== */
+@media(max-width:599px){ .wt-desk{display:none !important;} }
+@media(min-width:600px){ .wt-mob{display:none !important;} }
+body.wod-noscroll{overflow:hidden;}
+.wt-pop{position:fixed;inset:0;z-index:400;background:#000;display:flex;flex-direction:column;animation:wtUp .22s ease;will-change:transform;}
+@keyframes wtUp{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.wt-pop-head{flex-shrink:0;padding:6px 12px 10px;border-bottom:1px solid #23264a;background:#000;touch-action:none;}
+.wt-pop-head .summary-handle{margin:4px auto 8px;}
+.wt-pop-row{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.wt-pop-t{font-size:13px;font-weight:700;letter-spacing:.8px;color:#fff;min-width:0;}
+.wt-pop-s{font-size:11px;color:var(--text3);margin-top:3px;}
+.wt-pop-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 0 32px;}
+.wt-pop-body .wb-gtitle{padding:0 12px;}
+.wt-pop-body .wt-more{padding:10px 12px;}
+.wt-pop .wt-wrap{border:0;border-radius:0;margin-top:6px;border-top:1px solid #23264a;border-bottom:1px solid #23264a;}
+.wt-pop .wt{min-width:100%;}
+.wt-pop .wt th,.wt-pop .wt td{padding:10px 10px;}
+.wt-pop .wt tr>:first-child:not(.k-span){position:sticky;left:0;z-index:1;background:#0c0d18;box-shadow:1px 0 0 #23264a;}
+.wt-pop .wt tr.pick>:first-child{background:#2B35E0;}
+.wt-pop .wt-sep{height:14px;}
+
+/* ===== Club WOD — DENSIDAD EN CELULAR: nunca más de un nivel de recuadro. El admin y el preview del Borrador
+   van a pantalla completa; día y semana dejan de ser cajas (la tarjeta del WOD es el único recuadro) ===== */
+@media(max-width:599px){
+  body.wod-theme .modal-overlay.adm-desk{padding:0;align-items:stretch;}
+  body.wod-theme .modal-overlay.adm-desk .modal{max-width:none;width:100%;height:100%;max-height:none;border:0;border-radius:0;background:var(--bg);}
+  body.wod-theme .modal-overlay.adm-desk .modal-header{border-radius:0;background:var(--bg);padding:12px 12px 10px;}
+  body.wod-theme .modal-overlay.adm-desk .modal-body{padding:12px 12px 40px;}
+  body.wod-theme .page-tabbed{padding-left:12px;padding-right:12px;}
+  body.wod-theme .summary-sheet{max-width:none;}
+  .wod-week{border:0;border-radius:0;padding:0;}
+  .wod-day{background:none;border:0;border-radius:0;padding:0;margin-bottom:20px;}
+  .wod-day-head{padding:2px 0 8px;margin-bottom:10px;border-bottom:1px solid #23264a;}
+  .wb-card{padding:12px;}
+  .wb-card .wb-note{background:none;border-radius:0;padding:4px 0 4px 10px;border-left:2px solid #2f3470;}
+  .wb-card .wod-res{background:none;border:0;border-top:1px solid #23264a;border-radius:0;padding:12px 0 0;}
+  .wb-card .wb-gcell{background:none;border:0;border-left:2px solid #23264a;border-radius:0;padding:0 0 0 8px;}
+  .wb-card .wt-wrap{border-radius:6px;}
+  .wod-card .wod-prog-side{background:none;padding:4px 0;border-radius:0;}
+  .wod-card .wod-prog-side+.wod-prog-side{border-left:1px solid #23264a;padding-left:10px;}
+  .wod-card .wod-card{border:0;padding:0;background:none;}
+}
+/* Calendario del Dashboard del admin: cantidad de alumnos que registraron cada día */
+.wod-cal-d .wod-cal-n{position:absolute;bottom:2px;left:0;right:0;text-align:center;font-family:var(--font-display);font-size:9px;font-weight:700;line-height:1;}
+.wod-cal-d.cnt{background:#141850;border-color:#2B35E0;color:#fff;cursor:pointer;align-items:flex-start;padding-top:5px;}
+.wod-cal-d.cnt .wod-cal-n{color:#AEB4FF;bottom:5px;font-size:10px;}
+.wod-cal-d.cnt.hi{background:#2B35E0;}
+.wod-cal-d.cnt.hi .wod-cal-n{color:#fff;}
+.wd-row{display:flex;align-items:center;gap:10px;padding:12px 2px;border-bottom:1px solid #1a1c33;cursor:pointer;min-height:52px;}
+.wd-row:last-child{border-bottom:none;}
+.wd-name{font-size:12.5px;font-weight:700;color:#fff;}
+.wd-sub{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:10px;color:#9a9db8;margin-top:4px;}
+.wd-res{font-size:11px;font-weight:700;color:#fff;max-width:42%;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex-shrink:0;}
+.wd-nav{display:flex;align-items:center;gap:8px;padding:4px 16px 8px;}
+.wd-nav .wod-mbtn{width:40px;height:40px;font-size:20px;}
+.wd-nav-c{flex:1;text-align:center;font-family:var(--font-display);font-size:10px;color:var(--text3);letter-spacing:.5px;}
 </style>
 </head>
 <body>
@@ -10873,13 +10975,13 @@ let wodJoin=null;           // pantalla "sumate al Club WOD" {uid, sex, teacher,
 let wodPlanView={week:null}; // Planificación (Admin y Profesor, solo lectura)
 let wodAdmLogs={};          // {[uid]: logs} — registros de cada alumno (Admin)
 
-function wodResetState(){ wodViews={}; wodTblOpen={}; wodDayPick='today'; wodIndex=null; wodWeeks={}; wodLogs=null; wodAnn=null; wodState={tab:'home',month:null,loading:false}; wodForms={}; wodSheet=null; wodJoin=null; wodPlanView={week:null}; wodDrive.loaded=false; wodDrive.synced=false; wodDrive.sel=null; wodAdmLogs={}; wodRenderSheet(); }
+function wodResetState(){ wodTblPop=null; wodRenderTblPop(); wodViews={}; wodTblOpen={}; wodDayPick='today'; wodIndex=null; wodWeeks={}; wodLogs=null; wodAnn=null; wodState={tab:'home',month:null,loading:false}; wodForms={}; wodSheet=null; wodJoin=null; wodPlanView={week:null}; wodDrive.loaded=false; wodDrive.synced=false; wodDrive.sel=null; wodAdmLogs={}; wodDash={loaded:false,loading:false,at:0,uids:[]}; wodRenderSheet(); }
 function wodToday(){ return calToday(); }
 function wodWho(){ return (session && session.uid && session.uid!=='__pending__' && session.name) ? session.name : 'Admin'; }
 function wodFirstName(n){ return String(n||'').trim().split(/\s+/)[0]||''; }
 function wodDayTxt(date){ const n=CAL_WD_TXT[calWeekday(date)]; return n.charAt(0).toUpperCase()+n.slice(1)+' '+calDM(date); }
 function wodMonthTxt(ym){ const M=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre']; return M[+ym.slice(5,7)-1]+' '+ym.slice(0,4); }
-function wodRerender(){ if(adminState.open && isAdmin() && getClub()==='wod') renderModal(); if(session && session.club==='wod') render(); wodRenderSheet(); }
+function wodRerender(){ if(adminState.open && isAdmin() && getClub()==='wod') renderModal(); if(session && session.club==='wod') render(); wodRenderSheet(); if(wodTblPop) wodRenderTblPop(); }
 
 // ---------- datos ----------
 async function wodLoadIndex(){ const r=await sharedGet(K.WOD_INDEX); wodIndex=(r&&r.weeks)?r:{weeks:{}}; return wodIndex; }
@@ -11058,7 +11160,10 @@ function wodViewPickerHTML(k,view){
   </div>`;
 }
 // Celda/línea de tabla según su CONTENIDO (wodCellKind), nunca según la columna o fila donde está. Mismas clases en todas las vistas.
-function wodQmHTML(reps,name,tags,extra){ return `<span class="wq"><b class="wq-n">${escH(reps)}</b> <span class="wq-t">${escH(name)}</span>${(tags||[]).map(t=>` <span class="wb-tag">${escH(t)}</span>`).join('')}${extra||''}</span>`; }
+// Texto corrido (más de ~8 palabras): va con la fuente del cuerpo (--font-body). Se decide por el CONTENIDO, nunca por la posición.
+function wodIsLong(t){ return String(t||'').trim().split(/\s+/).filter(Boolean).length>8; }
+function wodLongCls(t){ return wodIsLong(t)?' is-long':''; }
+function wodQmHTML(reps,name,tags,extra){ return `<span class="wq"><b class="wq-n">${escH(reps)}</b> <span class="wq-t${wodLongCls(name)}">${escH(name)}</span>${(tags||[]).map(t=>` <span class="wb-tag">${escH(t)}</span>`).join('')}${extra||''}</span>`; }
 function wodCellHTML(c,kind){
   const t=String(c==null?'':c).trim(); kind=kind||wodCellKind(t);
   if(kind==='empty') return '';
@@ -11066,7 +11171,7 @@ function wodCellHTML(c,kind){
   if(kind==='label'){ const sr=wodSexRow(t); return `<span class="wq-lbl">${escH(sr&&sr.level&&!sr.cells.length?sr.label:wodCase(t))}</span>`; }
   if(kind==='sub') return `<span class="wq-sub">${escH(wodSubText(t))}</span>`;
   if(kind==='qm'){ const mv=wodParseMove(t); return wodQmHTML(mv.reps,mv.name,mv.tags); }
-  return `<span class="wq-t">${escH(wodCase(t))}</span>`;
+  return `<span class="wq-t${wodLongCls(t)}">${escH(wodCase(t))}</span>`;
 }
 // <td>/<th> con la clase del tipo (los números no se parten; el texto sí)
 function wodTdHTML(tag,c,extraCls,kind){ kind=kind||wodCellKind(c); return `<${tag} class="k-${kind}${extraCls?' '+extraCls:''}">${wodCellHTML(c,kind)}</${tag}>`; }
@@ -11075,7 +11180,7 @@ function wodKgHTML(c){ return `<span class="wb-kg">${escH(c.txt)}</span>`; }
 function wodRowHTML(r){
   const L=String(r.reps||'').length;
   return `<div class="wb-row">${r.reps?`<div class="wb-reps${L>12?' xl':L>8?' lg':''}">${escH(r.reps)}</div>`:''}<div class="wb-main">
-    <span class="wb-name">${escH(r.name)}</span>${r.tags.map(t=>`<span class="wb-tag">${escH(t)}</span>`).join('')}${r.chips.map(wodKgHTML).join('')}
+    <span class="wb-name${wodLongCls(r.name)}">${escH(r.name)}</span>${r.tags.map(t=>`<span class="wb-tag">${escH(t)}</span>`).join('')}${r.chips.map(wodKgHTML).join('')}
     ${r.sub&&r.sub.length?`<div class="wb-compact">${r.sub.map(x=>`<span class="wb-kg sm"><b>${escH(x.ab)}</b> ${escH(x.v)}</span>`).join('')}</div>`:''}
   </div></div>`;
 }
@@ -11083,7 +11188,7 @@ function wodItemsHTML(items){
   return items.map(it=>{
     if(it.k==='gap') return '<div class="wb-gap"></div>';
     if(it.k==='sub') return `<div class="wb-sub"><span>${escH(it.txt)}</span>${(it.tags||[]).map(t=>`<span class="wb-tag">${escH(t)}</span>`).join('')}${(it.chipsFmt||[]).map(wodChipHTML).join('')}${it.chips.map(wodKgHTML).join('')}</div>`;
-    if(it.k==='text') return `<div class="wb-text">${escH(it.txt)}</div>`;
+    if(it.k==='text') return `<div class="wb-text${wodLongCls(it.txt)}">${escH(it.txt)}</div>`;
     if(it.k==='row') return wodRowHTML(it);
     if(it.k==='grid') return wodGridHTML(it);
     if(it.k==='note') return `<div class="wb-note"><div class="wb-note-ic">${it.icon==='rest'?WOD_SVG.clock:WOD_SVG.info}</div><div style="min-width:0;flex:1"><div>${escH(it.txt)}</div>${it.rows.length?`<div class="wb-note-rows">${it.rows.map(wodRowHTML).join('')}</div>`:''}</div></div>`;
@@ -11102,7 +11207,14 @@ function wodCardHTML(w,opts){
   let rw=0; wodEachRow(P,x=>{ rw=Math.max(rw,String(x.reps||'').length); });
   const warn=opts.admin&&P.warnings.length?`<details class="wb-warn"><summary>${hcIcon('alert',13,'#f59e0b')} ${P.warnings.length} aviso${P.warnings.length===1?'':'s'} del formato</summary>${P.warnings.map(x=>`<div>${escH(x)}</div>`).join('')}</details>`:'';
   const top=P.top.map(t=>`<div class="wb-top">${escH(t.label)}: ${t.txt?wodKgHTML({txt:t.txt}):''}${t.compact?t.compact.map(x=>`<span class="wb-kg sm"><b>${escH(x.ab)}</b> ${escH(x.v)}</span>`).join(''):''}</div>`).join('');
-  const full=tables.length?`<button class="wb-tblbtn" onclick="wodToggleTbl('${opts.key}',${open?'true':'false'})">${hcIcon('list',14)} ${open?'Ocultar tabla de pesos':'Ver tabla completa de pesos'}</button>${open?tables.map(x=>wodFullTableHTML(x.tb,view,(opts.key||'')+'_'+x.i)).join(''):''}`:'';
+  // pantallas anchas: desplegable en línea · celular: botón "Ver pesos" que abre el pop-up a pantalla completa
+  let full='';
+  if(tables.length){
+    const tk=opts.key||('t'+hashStr(JSON.stringify(tables.map(x=>x.tb))));
+    const pid=wodTblReg('w_'+tk,'Pesos'+(w.title?' · '+w.title:''),()=>tables.map(x=>(x.tb.title?`<div class="wb-gtitle">${escH(wodSubText(x.tb.title))}</div>`:'')+wodFullTableHTML(x.tb,view,tk+'_'+x.i)).join('<div class="wt-sep"></div>'),view);
+    full=`<div class="wt-desk"><button class="wb-tblbtn" onclick="wodToggleTbl('${opts.key}',${open?'true':'false'})">${hcIcon('list',14)} ${open?'Ocultar tabla de pesos':'Ver tabla completa de pesos'}</button>${open?tables.map(x=>wodFullTableHTML(x.tb,view,tk+'_'+x.i)).join(''):''}</div>
+      <button class="wb-tblbtn wt-mob" onclick="wodTblOpenPop('${pid}')">${hcIcon('list',14)} Ver pesos</button>`;
+  }
   return `<div class="wb-card" style="--rw:${Math.max(3,Math.min(rw,12))+1}ch">
     <div class="wb-head"><div class="wb-name-t">${escH(P.name)}</div>${P.badge?`<span class="wb-badge">${escH(P.badge)}</span>`:''}</div>${P.wname?`<div class="wb-wname">${escH(P.wname)}</div>`:''}${warn}
     ${P.chips.length?`<div class="wb-chips">${P.chips.map(wodChipHTML).join('')}</div>`:''}
@@ -11125,6 +11237,43 @@ function wodFullTableHTML(tb,view,k){
   return `<div class="wt-wrap"><table class="wt">${head}<tbody>${rows.map(r=>`<tr class="${r.sex===view.sex&&r.level===view.level?'pick':''}">${wodTdHTML('th',r.label,'','label')}${r.cells.map(c=>wodTdHTML('td',String(c||'').trim()?c:'X')).join('')}</tr>`).join('')}</tbody></table></div>
     ${tb.rows.some(r=>r.sex===other)?`<div class="wt-more" onclick="wodTblBoth['${k}']=${both?'false':'true'};wodRerender()">${both?'Ocultar '+(other==='M'?'Hombres':'Mujeres'):'Ver también '+(other==='M'?'Hombres':'Mujeres')}</div>`:''}`;
 }
+// ---------- pop-up de tablas (celular): hoja a pantalla completa, cerrar arriba o deslizando hacia abajo ----------
+let wodTblSrc={};   // {[id]: {title, html(), view}} — se rearma en cada render (la vista "Ver pesos de" es la misma referencia)
+let wodTblPop=null; // id de la tabla abierta
+function wodTblReg(id,title,html,view){ wodTblSrc[id]={title,html,view}; return id; }
+function wodTblLabel(name){ const t=String(name||'').trim(); if(!t) return 'Ver tabla'; const l=t.toLowerCase(); return 'Ver '+(l.length>26?l.slice(0,25)+'…':l); }
+function wodTblOpenPop(id){ wodTblPop=id; wodRenderTblPop(); }
+function wodTblClose(){ wodTblPop=null; wodRenderTblPop(); }
+function wodRenderTblPop(){
+  let root=document.getElementById('wod-tbl-root');
+  const src=wodTblPop&&wodTblSrc[wodTblPop];
+  if(!src){ wodTblPop=null; if(root) root.remove(); document.body.classList.remove('wod-noscroll'); return; }
+  const fresh=!root;
+  if(!root){ root=document.createElement('div'); root.id='wod-tbl-root'; document.body.appendChild(root); }
+  const old=root.querySelector('.wt-pop-body'), keep=old?[old.scrollTop,(old.querySelector('.wt-wrap')||{}).scrollLeft||0]:[0,0];
+  const v=src.view, hl=v?(v.level==='rx'?(v.sex==='M'?'Hombres':'Mujeres')+' Rx':(v.sex==='M'?'Hombres ':'Mujeres ')+(WOD_LEVEL_LABEL[v.level]||'').toLowerCase()):'';
+  root.innerHTML=`<div class="wt-pop" role="dialog" aria-modal="true">
+    <div class="wt-pop-head"><div class="summary-handle"></div>
+      <div class="wt-pop-row"><div style="min-width:0"><div class="wt-pop-t">${escH(src.title)}</div>${hl?`<div class="wt-pop-s">Resaltado: ${escH(hl)}</div>`:''}</div>
+      <button class="modal-close" aria-label="Cerrar" onclick="wodTblClose()">✕</button></div></div>
+    <div class="wt-pop-body">${src.html()}</div></div>`;
+  document.body.classList.add('wod-noscroll');
+  const el=root.querySelector('.wt-pop'), body=el.querySelector('.wt-pop-body');
+  if(!fresh){ el.style.animation='none'; body.scrollTop=keep[0]; const w=body.querySelector('.wt-wrap'); if(w) w.scrollLeft=keep[1]; }
+  wodTblSwipe(el,body);
+}
+// Deslizar hacia abajo cierra (desde el encabezado, o desde la tabla si ya está arriba de todo). El gesto horizontal es de la tabla.
+function wodTblSwipe(el,body){
+  let y0=null,x0=0,dy=0,drag=false;
+  el.addEventListener('touchstart',e=>{ const t=e.touches[0]; if(!e.target.closest('.wt-pop-head') && body.scrollTop>0){ y0=null; return; } y0=t.clientY; x0=t.clientX; dy=0; drag=false; },{passive:true});
+  el.addEventListener('touchmove',e=>{
+    if(y0==null) return; const t=e.touches[0], d=t.clientY-y0, dx=Math.abs(t.clientX-x0);
+    if(!drag){ if(d>10 && d>dx*1.5) drag=true; else if(dx>10||d<-10){ y0=null; return; } else return; }
+    dy=Math.max(0,d); el.style.transition='none'; el.style.transform=`translateY(${dy}px)`; e.preventDefault();
+  },{passive:false});
+  el.addEventListener('touchend',()=>{ if(drag){ if(dy>90) wodTblClose(); else { el.style.transition='transform .18s ease'; el.style.transform=''; } } y0=null; drag=false; });
+}
+document.addEventListener('keydown',e=>{ if(e.key==='Escape' && wodTblPop) wodTblClose(); });
 // Grilla: tabla real (datos cortos) o columnas lado a lado (listas de movimientos, con sus chips de peso)
 function wodGridHTML(it){
   const tb=it.tb||it;
@@ -11135,12 +11284,16 @@ function wodGridHTML(it){
     // cada celda por su contenido (también la primera fila y la primera columna); una fila con una sola celda escrita ocupa todo el ancho
     const n=Math.max(...rows.map(r=>r.length));
     const tr=(r,tag)=>{ const filled=r.filter(c=>String(c||'').trim()); if(filled.length===1 && String(r[0]||'').trim() && n>1){ const k=wodCellKind(r[0]); return `<tr><${tag} colspan="${n}" class="k-${k} k-span">${wodCellHTML(r[0],k)}</${tag}></tr>`; } return `<tr>${r.map(c=>wodTdHTML(tag,c)).join('')}</tr>`; };
-    return title+`<div class="wt-wrap"><table class="wt wt-data"><thead>${tr(rows[0],'th')}</thead><tbody>${rows.slice(1).map(r=>tr(r,'td')).join('')}</tbody></table></div>`;
+    const table=`<div class="wt-wrap"><table class="wt wt-data"><thead>${tr(rows[0],'th')}</thead><tbody>${rows.slice(1).map(r=>tr(r,'td')).join('')}</tbody></table></div>`;
+    if(n<=2) return title+table;
+    const name=tb.title?wodSubText(tb.title).trim():'';
+    const pid=wodTblReg('g_'+hashStr(JSON.stringify([tb.title||'',rows])),name||'Tabla',()=>table,null);
+    return `<div class="wt-desk">${title+table}</div><button class="wb-tblbtn wt-mob" style="margin-top:10px" onclick="wodTblOpenPop('${pid}')">${hcIcon('list',14)} ${escH(wodTblLabel(name))}</button>`;
   }
   const extra=r=>`${r.chips.map(x=>' '+wodKgHTML(x)).join('')}${r.sub&&r.sub.length?`<div class="wb-compact">${r.sub.map(x=>`<span class="wb-kg sm"><b>${escH(x.ab)}</b> ${escH(x.v)}</span>`).join('')}</div>`:''}`;
   const line=r=>r.head?`<div class="wb-gtitle wb-gmid">${escH(r.name)}</div>`
     : r.scheme?`<div class="wb-gline"><span class="wq-sub">${escH(r.name)}</span></div>`
-    : `<div class="wb-gline">${r.reps?wodQmHTML(r.reps,r.name,r.tags,extra(r)):`<span class="wq-t">${escH(r.name)}</span>${r.tags.map(t=>` <span class="wb-tag">${escH(t)}</span>`).join('')}${extra(r)}`}</div>`;
+    : `<div class="wb-gline">${r.reps?wodQmHTML(r.reps,r.name,r.tags,extra(r)):`<span class="wq-t${wodLongCls(r.name)}">${escH(r.name)}</span>${r.tags.map(t=>` <span class="wb-tag">${escH(t)}</span>`).join('')}${extra(r)}`}</div>`;
   return title+`<div class="wb-grid" style="--n:${Math.min(it.cols.length,4)}">${it.cols.map(c=>`<div class="wb-gcell">${c.titles.length?`<div class="wb-gtitle">${escH(c.titles.map(t=>wodSubText(t)).join(' · '))}</div>`:''}${c.rows.map(line).join('')}</div>`).join('')}</div>`;
 }
 // Warm Up (solo Admin y Profesor) con el mismo estilo de tarjeta
@@ -11249,7 +11402,7 @@ function wodTabBarHTML(){
   return `<div class="tab-bar">${item('home','home','Inicio')}${item('wod','zap','WOD')}${item('reg','calendar','Registros')}</div>`;
 }
 async function wodTab(t){
-  wodState.tab=t; wodSheet=null; wodRenderSheet();
+  wodState.tab=t; wodSheet=null; wodRenderSheet(); wodTblPop=null; wodRenderTblPop();
   if(t==='wod') wodDayPick='today';
   render();
   if(t==='home'||t==='wod'){ await Promise.all([wodLoadIndex(),wodLoadAnn()]); await Promise.all([wodGetWeek(wodMonday(wodToday()),true),wodGetWeek(wodMonday(wodTomorrow()),true)]); render(); }
@@ -11345,29 +11498,47 @@ async function wodPrepareRegistros(uid,logs){
   const ids=Object.values(logs||{}).filter(l=>l.date>=from).map(l=>wodMonday(l.date));
   await wodEnsureWeeks(ids);
 }
-function wodSetMonth(ym){ wodState.month=ym; wodRerender(); }
-function wodMonthShift(n){ const cur=wodState.month||wodToday().slice(0,7); let y=+cur.slice(0,4), m=+cur.slice(5,7)+n; while(m<1){m+=12;y--;} while(m>12){m-=12;y++;} const ym=y+'-'+String(m).padStart(2,'0'); if(ym>wodToday().slice(0,7)) return; wodSetMonth(ym); }
+// mk: qué mes se mueve ('month' = Registros, 'dashMonth' = calendario del Dashboard del admin)
+function wodSetMonth(ym,mk){ wodState[mk||'month']=ym; wodRerender(); }
+function wodMonthShift(n,mk){ mk=mk||'month'; const cur=wodState[mk]||wodToday().slice(0,7); let y=+cur.slice(0,4), m=+cur.slice(5,7)+n; while(m<1){m+=12;y--;} while(m>12){m-=12;y++;} const ym=y+'-'+String(m).padStart(2,'0'); if(ym>wodToday().slice(0,7)) return; wodSetMonth(ym,mk); }
+// ---------- calendario mensual: UN solo componente para Registros del alumno y el Dashboard del admin ----------
+function wodMonthRange(ym){ const from=ym+'-01'; return {from,last:calAddDays(calAddDays(from,32).slice(0,7)+'-01',-1)}; }
+function wodMonthNavHTML(ym,mk){
+  const isCur=ym===wodToday().slice(0,7);
+  return `<div class="wod-month">
+    <button class="wod-mbtn" onclick="wodMonthShift(-1,'${mk}')" aria-label="Mes anterior">‹</button>
+    <div style="text-align:center;flex:1"><div style="font-family:var(--font-display);font-size:14px;letter-spacing:1px">${wodMonthTxt(ym)}</div>${isCur?'':`<div style="font-family:var(--font-display);font-size:9.5px;color:var(--wod-acc);cursor:pointer;margin-top:3px" onclick="wodSetMonth(null,'${mk}')">Volver al mes actual</div>`}</div>
+    <button class="wod-mbtn" onclick="wodMonthShift(1,'${mk}')" ${isCur?'disabled':''} aria-label="Mes siguiente">›</button>
+  </div>`;
+}
+// cell(fecha) -> {cls, st, html, click}: cada pantalla decide qué muestra el día; la grilla, la semana de lunes a domingo y "hoy" son siempre iguales
+function wodCalendarHTML(ym,cell,legend){
+  const {from,last}=wodMonthRange(ym), t=wodToday();
+  let cells=''; for(let i=0;i<(calWeekday(from)+6)%7;i++) cells+='<div></div>';
+  for(let d=from; d<=last; d=calAddDays(d,1)){
+    const c=cell(d)||{};
+    cells+=`<div class="wod-cal-d ${c.cls||'off'}${d===t?' today':''}" style="${c.st||''}" ${c.click?`onclick="${c.click}"`:''}>${+d.slice(8)}${c.html||''}</div>`;
+  }
+  return `<div class="wod-card" style="padding:12px"><div class="wod-cal">${['L','M','M','J','V','S','D'].map(x=>`<div class="wod-cal-h">${x}</div>`).join('')}${cells}</div>${legend||''}</div>`;
+}
 function wodRegistrosHTML(uid,logs,opts){
   opts=opts||{};
-  const t=wodToday(), ym=wodState.month||t.slice(0,7), isCur=ym===t.slice(0,7);
-  const from=ym+'-01', last=calAddDays(calAddDays(from,32).slice(0,7)+'-01',-1), to=last<t?last:t;
+  const t=wodToday(), ym=wodState.month||t.slice(0,7);
+  const {from,last}=wodMonthRange(ym), to=last<t?last:t;
   const all=Object.values(logs||{});
   const inMonth=all.filter(l=>l.date>=from&&l.date<=last).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(a.wodId<b.wodId?-1:1));
   const byDate={}; inMonth.forEach(l=>{ (byDate[l.date]=byDate[l.date]||[]).push(l); });
   const sched=new Set(wodScheduled(from,last));
-  // calendario
-  const lead=(calWeekday(from)+6)%7;
-  let cells=''; for(let i=0;i<lead;i++) cells+='<div></div>';
-  for(let d=from; d<=last; d=calAddDays(d,1)){
+  // calendario: cada día pintado con la categoría más alta registrada
+  const cell=d=>{
     const L=byDate[d], isS=sched.has(d), fut=d>(opts.admin?t:calAddDays(t,1));
-    let cls='wod-cal-d', st='';
-    if(L){ const top=L.slice().sort((a,b)=>(WOD_LEVEL_RANK[b.level]||0)-(WOD_LEVEL_RANK[a.level]||0))[0]; cls+=' logged'; st=`background:${WOD_LEVEL_COLOR[top.level]};color:${top.level==='rx'?'#000':'#fff'};border-color:${WOD_LEVEL_COLOR[top.level]}`; }
-    else if(isS) cls+=fut?' sched fut':' sched';
-    else cls+=' off';
-    if(d===t) cls+=' today';
-    const can=(L||isS)&&!fut;
-    cells+=`<div class="${cls}" style="${st}" ${can?`onclick="wodOpenDay('${d}','${uid}',${opts.admin?'true':'false'})"`:''}>${+d.slice(8)}${L&&L.length>1?'<i class="wod-dd"></i>':''}</div>`;
-  }
+    const c={cls:'off'};
+    if(L){ const top=L.slice().sort((a,b)=>(WOD_LEVEL_RANK[b.level]||0)-(WOD_LEVEL_RANK[a.level]||0))[0]; c.cls='logged'; c.st=`background:${WOD_LEVEL_COLOR[top.level]};color:${top.level==='rx'?'#000':'#fff'};border-color:${WOD_LEVEL_COLOR[top.level]}`; }
+    else if(isS) c.cls=fut?'sched fut':'sched';
+    if(L&&L.length>1) c.html='<i class="wod-dd"></i>';
+    if((L||isS)&&!fut) c.click=`wodOpenDay('${d}','${uid}',${opts.admin?'true':'false'})`;
+    return c;
+  };
   const legend=`<div class="wod-legend">${WOD_LEVELS.map(l=>`<span>${wodLevelDot(l,10)} ${WOD_LEVEL_LABEL[l]}</span>`).join('')}<span><span class="wod-dot" style="width:10px;height:10px;border:1.5px solid var(--wod-acc);background:transparent"></span> Sin registrar</span><span><i class="wod-dd" style="position:static;display:inline-block"></i> 2 WODs</span></div>`;
   // resumen
   const schedCount=[...sched].filter(d=>d<=to).reduce((n,d)=>n+((wodIdxDay(d)||{}).n||0),0);
@@ -11393,20 +11564,16 @@ function wodRegistrosHTML(uid,logs,opts){
     </div>`;
   }).join(''):`<div class="cc-empty" style="padding:16px 10px">Cuando repitas un formato parecido a uno anterior, vas a ver acá los dos resultados lado a lado.</div>`;
   // lista
-  const list=inMonth.length?inMonth.map(l=>{ const w=wodOf(l.date,l.wodId); const lab=w?(w.partner&&w.id==='U'?'Partner WOD':w.title+(w.partner?' · Partner':'')):(l.wodId==='U'?'WOD':'WOD '+l.wodId);
+  const list=inMonth.length?inMonth.map(l=>{ const lab=wodLogTitle(l);
     return `<div class="wod-list-row" onclick="wodOpenDay('${l.date}','${uid}',${opts.admin?'true':'false'})">${wodLevelDot(l.level,10)}<div style="flex:1;min-width:0"><b>${wodDayTxt(l.date)}</b> · ${escH(lab)}</div><div class="wod-list-res">${escH(wodFmtResult(l))}</div></div>`; }).join('')
     :`<div class="cc-empty" style="padding:16px 10px">No hay registros en ${wodMonthTxt(ym).toLowerCase()}.</div>`;
-  const nav=`<div class="wod-month">
-    <button class="wod-mbtn" onclick="wodMonthShift(-1)" aria-label="Mes anterior">‹</button>
-    <div style="text-align:center;flex:1"><div style="font-family:var(--font-display);font-size:15px;letter-spacing:1px">${wodMonthTxt(ym)}</div>${isCur?'':`<div style="font-size:11px;color:var(--wod-acc);cursor:pointer;margin-top:2px" onclick="wodSetMonth(null)">Volver al mes actual</div>`}</div>
-    <button class="wod-mbtn" onclick="wodMonthShift(1)" ${isCur?'disabled':''} aria-label="Mes siguiente">›</button>
-  </div>`;
-  return `${opts.admin?'':'<div class="wod-page-title">Registros</div>'}${nav}
-    <div class="wod-card" style="padding:12px"><div class="wod-cal">${['L','M','M','J','V','S','D'].map(x=>`<div class="wod-cal-h">${x}</div>`).join('')}${cells}</div>${legend}</div>
+  return `${opts.admin?'':'<div class="wod-page-title">Registros</div>'}${wodMonthNavHTML(ym,'month')}
+    ${wodCalendarHTML(ym,cell,legend)}
     <div class="wod-sec">Resumen del mes</div>${summary}
     <div class="wod-sec">Progresión</div>${prog}
     <div class="wod-sec">Registros</div><div class="wod-card" style="padding:4px 12px">${list}</div>`;
 }
+function wodLogTitle(l){ const w=wodOf(l.date,l.wodId); return w?(w.partner&&w.id==='U'?'Partner WOD':w.title+(w.partner?' · Partner':'')):(l.wodId==='U'?'WOD':'WOD '+l.wodId); }
 // Popup de un día: el WOD (solo trabajo principal) y su registro
 async function wodOpenDay(date,uid,admin){
   if(!admin && date>wodTomorrow()) return; // el WOD de mañana se ve desde hoy; más adelante, no
@@ -11415,7 +11582,7 @@ async function wodOpenDay(date,uid,admin){
   await wodGetWeek(wodMonday(date));
   if(wodSheet && wodSheet.date===date){ wodSheet.loading=false; wodRenderSheet(); }
 }
-function wodCloseSheet(){ if(wodSheet){ Object.keys(wodForms).forEach(k=>{ if(k.indexOf(wodSheet.date+'_')===0 && wodState.tab!=='wod') delete wodForms[k]; }); } wodSheet=null; wodRenderSheet(); if(session&&session.club==='wod') render(); }
+function wodCloseSheet(){ wodTblPop=null; wodRenderTblPop(); if(wodSheet){ Object.keys(wodForms).forEach(k=>{ if(k.indexOf(wodSheet.date+'_')===0 && wodState.tab!=='wod') delete wodForms[k]; }); } wodSheet=null; wodRenderSheet(); if(session&&session.club==='wod') render(); }
 function wodRenderSheet(){
   let root=document.getElementById('wod-sheet-root');
   if(!wodSheet){ if(root) root.remove(); return; }
@@ -11434,8 +11601,16 @@ function wodSheetHTML(){
   const s=wodSheet, day=wodDay(s.date);
   const logs=s.admin?(wodAdmLogs[s.uid]||{}):(wodLogs||{});
   const u=getUserById(s.uid);
-  let body;
+  let body, nav='';
+  const dayList=s.dash?wodDashDay(s.date):null;
   if(s.loading) body=`<div class="cc-empty">Cargando...</div>`;
+  else if(s.dash && !s.uid){
+    body=dayList.length?`<div style="font-family:var(--font-display);font-size:10px;color:var(--text3);letter-spacing:.5px;margin:2px 0 4px">${dayList.length} alumno${dayList.length===1?'':'s'} registr${dayList.length===1?'ó':'aron'}</div>`+dayList.map(x=>`<div class="wd-row" onclick="wodDashPick('${x.u.id}')">
+        <div class="user-row-avatar" style="width:34px;height:34px;font-size:12px">${hcInitials(x.u.name)}</div>
+        <div style="flex:1;min-width:0"><div class="wd-name">${escH(x.u.name)}</div>
+          ${x.logs.map(l=>`<div class="wd-sub">${wodLevelDot(l.level,8)}<span>${escH(wodLogTitle(l))}</span><span>${escH(WOD_LEVEL_LABEL[l.level]||'')}</span><b class="wd-res" style="margin-left:auto">${escH(wodFmtResult(l))}</b></div>`).join('')}
+        </div>${hcIcon('arrowRight',15,'#7C86FF')}</div>`).join(''):`<div class="cc-empty">Nadie registró este día.</div>`;
+  }
   else if(!day||!wodSheetWods(s.date,day,logs).length){
     const own=Object.values(logs).filter(l=>l.date===s.date);
     body=`<div class="cc-empty">No encontré el WOD publicado de este día.</div>${own.map(l=>wodLogSummaryHTML(l,'',false)).join('')}`;
@@ -11444,13 +11619,19 @@ function wodSheetHTML(){
     const ws=wodSheetWods(s.date,day,logs);
     body=(wodHasWeights(ws)?wodViewPickerHTML(s.uid,view):'')+ws.map(w=>wodStudentWodHTML(s.date,w,{logs,readOnly:s.admin,view})).join('');
   }
+  if(s.dash && s.uid && !s.loading){
+    const ids=dayList.map(x=>x.u.id), i=ids.indexOf(s.uid);
+    nav=`<div class="wd-nav"><button class="adm-btn adm-btn-ghost" style="min-height:40px;padding:6px 10px" onclick="wodDashPick(null)">← Lista</button>
+      <div class="wd-nav-c">${i>=0?(i+1)+' de '+ids.length:''}</div>
+      <button class="wod-mbtn" onclick="wodDashStep(-1)" ${i<=0?'disabled':''} aria-label="Alumno anterior">‹</button><button class="wod-mbtn" onclick="wodDashStep(1)" ${i<0||i>=ids.length-1?'disabled':''} aria-label="Alumno siguiente">›</button></div>`;
+  }
   return `<div class="summary-overlay" onclick="wodCloseSheet()"><div class="summary-sheet" onclick="event.stopPropagation()" style="padding:0 0 28px">
     <div class="summary-handle"></div>
     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 6px">
-      <div><div class="wod-kicker">${s.admin&&u?escH(u.name):'WOD'}</div><div style="font-family:var(--font-display);font-size:17px;letter-spacing:1px">${wodDayTxt(s.date)}${day&&day.label?` <span class="wod-label">${escH(day.label)}</span>`:''}</div></div>
+      <div><div class="wod-kicker">${s.dash&&!s.uid?'Registros del día':s.admin&&u?escH(u.name):'WOD'}</div><div style="font-family:var(--font-display);font-size:17px;letter-spacing:1px">${wodDayTxt(s.date)}${day&&day.label?` <span class="wod-label">${escH(day.label)}</span>`:''}</div></div>
       <button class="modal-close" onclick="wodCloseSheet()">✕</button>
-    </div>
-    <div style="padding:6px 16px 0">${body}</div>
+    </div>${nav}
+    <div class="wod-sheet-body" style="padding:6px 16px 0">${body}</div>
   </div></div>`;
 }
 
@@ -11771,11 +11952,12 @@ function wodRenderAdminBody(){
 }
 async function wodSetAdminTab(k){
   if(typeof k!=='string') k='dash';
-  adminState.tab=k; adminState.wodViewUid=null;
+  adminState.tab=k; adminState.wodViewUid=null; wodTblPop=null; wodRenderTblPop();
   if(k==='anuncio') wodAnnDraft=null;
   if(k==='borrador'){ wodDrive.sel=null; wodDrive.cfgOpen=false; } // se actualiza sola una vez por sesión
   if(k==='plan'){ wodIndex=null; wodWeeks={}; }
   renderModal();
+  if(k==='dash') wodDash.loaded=false;
   if(k==='dash'||k==='alumnos'||k==='profes'){ await loadUsers(); renderModal(); }
   if(k==='plan'){ await wodLoadIndex(); renderModal(); }
 }
@@ -11817,6 +11999,46 @@ function wodUserRowHTML(u,opts){
     <div class="user-row-actions" style="flex-basis:100%;flex-wrap:wrap;justify-content:flex-end;align-items:center">${opts.noSex?'':sexSel}${actions}</div>
   </div>`;
 }
+// ---------- Dashboard del admin: calendario con cuántos alumnos registraron cada día ----------
+// Lee el documento de registros de cada alumno (wod_logs_{uid}_v1, uno por alumno: no hace falta índice ni consulta).
+let wodDash={loaded:false,loading:false,at:0,uids:[]};
+async function wodDashLoad(){
+  if(wodDash.loading) return; wodDash.loading=true;
+  try{
+    await Promise.all([loadUsers(), wodIndex?null:wodLoadIndex()]);
+    const st=wodStudents(), all=await Promise.all(st.map(u=>wodLoadLogs(u.id)));
+    st.forEach((u,i)=>{ wodAdmLogs[u.id]=all[i]; });
+    wodDash.uids=st.map(u=>u.id); wodDash.loaded=true; wodDash.at=Date.now();
+  } finally { wodDash.loading=false; }
+  if(adminState.open && adminState.tab==='dash' && !adminState.wodViewUid) renderModal();
+}
+// Alumnos que registraron ese día, con sus registros (orden alfabético)
+function wodDashDay(date){
+  return (wodDash.uids||[]).map(id=>({u:getUserById(id),logs:Object.values(wodAdmLogs[id]||{}).filter(l=>l&&l.date===date).sort((a,b)=>a.wodId<b.wodId?-1:1)}))
+    .filter(x=>x.u&&x.logs.length).sort((a,b)=>a.u.name.localeCompare(b.u.name));
+}
+function wodDashCalHTML(){
+  if(!wodDash.loaded){ if(!wodDash.loading) wodDashLoad(); return `<div class="cc-empty">Cargando registros...</div>`; }
+  const t=wodToday(), ym=wodState.dashMonth||t.slice(0,7), {from,last}=wodMonthRange(ym);
+  const count={}; (wodDash.uids||[]).forEach(id=>{ const seen=new Set(); Object.values(wodAdmLogs[id]||{}).forEach(l=>{ if(l&&l.date>=from&&l.date<=last&&!seen.has(l.date)){ seen.add(l.date); count[l.date]=(count[l.date]||0)+1; } }); });
+  const sched=new Set(wodScheduled(from,last));
+  const cell=d=>{ const n=count[d]||0;
+    if(n) return {cls:'cnt',html:`<span class="wod-cal-n">${n}</span>`,click:`wodDashOpenDay('${d}')`};
+    return {cls:sched.has(d)?(d>t?'sched fut':'sched'):'off'}; };
+  const legend=`<div class="wod-legend"><span><span class="wod-dot" style="width:10px;height:10px;background:#141850;border:1.5px solid #2B35E0;border-radius:3px"></span> N = alumnos que registraron</span><span><span class="wod-dot" style="width:10px;height:10px;border:1.5px solid var(--wod-acc);background:transparent;border-radius:3px"></span> Con clase, sin registros</span></div>`;
+  return `<div class="wod-dash-cal" style="max-width:520px">${wodMonthNavHTML(ym,'dashMonth')}${wodCalendarHTML(ym,cell,legend)}
+    <div style="font-family:var(--font-display);font-size:9.5px;color:var(--text3);text-align:center;margin:-4px 0 6px">Actualizado ${wodAgo(wodDash.at)} · <span style="color:var(--wod-acc);cursor:pointer" onclick="wodDash.loaded=false;renderModal()">Actualizar</span></div></div>`;
+}
+async function wodDashOpenDay(date){
+  wodSheet={date,admin:true,dash:true,uid:null,loading:true}; wodRenderSheet();
+  await wodGetWeek(wodMonday(date));
+  if(wodSheet && wodSheet.date===date){ wodSheet.loading=false; wodRenderSheet(); }
+}
+function wodDashPick(uid){
+  if(!wodSheet) return; wodSheet.uid=uid; wodTblPop=null; wodRenderTblPop(); wodRenderSheet();
+  const sh=document.querySelector('#wod-sheet-root .summary-sheet'); if(sh) sh.scrollTop=0;
+}
+function wodDashStep(n){ if(!wodSheet) return; const ids=wodDashDay(wodSheet.date).map(x=>x.u.id), i=ids.indexOf(wodSheet.uid)+n; if(i>=0&&i<ids.length) wodDashPick(ids[i]); }
 function wodAdmDash(){
   const st=wodStudents(), active=st.filter(u=>wodStatusOf(u)===STATUS.ACTIVE), pending=wodMembers().filter(u=>wodStatusOf(u)===STATUS.PENDING);
   const box=(lab,val,col)=>`<div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px;text-align:center"><div style="font-size:10px;color:var(--text3);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">${lab}</div><div style="font-family:var(--font-display);font-size:30px;font-weight:700;color:${col||'var(--text)'}">${val}</div></div>`;
@@ -11824,7 +12046,9 @@ function wodAdmDash(){
   const list=active.filter(u=>!q||u.name.toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name));
   return `<div class="adm-stat-grid adm-stat-2" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px">${box('Alumnos activos',active.length)}${box('Solicitudes',pending.length,pending.length?'var(--yellow)':'')}</div>
     ${pending.length?`<div class="admin-section-title">Solicitudes pendientes (${pending.length})</div>${pending.map(u=>wodUserRowHTML(u,{noSex:true})).join('')}`:''}
-    <div class="admin-section-title" style="margin-top:14px">Alumnos · registros de WODs</div>
+    <div class="admin-section-title" style="margin-top:14px">Registros por día</div>
+    ${wodDashCalHTML()}
+    <div class="admin-section-title" style="margin-top:18px">Alumnos · registros de WODs</div>
     <input class="adm-inp" placeholder="Buscar por nombre..." value="${escH(adminState.userSearch||'')}" oninput="adminState.userSearch=this.value;clearTimeout(window._wodSrch);window._wodSrch=setTimeout(()=>{renderModal();const i=document.querySelector('.adm-main input.adm-inp');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}},300)">
     ${list.length?list.map(u=>`<div class="wod-list-row" onclick="wodAdmOpenUser('${u.id}')"><div class="user-row-avatar" style="width:32px;height:32px;font-size:12px">${hcInitials(u.name)}</div><div style="flex:1;min-width:0"><b>${escH(u.name)}</b><div style="font-size:11px;color:var(--text3)">${u.sex?WOD_SEX_LABEL[u.sex]:'Sin sexo cargado'}</div></div>${hcIcon('arrowRight',15)}</div>`).join(''):`<div class="cc-empty">${active.length?'Sin resultados':'Todavía no hay alumnos activos.'}</div>`}`;
 }

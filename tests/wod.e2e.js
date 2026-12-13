@@ -239,8 +239,35 @@ async function adminLogin(page,pw){
     await page.evaluate(()=>wodTab('reg')); await page.waitForTimeout(400);
     await page.evaluate(()=>wodOpenDay('2026-11-23','f1',false)); await page.waitForSelector('#wod-sheet-root .summary-sheet');
     assert.ok((await page.locator('#wod-sheet-root').innerText()).includes('54 reps'));
-    await page.locator('#wod-sheet-root button:has-text("Ver tabla completa de pesos")').click();
-    assert.strictEqual((await page.locator('#wod-sheet-root tr.pick th').first().innerText()).trim(),'Hombres avanzado');
+    // celular: la tabla de pesos no va en línea, se abre en un pop-up a pantalla completa con la fila elegida resaltada
+    assert.strictEqual(await page.locator('#wod-sheet-root button:has-text("Ver tabla completa de pesos")').isVisible(),false,'en celular no hay tabla en línea');
+    await page.locator('#wod-sheet-root button.wt-mob:has-text("Ver pesos")').first().click();
+    await page.waitForSelector('#wod-tbl-root .wt-pop'); await page.waitForTimeout(350);
+    assert.strictEqual((await page.locator('#wod-tbl-root tr.pick th').first().innerText()).trim(),'Hombres avanzado');
+    assert.ok((await page.locator('#wod-tbl-root .wt-pop-s').innerText()).includes('Hombres avanzado'));
+    const pb=await page.evaluate(()=>{ const r=document.querySelector('#wod-tbl-root .wt-pop').getBoundingClientRect(); const th=document.querySelector('#wod-tbl-root tbody th'); return [r.left,r.top,r.width,innerWidth,getComputedStyle(th).position]; });
+    assert.deepStrictEqual(pb,[0,0,390,390,'sticky'],'pantalla completa y primera columna fija');
+    await shot(page,'wod-10b-popup-pesos');
+    // "Ver también Mujeres" dentro del pop-up re-dibuja sin cerrarlo
+    await page.locator('#wod-tbl-root .wt-more').first().click();
+    assert.ok((await page.locator('#wod-tbl-root').innerText()).includes('Mujeres'));
+    // cerrar deslizando hacia abajo desde el encabezado
+    await page.evaluate(()=>{ const el=document.querySelector('#wod-tbl-root .wt-pop'), h=el.querySelector('.wt-pop-head');
+      const T=y=>new Touch({identifier:1,target:h,clientX:100,clientY:y});
+      h.dispatchEvent(new TouchEvent('touchstart',{touches:[T(40)],bubbles:true,cancelable:true}));
+      [70,120,200].forEach(y=>h.dispatchEvent(new TouchEvent('touchmove',{touches:[T(y)],bubbles:true,cancelable:true})));
+      h.dispatchEvent(new TouchEvent('touchend',{touches:[],bubbles:true,cancelable:true})); });
+    assert.strictEqual(await page.locator('#wod-tbl-root').count(),0,'se cierra deslizando');
+    // y con el botón de cerrar
+    await page.locator('#wod-sheet-root button.wt-mob:has-text("Ver pesos")').first().click();
+    await page.locator('#wod-tbl-root .modal-close').click();
+    assert.strictEqual(await page.locator('#wod-tbl-root').count(),0);
+    assert.ok(!(await page.evaluate(()=>document.body.classList.contains('wod-noscroll'))));
+    // una grilla de datos de más de 2 columnas: en celular, botón con su nombre ("Ver rondas") y pop-up; de 2 columnas, en línea
+    const gr=await page.evaluate(()=>{ const box=document.createElement('div'); document.body.appendChild(box);
+      box.innerHTML=wodGridHTML({kind:'grid',title:'RONDAS',head:[],rows:[['','R1','R2','R3'],['Mujeres','40','45','50'],['Hombres','60','65','70']]})+wodGridHTML({kind:'grid',title:'',head:[],rows:[['Ronda','Kg'],['1','40'],['2','45']]});
+      const r=[...box.querySelectorAll('.wt-mob')].map(b=>b.textContent.trim()), inl=[...box.querySelectorAll('.wt-wrap')].filter(w=>w.offsetParent).length; box.remove(); return [r,inl]; });
+    assert.deepStrictEqual(gr,[['Ver rondas'],1]);
     await page.locator('#wod-sheet-root button:has-text("Registrar WOD A")').click();
     await page.locator('#wod-sheet-root .wod-form .wod-chip:has-text("Rx")').click();
     await page.locator('#wod-sheet-root input[placeholder^="Ej: 6 rondas"]').fill('8 rondas');
@@ -296,12 +323,41 @@ async function adminLogin(page,pw){
     assert.ok(aTxt.includes('Fer Fuerza')); assert.ok(aTxt.includes('132 reps'));
     assert.strictEqual(await page.locator('.adm-main button:has-text("Editar registro")').count(),0);
     await shot(page,'wod-14-admin-registros');
+    // Dashboard: calendario (mismo componente que Registros) con cuántos alumnos registraron cada día
+    await page.evaluate(()=>setAdminTab('dash')); await page.waitForSelector('.adm-main .wod-dash-cal .wod-cal');
+    const cnt=await page.evaluate(()=>[...document.querySelectorAll('.adm-main .wod-cal-d.cnt')].map(e=>[e.firstChild.textContent,e.querySelector('.wod-cal-n').textContent]));
+    assert.deepStrictEqual(cnt,[['23','1'],['25','1']]);
+    // en celular el admin va a pantalla completa (sin recuadro con margen)
+    const mb=await page.evaluate(()=>{ const r=document.querySelector('#modal-root .modal').getBoundingClientRect(); return [r.left,r.top,r.width]; });
+    assert.deepStrictEqual(mb,[0,0,390]);
+    await shot(page,'wod-16-dashboard-calendario');
+    await noHScroll(page);
+    await page.locator('.adm-main .wod-cal-d.cnt:has-text("23")').click();
+    await page.waitForSelector('#wod-sheet-root .wd-row');
+    let ds=await page.locator('#wod-sheet-root').innerText();
+    assert.ok(ds.includes('Fer Fuerza') && ds.includes('8 rondas') && ds.includes('54 reps') && ds.includes('Rx'));
+    await shot(page,'wod-17-dashboard-dia');
+    await page.locator('#wod-sheet-root .wd-row').first().click();
+    ds=await page.locator('#wod-sheet-root').innerText();
+    assert.ok(ds.includes('1 de 1') && ds.includes('8 rondas') && /Fer Fuerza/i.test(ds) && ds.includes('54 reps'));
+    assert.strictEqual(await page.locator('#wod-sheet-root button:has-text("Editar registro")').count(),0,'el admin solo mira');
+    assert.ok(await page.locator('#wod-sheet-root button[aria-label="Alumno siguiente"]').isDisabled());
+    await page.locator('#wod-sheet-root button:has-text("← Lista")').click();
+    assert.strictEqual(await page.locator('#wod-sheet-root .wd-row').count(),1);
+    await page.evaluate(()=>wodCloseSheet());
     // vista de tablet: el borrador muestra lo último que se trajo (guardado en la base) aunque no haya conexión
     await page.setViewportSize({width:1024,height:768});
     await page.evaluate(()=>setAdminTab('borrador')); await page.waitForTimeout(800);
     const tb=await page.locator('.adm-main').innerText();
     assert.ok(tb.includes('SEMANA 4') && tb.includes('No se pudo conectar'),'sin script: error simple y queda lo último');
     await shot(page,'wod-15-borrador-tablet');
+    // en tablet la tabla de pesos sigue en línea (sin botón de pop-up)
+    await page.evaluate(()=>wodDriveOpen('2026-11-23')); await page.waitForTimeout(300);
+    assert.strictEqual(await page.locator('.adm-main .wt-mob:visible').count(),0);
+    await page.locator('.adm-main .wt-desk button:has-text("Ver tabla completa de pesos")').first().click();
+    assert.ok(await page.locator('.adm-main .wt-desk .wt-wrap').first().isVisible());
+    const fam=await page.evaluate(()=>['.wb-name','.wb-note','.admin-tab'].map(q=>{ const e=document.querySelector('#modal-root '+q); return e?getComputedStyle(e).fontFamily:'(sin '+q+')'; }));
+    assert.ok(/Orbitron/.test(fam[0]) && /Inter/.test(fam[1]) && /Orbitron/.test(fam[2]),'Orbitron en movimientos y menú; notas en la fuente del cuerpo: '+fam);
     assert.deepStrictEqual(errors,[]);
     db=await page.evaluate(()=>window.__fakeDb); await page.close();
 

@@ -27,7 +27,7 @@ function close(){ server.close(); }
 // opts (opcional): {club, session:{...}, today:'YYYY-MM-DD', viewport:{width,height}} — para el Club WOD
 async function openApp(browser,db,sessionUid,opts){
   opts=opts||{};
-  const page=await browser.newPage({viewport:opts.viewport||{width:390,height:844}});
+  const page=await browser.newPage({viewport:opts.viewport||{width:390,height:844},deviceScaleFactor:opts.scale||1});
   const errors=[]; page.on('pageerror',e=>errors.push(e.message));
   page.on('dialog',d=>d.accept(d.type()==='prompt'?d.defaultValue():undefined));
   await page.route('**/*',r=>{
@@ -35,6 +35,9 @@ async function openApp(browser,db,sessionUid,opts){
     if(u.includes('firebase-app.js')) return r.fulfill({contentType:'text/javascript',body:fakeApp});
     if(u.includes('firebase-firestore.js')) return r.fulfill({contentType:'text/javascript',body:fakeStore});
     if(u.startsWith('http://localhost')) return r.continue();
+    // FONTS_DIR (opcional, solo para capturas): sirve las fuentes de Google desde una copia local (fonts.css + .woff2)
+    if(process.env.FONTS_DIR && u.startsWith('https://fonts.googleapis.com/')) return r.fulfill({contentType:'text/css',body:fs.readFileSync(path.join(process.env.FONTS_DIR,'fonts.css'),'utf8')});
+    if(process.env.FONTS_DIR && u.startsWith('https://fonts.gstatic.com/')){ const f=path.join(process.env.FONTS_DIR,u.slice(26).replace(/\//g,'_')); if(fs.existsSync(f)) return r.fulfill({contentType:'font/woff2',body:fs.readFileSync(f)}); }
     return r.abort();
   });
   await page.addInitScript(([db,uid,o])=>{
