@@ -1101,6 +1101,111 @@ En tablas y grillas cada celda muestra su estilo, decidido por su contenido (nun
   - **10** Thrusters [25 kg]
 - tabla de pesos: Deadlift | Thrusters
 
+## 99. Caso sintético de clases Enero 2027
+
+### SEMANA 1 (2027-01-04)
+
+⚠ 9/1: "WORKOUT B - AMRAP 6'" no dice de qué clase es: quedó compartido (WOD y ATHX)
+
+#### 2027-01-04
+
+Clases con contenido: ‹WOD + ATHX›
+- Warm Up compartido ‹WOD + ATHX›: MOVILIDAD · 2 RONDAS · - 10 Cat Cow · - 8 c/l World's Greatest Stretch
+- Warm Up ‹WOD›: TABLA GRILLA · TITULO | ACTIVACIÓN · WOD A | WOD B · 2 RONDAS + 8 Air Squats + 6 Ring Rows | 3 RONDAS + 5 Burpees + 10 KB Swing · FIN TABLA
+- Warm Up ‹ATHX›: ACTIVACIÓN · 2 RONDAS · - 200 mts Run · - 10 Good Mornings
+
+‹WOD› **WOD A** · `AMRAP` · `12'`
+
+  - **10** Power Clean [R1 25 · R2 30 · R3 35 · R4 40]
+  - **12** Box Jump
+  - **14** T2B/K2C
+- (i) Rest 8' entre WODs / Workouts
+- tabla de pesos: #1º | #2º | #3º | #4º
+
+‹WOD› **WOD B** · `For time` · `TC 10'`
+
+- ▌21 · 15 · 9
+  - Thrusters
+  - Pull Ups
+
+‹ATHX› **WORKOUT A** · `For time` · `TC 18'`
+
+- (i) Rest 2' entre rondas
+- ▌4 rondas
+  - **500** mts Row
+  - **20** Sandbag Lunges
+  - **10** Deadlift
+- (i) Rest 8' entre WODs / Workouts
+
+‹ATHX› **WORKOUT B** · `OTM` · `12'`
+
+- ▌Min 1
+  - **12** Cal Bike
+- ▌Min 2
+  - **8** Front Squat [R1 35 · R2 40 · R3 45 · R4 50]
+- tabla de pesos: #1º | #2º | #3º | #4º
+
+#### 2027-01-06
+
+Clases con contenido: ‹WOD + ATHX›
+- Warm Up compartido ‹WOD + ATHX›: - 400 mts Run
+- Warm Up ‹ATHX›: ACTIVACIÓN ATHX · - 10 Scap Pull Ups
+- Warm Up compartido ‹WOD + ATHX›: MOVILIDAD GENERAL · - 1' Couch Stretch c/l
+
+‹WOD› **WOD A** · `For time` · `TC 15'`
+
+  - **50** Wall Ball
+  - **40** Cal Row
+- (i) Rest 6' entre WODs
+
+‹WOD› **WOD B** · `AMRAP` · `8'`
+
+  - **8** Burpees
+  - **10** Snatch
+
+‹ATHX› **WORKOUT A** · _«Motor»_ · `AMRAP` · `20'`
+
+  - **400** mts Run
+  - **20** Dumbbell Snatch
+  - **12** Squat Clean [35 kg]
+- tabla de pesos «Squat Clean»: (una columna)
+
+#### 2027-01-08
+
+Clases con contenido: ‹WOD›
+- Warm Up de todas las clases del día: - 10 Jumping Jacks
+
+‹WOD› **PARTNER WOD** · `For time` · `Partner` `TC 30'`
+
+  - **100** Wall Ball
+  - **80** Cal Row
+
+#### 2027-01-09
+
+Clases con contenido: ‹WOD + ATHX›
+- Warm Up de todas las clases del día: - 5 Inchworm
+
+‹WOD› **WOD A** · `AMRAP` · `10'`
+
+  - **10** Air Squats
+
+‹WOD + ATHX› **WORKOUT B** · `AMRAP` · `6'`
+
+  - **6** Devil Press
+
+‹ATHX› **WORKOUT A** · `For time`
+
+  - **30** Burpees
+
+#### 2027-01-10
+
+Clases con contenido: ‹WOD + ATHX›
+
+‹WOD + ATHX› **PARTNER WORKOUT** · `AMRAP` · `Partner` `30'`
+
+  - **20** Synchro Burpees
+  - **400** mts Run
+
 ## 99. Caso sintético Diciembre 2026
 
 ### SEMANA 1 (2026-12-07)

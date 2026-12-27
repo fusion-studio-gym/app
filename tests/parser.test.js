@@ -10,7 +10,7 @@ const block=a=>{ const m=html.match(new RegExp('// <'+a+'>[\\s\\S]*?// </'+a+'>'
 function grabFn(n){ const s=html.indexOf('function '+n+'('); let i=html.indexOf('{',s),d=0; for(;i<html.length;i++){ if(html[i]==='{')d++; else if(html[i]==='}'){ d--; if(!d) break; } } return html.slice(s,i+1); }
 const ctx={}; vm.createContext(ctx);
 vm.runInContext([grabFn('hashStr'),block('block-calendar').replace(/function getBlockCalInfo[\s\S]*$/,''),block('wod-core'),
-  'this.W={wodDriveWeeks,wodPresent,wodApplyWeights,wodLinesFromText,wodNormKey,wodCellKind,wodIsHeadText,WOD_LEVELS};'].join('\n'),ctx);
+  'this.W={wodDriveWeeks,wodPresent,wodApplyWeights,wodLinesFromText,wodNormKey,wodCellKind,wodIsHeadText,WOD_LEVELS,wodSetClasses,wodClassOf,wodDayClassIds,wodClassIdsOf};'].join('\n'),ctx);
 const W=ctx.W, J=x=>JSON.parse(JSON.stringify(x));
 const DIR=path.join(__dirname,'fixtures','drive');
 const files=fs.readdirSync(DIR).filter(f=>f.endsWith('.json')).sort();
@@ -40,20 +40,34 @@ let totalFallback=[];
 files.forEach(file=>{
   const resp=JSON.parse(fs.readFileSync(path.join(DIR,file),'utf8'));
   const name=(resp.docs[0]||{}).name||file;
+  W.wodSetClasses(resp.clases||[]); // clases del reporte o, si no trae, las iniciales
   const R=J(W.wodDriveWeeks(resp,'2026-12-07'));
+  const cls=ids=>'‹'+ids.map(id=>W.wodClassOf(id).nombre).join(' + ')+'›';
+  let otras=0; R.weeks.forEach(k=>k.days.forEach(d=>{ if(W.wodDayClassIds(d).some(c=>c!=='wod')) otras++; }));
+  // documentos de antes de que hubiera varias clases: todo en "wod", sin warm up partido
+  if(/^2026-/.test(file)||/^zz-(regla-estilo|sintetico)\.json$/.test(file)) ok(!otras && R.weeks.every(k=>k.days.every(d=>!d.warmBlocks)),file,'un documento sin otra clase quedó repartido');
   report+=`\n## ${name}\n`;
   ok(R.errors.length===0,file,'errores globales: '+R.errors.join(' | '));
   ok(R.weeks.length>0,file,'no encontró semanas');
   R.weeks.forEach(wk=>{
     report+=`\n### ${wk.label||'Semana'} (${wk.id})\n`;
     wk.errors.forEach(e=>{ fail(file+' '+wk.id,'error: '+e); report+=`\n⚠ ERROR: ${e}\n`; });
-    wk.warnings.forEach(e=>{ report+=`\n⚠ ${e}\n`; });
+    wk.warnings.forEach((e,i)=>{ report+=`\n⚠ ${(wk.warnIds[i]||[]).length&&otras?cls(wk.warnIds[i])+' ':''}${e}\n`; });
     wk.days.forEach(d=>{
       const where=file+' '+d.date;
       ok(/^\d{4}-\d{2}-\d{2}$/.test(d.date),where,'fecha inválida');
       report+=`\n#### ${d.date}${d.label?' · '+d.label:''}\n`;
+      const multi=otras>0;
+      if(multi){
+        report+=`\nClases con contenido: ${cls(W.wodDayClassIds(d))}\n`;
+        (d.warmBlocks||(d.warmupText?[{classIds:[],text:d.warmupText}]:[])).forEach(b=>{ report+=`- Warm Up ${b.classIds.length?(b.classIds.length>1?'compartido '+cls(b.classIds):cls(b.classIds)):'de todas las clases del día'}: ${b.text.replace(/\n+/g,' · ').replace(/⁋/g,' + ')}\n`; });
+        (d.wods||[]).forEach(w=>{ ok(Array.isArray(w.classIds)&&w.classIds.length>0,where+' '+w.title,'WOD sin clase'); });
+        const ks=(d.wods||[]).flatMap(w=>w.classIds.map(c=>c+'_'+w.id)); ok(new Set(ks).size===ks.length,where,'dos trabajos de la misma clase con el mismo id: '+ks);
+        // el warm up tampoco pierde palabras al partirse
+        if(d.warmBlocks){ const sw=new Set(d.warmBlocks.flatMap(b=>words(b.text))); words(d.warmupText).forEach(x=>ok(sw.has(x),where,'se perdió del warm up "'+x+'"')); }
+      }
       // texto de la parte de WODs, línea por línea, para verificar que nada se pierda
-      const wodPart=(d.raw.split(/\n/).reduce((a,l)=>{ if(/^[A-Z]\)\s*WODS?\b|^B\)/i.test(l.trim())) a.on=true; else if(/^[A-Z]\)\s*WARM/i.test(l.trim())) a.on=false; else if(a.on) a.lines.push(l); return a; },{on:false,lines:[]}).lines);
+      const wodPart=(d.raw.split(/\n/).reduce((a,l)=>{ if(/^[A-Z]\)\s*(WARM|ENTRADA|CALENT)/i.test(l.trim())) a.on=false; else if(/^[A-Z]\)/.test(l.trim())) a.on=true; else if(a.on && !/^(AVISO )?CLASE \||^FIN CLASE$/.test(l.trim())) a.lines.push(l); return a; },{on:false,lines:[]}).lines);
       const shown=new Set();
       (d.wods||[]).forEach(w=>{
         const P=J(W.wodApplyWeights(W.wodPresent(w),w,VIEW));
@@ -81,7 +95,7 @@ files.forEach(file=>{
         P.items.forEach(it=>{ if(it.k==='grid'&&it.cols) it.cols.forEach(c=>{ c.titles.forEach(t=>ok(W.wodCellKind(t)!=='qm',wh,'cantidad + movimiento usado como rótulo de columna: '+t)); c.rows.forEach(r=>ok(!r.head||W.wodCellKind(r.name)!=='qm',wh,'rótulo que es cantidad + movimiento: '+r.name)); }); });
         (P.warnings||[]).forEach(x=>totalFallback.push(wh+': '+x));
         // reporte
-        report+=`\n**${P.name}**${P.wname?' · _«'+P.wname+'»_':''}${P.badge?' · `'+P.badge+'`':''}${P.chips.length?' · '+P.chips.map(c=>'`'+c.txt+'`').join(' '):''}\n\n`;
+        report+=`\n${multi?cls(w.classIds)+' ':''}**${P.name}**${P.wname?' · _«'+P.wname+'»_':''}${P.badge?' · `'+P.badge+'`':''}${P.chips.length?' · '+P.chips.map(c=>'`'+c.txt+'`').join(' '):''}\n\n`;
         P.top.forEach(t=>report+=`- Tu peso: ${t.txt||''}${t.compact?t.compact.map(x=>x.ab+' '+x.v).join(' · '):''}\n`);
         const cellTxt=c=>{ c=String(c||'').replace(/\n/g,' + '); const k=W.wodCellKind(c); return k==='qm'?c.replace(/^(\S+(?:\s*[-\/]\s*\S+)*)\s/,'**$1** '):k==='num'?'#'+c:k==='label'?'‹'+c+'›':k==='sub'?'▌'+c:c; };
         const rowTxt=r=>r.head?'«'+r.name+'»':`${r.reps?'**'+r.reps+'** ':''}${r.name}${r.tags.length?' {'+r.tags.join(' | ')+'}':''}${r.chips.length?' ['+r.chips.map(c=>c.txt).join(', ')+']':''}${r.sub&&r.sub.length?' ['+r.sub.map(x=>x.ab+' '+x.v).join(' · ')+']':''}`;
@@ -98,7 +112,7 @@ files.forEach(file=>{
         (P.warnings||[]).forEach(x=>report+=`- ⚠ ${x}\n`);
       });
       // conservación: cada palabra de la parte de WODs aparece en lo que se muestra
-      const ignore=new Set(['wod','wods','tabla','de','pesos','recomendados','fin','grilla','niveles','subencabezado','titulo']);
+      const ignore=new Set(['wod','wods','tabla','de','pesos','recomendados','fin','grilla','niveles','subencabezado','titulo','workout','workouts'].concat(otras?['athx']:[]));
       // sinónimos que se muestran normalizados en un chip: "TIME CAP" -> "TC"
       wodPart.forEach(l=>{ const syn=/time\s*cap/i.test(l)?new Set(['time','cap']):new Set(); words(l).forEach(x=>{ if(!ignore.has(x)&&!syn.has(x)) ok(shown.has(x),where,'se perdió "'+x+'" de: '+l.trim()); }); });
     });
