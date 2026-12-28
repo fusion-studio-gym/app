@@ -51,7 +51,8 @@ files.forEach(file=>{
   ok(R.weeks.length>0,file,'no encontró semanas');
   R.weeks.forEach(wk=>{
     report+=`\n### ${wk.label||'Semana'} (${wk.id})\n`;
-    wk.errors.forEach(e=>{ fail(file+' '+wk.id,'error: '+e); report+=`\n⚠ ERROR: ${e}\n`; });
+    wk.errors.forEach(e=>{ if(!(resp.erroresEsperados||[]).some(x=>e.includes(x))) fail(file+' '+wk.id,'error: '+e); // erroresEsperados: errores del propio documento (fecha repetida)
+      report+=`\n⚠ ERROR: ${e}\n`; });
     wk.warnings.forEach((e,i)=>{ report+=`\n⚠ ${(wk.warnIds[i]||[]).length&&otras?cls(wk.warnIds[i])+' ':''}${e}\n`; });
     wk.days.forEach(d=>{
       const where=file+' '+d.date;

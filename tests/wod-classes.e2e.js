@@ -141,6 +141,20 @@ const P360={width:360,height:760};
     await open(ses('t1','Tomi Profe',{role:'teacher'}),'2027-01-04'); await page.waitForSelector('.wod-day');
     assert.deepStrictEqual(await sel().allInnerTexts(),['WOD','Atletas']); tx=await page.locator('.page-tabbed').innerText();
     assert.ok(tx.includes('WARM UP')&&!/Registrar|Editar|aviso/.test(tx)); await noHScroll(page); await shot(page,'cl-16-profesor'); await done();
+    // 7) Documento real de Enero 2027: vista previa, publicar la primera semana y verla como alumna
+    const ENE=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures','drive','2027-01.json'),'utf8'));
+    db=JSON.parse(JSON.stringify(seed)); db.wod_drive_cache_v1=doc({fetchedAt:Date.now(),docs:ENE.docs}); ['a1','a2','a3'].forEach(u=>delete db['wod_logs_'+u+'_v1']);
+    await open(null,'2027-01-04'); await admin(); await page.evaluate(()=>setAdminTab('borrador')); await page.waitForFunction(()=>wodDrive.loaded&&wodDrive.synced&&!wodDrive.loading);
+    await page.evaluate(()=>wodDriveOpen('2027-01-04')); await page.waitForTimeout(200);
+    await page.evaluate(()=>{ wodDrive.tab='staff'; renderModal(); }); await noHScroll(page); await shot(page,'en-01-borrador-360');
+    await page.setViewportSize({width:1024,height:768}); await page.locator('.adm-main .wcls-side').click(); await page.evaluate(()=>document.querySelector('.adm-main .wod-day').scrollIntoView()); await noHScroll(page); await shot(page,'en-02-lado-a-lado');
+    await page.evaluate(()=>wodDrivePublish('2027-01-04')); await page.waitForTimeout(200); assert.ok(await V(page,'wod_week_2027-01-04_v1'));
+    await page.evaluate(()=>wodDrivePublish('2027-01-25')); await page.waitForTimeout(200); assert.ok(!(await V(page,'wod_week_2027-01-25_v1')),'una semana con fechas repetidas no se publica'); await done();
+    await open(ses('a1','Ana Prueba'),'2027-01-04'); await page.waitForSelector('.wod-hello'); await page.evaluate(()=>wodTab('wod')); await page.waitForTimeout(250);
+    await noHScroll(page); await shot(page,'en-03-alumno-wod'); tx=await page.locator('.page-tabbed').innerText(); assert.ok(tx.includes('Hang Power Clean')&&!tx.includes('KB Swing'));
+    await sel().nth(1).click(); await noHScroll(page); await shot(page,'en-04-alumno-athx'); tx=await page.locator('.page-tabbed').innerText(); assert.ok(tx.includes('KB Swing')&&!tx.includes('Hang Power Clean')); await done();
+    await open(ses('a1','Ana Prueba'),'2027-01-06'); await page.waitForSelector('.wod-hello'); await page.evaluate(()=>wodTab('wod')); await page.waitForTimeout(250);
+    assert.strictEqual(await sel().count(),0); await noHScroll(page); await shot(page,'en-05-solo-wod'); await done();
     console.log('E2E clases del Club WOD: OK');
   } catch(e){ console.error(e); if(page&&!page.isClosed()) await page.screenshot({path:path.join(process.env.SHOTS||require('os').tmpdir(),'cl-error.png')}).catch(()=>{}); process.exitCode=1; }
   finally{ await browser.close(); close(); }

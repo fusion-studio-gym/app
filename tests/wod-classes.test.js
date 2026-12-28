@@ -82,4 +82,29 @@ test('progresión: solo compara trabajos de la misma clase',()=>{
   const pairs=J(W.wodProgressPairs(logs,wodOf,'2027-01-01','2027-01-31'));
   assert.deepStrictEqual(pairs.map(x=>[x.cur.date,x.prev.date]),[['2027-01-18','2027-01-04']]);
 });
+// Documento real de Enero 2027 (primera semana con dos clases)
+const ENE=J(W.wodDriveWeeks(JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures','drive','2027-01.json'),'utf8')),'2026-12-27'));
+const eneDay=d=>{ for(const w of ENE.weeks) for(const x of w.days) if(x.date===d) return x; };
+test('Enero real, 4/1: cada clase con sus dos trabajos, su tabla de pesos y sus "3 RONDAS" de activación',()=>{
+  const d=eneDay('2027-01-04');
+  assert.deepStrictEqual(ENE.weeks[0].warnings,[]);
+  assert.deepStrictEqual(d.wods.map(w=>w.classIds+' '+w.title),['wod WOD A','wod WOD B','athx Workout A','athx Workout B']);
+  const kg=i=>d.wods[i].weightTables.find(t=>t.kind==='sex').rows.find(r=>/Mujeres intermedio/i.test(r.orig||r.label)||r.sex==='F'&&r.level==='intermedio').cells;
+  assert.deepStrictEqual([kg(0),kg(2)],[['30','30','35','35'],['40','40','45','50']]);
+  assert.deepStrictEqual(d.warmBlocks.map(b=>b.classIds.join('+')),['wod+athx','wod','athx']);
+  assert.ok(!/3 RONDAS/.test(d.warmBlocks[0].text)&&/3 RONDAS/.test(d.warmBlocks[1].text)&&/3 RONDAS/.test(d.warmBlocks[2].text));
+  const all=JSON.stringify(d.wods.slice(0,2)); assert.ok(!/KB Swing|Strict Press/.test(all)&&/Hang Power Clean/.test(all));
+});
+test('peso en su propia línea "(M: 80/100, H: 100/120)": va al movimiento de arriba',()=>{
+  const r=J(W.wodPresent(eneDay('2027-01-04').wods[0])).items.find(i=>i.k==='grid').cols[0].rows;
+  assert.deepStrictEqual(r.map(x=>x.name),['Wall Walk','mts Sled Push']); assert.deepStrictEqual(r[1].iw,{F:['80','100'],M:['100','120']});
+});
+test('"WODs – 19.30 HS" como viñeta abre la sección; los demás días van solo a "wod"',()=>{
+  assert.deepStrictEqual(eneDay('2027-01-06').wods.map(w=>w.title),['WOD A','WOD B','WOD C']);
+  assert.ok(eneDay('2027-01-20').wods.length===1);
+  ENE.weeks.flatMap(w=>w.days).filter(d=>d.date!=='2027-01-04').forEach(d=>assert.deepStrictEqual([J(W.wodDayClassIds(d)),d.warmBlocks],[['wod'],undefined],d.date));
+});
+test('"SEMANA 2" adentro de una tabla no corta el día; la fecha repetida se avisa como error',()=>{
+  const w=ENE.weeks[3]; assert.ok(!w.warnings.some(m=>/Fuera de un día/.test(m))); assert.ok(w.errors.some(m=>/29\/1 está repetida/.test(m)));
+});
 console.log(passed+' tests de clases');

@@ -685,6 +685,9 @@ body.wod-theme .user-row-avatar{background:#000000;border:1px solid #2B35E0;colo
 /* Estilo por CONTENIDO (wodCellKind): el mismo tipo se ve igual en filas, grillas, tablas, preview del admin, alumno y Registros */
 .wq{display:inline-flex;align-items:baseline;gap:5px;flex-wrap:nowrap;vertical-align:baseline;}
 .wq > .wq-t{min-width:0;}
+/* columnas angostas: el peso o la aclaración baja de renglón en vez de aplastar el nombre del movimiento */
+.wb-gline .wq:has(.wb-kg,.wb-tag){display:inline;}
+.wb-gline .wb-kg,.wb-gline .wb-tag{display:inline-block;white-space:nowrap;margin-left:2px;}
 .wq-n{font-family:'Orbitron','Oswald',sans-serif;font-size:12px;font-weight:700;color:var(--class-light);white-space:nowrap;}
 .wq-t{font-family:'Inter',sans-serif;font-size:14px;font-weight:400;line-height:1.4;color:#fff;letter-spacing:0;}
 .wq-num{font-family:'Orbitron','Oswald',sans-serif;font-size:13px;font-weight:400;color:#fff;white-space:nowrap;}
@@ -2462,7 +2465,7 @@ function wodRx(){
     works:new RegExp('(?:^|[^A-Z])(?:'+work+')'+E),
     othLeg:new RegExp('((?:'+oth+')'+E+')[\\s\\-:]*(?:'+leg+')'+E,'g'), legOth:new RegExp('(^|[^A-Z0-9])(?:'+leg+')\\s+((?:'+oth+')'+E+')','g'),
     othAll:new RegExp('(?:^|[^A-Z0-9])((?:'+oth+')'+E+')','g'), nounAll:new RegExp('(?:^|[^A-Z0-9])((?:'+noun+')'+E+')','g'),
-    sec:new RegExp('^[A-Z]\\s*\\)\\s*(?:'+noun+')'+E), secRun:new RegExp('^[A-Z]\\s*\\)\\s*'+run+'\\s*[-:]?\\s*'), secOnly:new RegExp('^'+run+'\\s*:?$'), legOnly:new RegExp('^(?:'+leg+')$'),
+    sec:new RegExp('^[A-Z]\\s*\\)\\s*(?:'+noun+')'+E), secRun:new RegExp('^[A-Z]\\s*\\)\\s*'+run+'\\s*[-:]?\\s*'), secOnly:new RegExp('^'+run+'\\s*:?$'), secLead:new RegExp('^'+run+'\\s*[-:]\\s*(\\S.*)$'), legOnly:new RegExp('^(?:'+leg+')$'),
     sub:new RegExp('^(?:'+noun+')\\s+(?:[A-H]|\\d{1,2})$'), partner:new RegExp('\\b(?:PARTNER|TEAM)\\s+(?:'+noun+')'+E+'|\\b(?:'+noun+')\\s+EN\\s+(?:PAREJAS|EQUIPOS?|TRIOS)\\b'),
     lead1:new RegExp('^\\s*(?:'+noun+')(?:\\s+[A-H])?(?=\\s|$)'), nameLine:new RegExp('^(?:PARTNER\\s+)?(?:'+noun+')(?:\\s+[A-H])?\\b'), nameOnly:new RegExp('^(?:PARTNER\\s+)?(?:'+noun+')$'),
     caseLetter:new RegExp('(^|[^\\p{L}\\d])((?:'+noun+'))\\s+([a-h])(?=$|[^\\p{L}\\d])','giu'),
@@ -2475,6 +2478,8 @@ function wodNamed(text){
   const R=wodRx(), f=wodFold(text).replace(R.othLeg,'$1').replace(R.legOth,'$1$2');
   return wodClasses.filter(c=>R.has[c.id].test(f)).map(c=>c.id);
 }
+// Título de sección seguido de un dato corto (hora, lugar): "WODs – 19.30 HS". Con letra ("WOD A – ...") es un trabajo, no la sección
+function wodIsSecLine(s){ const m=wodRx().secLead.exec(wodFold(s)); return !!m && m[1].split(' ').length<=6; }
 function wodNamesOther(text){ return wodNamed(text).some(id=>id!==WOD_CLASS_LEGACY); }
 // Texto sin los nombres de clase ("ACTIVACIÓN ATHX" -> "ACTIVACIÓN"); si solo quedan palabras de "trabajo", vacío
 function wodStripClass(text){
@@ -2631,11 +2636,13 @@ function parseWodText(text, opts){
   const ref=calIsDate(opts.ref)?opts.ref:'2026-01-01';
   const lines=wodCleanRaw(text).split('\n');
   const errors=[], warnings=[], orphans=[], days=[];
-  let semLabel='', semLine=0, day=null;
+  let semLabel='', semLine=0, day=null, inTb=false;
   const closeDay=()=>{ if(day){ finishDay(day,warnings); days.push(day); day=null; } };
   lines.forEach((raw,i)=>{
     const ln=i+1, t=raw.trim();
     const f=wodFold(t);
+    if(day && inTb){ day.rawLines.push(raw); day.endLine=ln; (day.section==='wod'?day.wodLines:day.section==='warmup'?day.warm:day.pre).push({raw,ln,base:day.base}); if(f==='FIN TABLA') inTb=false; return; } // lo de adentro de una tabla nunca corta el día
+    inTb=!!day && !!wodTablaKind(t) && lines.indexOf('FIN TABLA',i)>0;
     const sem=/^SEMANA\s*(\d+)\b\s*[-:]?\s*(.*)$/.exec(f);
     if(sem && !wodIsBullet(raw)){ closeDay(); semLabel='SEMANA '+sem[1]; semLine=ln; return; }
     const dl=!wodIsBullet(raw) && wodDateLine(t,ref);
@@ -2731,7 +2738,7 @@ function finishDay(d,warnings){
   d.warmupText=txt(pw);
   d.wods=[]; d.flags=flags;
   // warm up por clase: solo si el día nombra otra clase en algún lado
-  if(d.rawLines.some(l=>/^CLASE \|/.test(l)||wodNamesOther(l))){
+  if(d.rawLines.some(l=>{ const m=/^CLASE \|([^|]*)/.exec(l); return m?m[1].trim()!==WOD_CLASS_LEGACY:wodNamesOther(l); })){
     const W=wodTagItems(pw.map(x=>Object.assign({},x,{base:null})),'warmup',d,warnings), blocks=[];
     W.forEach(x=>{ const k=x.ids.join(), L=blocks[blocks.length-1]; if(L&&(L.k===k||!x.raw.trim())) L.a.push(x); else if(x.raw.trim()) blocks.push({k,ids:x.ids,a:[x]}); });
     if(blocks.some(b=>b.ids.length===1)) d.warmBlocks=blocks.map(b=>({classIds:b.ids,text:txt(b.a)})).filter(b=>b.text);
@@ -3113,15 +3120,17 @@ function wodClassTable(rows,sec){
   const titleOf=rs=>rs.map(r=>wodStripClass(wodHeadCell(r[0]))).filter(Boolean).join(' · ');
   bands.forEach((k,bi)=>{
     // filas entre el encabezado anterior y este: las de una sola celda pegadas a este son su título general
-    let pre=bi?[]:R.slice(start,k);
+    let pre=bi?[]:R.slice(start,k), top=[];
+    while(pre.length && pre[pre.length-1].every((c,i)=>c?wodIsHeadText(c):!R[k][i]) && !single(pre[pre.length-1])) top.unshift(pre.pop());
     if(!bi){ const other=pre.filter(r=>!single(r)); if(other.length) out.push(...wodTableToLines(other)); pre=pre.filter(single); carry=titleOf(pre); }
     const end=bi+1<bands.length?bands[bi+1]:R.length; let body=R.slice(k+1,end), next='';
     if(bi+1<bands.length){ const tl=[]; while(body.length && single(body[body.length-1]) && wodIsHeadText(wodCellLines(body[body.length-1][0])[0]) && wodCellLines(body[body.length-1][0]).length===1) tl.unshift(body.pop()); next=titleOf(tl); }
-    out.push(...wodClassBand(R[k],cells[k],body,carry,sec,warn)); carry=next;
+    out.push(...wodClassBand(R[k],cells[k],body,carry,sec,warn,top)); carry=next;
   });
   return out;
 }
-function wodClassBand(head,cs,body,title,sec,warn){
+function wodClassBand(head,cs,body,title,sec,warn,top){
+  top=top||[]; if(top.length && !(sec!=='wod' && !wodIsWeightRows(body))) { body=top.concat(body); top=[]; } // en un trabajo van debajo de su nombre
   const at=cs.map((c,i)=>c?i:-1).filter(i=>i>=0), first=at[0], n=head.length, out=[];
   const segs=at.map((c,i)=>({c:cs[c],from:c,cols:Array.from({length:(i+1<at.length?at[i+1]:n)-c},(x,j)=>c+j)}));
   const left=Array.from({length:first},(x,i)=>i), all=wodSortIds(segs.flatMap(s=>s.c.ids));
@@ -3145,9 +3154,9 @@ function wodClassBand(head,cs,body,title,sec,warn){
   if(!weights && sec!=='wod'){
     // warm up: las columnas de una misma clase quedan juntas, lado a lado
     all.forEach(id=>{ const g=segs.filter(s=>s.c.ids.includes(id)); if(!g.some(has)) return;
-      if(g.length===1){ out.push(...wodClassPart({ids:[id],cell:g[0].c,title,left,cols:g[0].cols,from:g[0].from,head,body,sec})); return; }
+      if(g.length===1){ const up=[title].concat(top.map(r=>g[0].cols.map(i=>r[i]).filter(Boolean).join(' · '))).filter(Boolean).join(' · '); out.push(...wodClassPart({ids:[id],cell:g[0].c,title:up,left,cols:g[0].cols,from:g[0].from,head,body,sec})); return; }
       const cols=left.concat(g.flatMap(s=>s.cols)), hd=cols.map(i=>{ const s=g.find(x=>x.from===i); return s?[s.c.txt].concat(s.c.more).join('\n'):head[i]; });
-      out.push(...wodWrapClass([id],'',wodTableToLines((title?[[title].concat(Array(cols.length-1).fill(''))]:[]).concat([hd],body.map(r=>cols.map(i=>r[i])))))); });
+      out.push(...wodWrapClass([id],'',wodTableToLines((title?[[title].concat(Array(cols.length-1).fill(''))]:[]).concat(top.map(r=>cols.map(i=>r[i])),[hd],body.map(r=>cols.map(i=>r[i])))))); });
     return out;
   }
   const part=(rows,firstPart)=>segs.forEach(s=>{ const c=firstPart?s.c:{ids:s.c.ids,h:null,txt:'',more:[]};
@@ -3197,10 +3206,11 @@ function wodBlocksToText(blocks){
       if(b.t==='li'){
         if(k===0 && /^WARM\s*-?\s*UPS?$/.test(f)){ out.push('A) WARM UP'); sec='warmup'; prevLi=false; return; }
         if(k===0 && wodRx().secOnly.test(f)){ out.push('B) '+(wodRx().legOnly.test(f)?wodRx().legSec:x)); sec='wod'; prevLi=false; return; }
+        if(k===0 && sec==='warmup' && wodIsSecLine(x)){ out.push('B) '+x); sec='wod'; prevLi=false; return; } // "WODs – 19.30 HS"
         out.push('- '+x); prevLi=true; return;
       }
       if(prevLi && k===0) out.push('');
-      if(multi) sec=wodSectionOf(x)||(WOD_DATE_RE.test(x)?null:sec);
+      sec=wodSectionOf(x)||(WOD_DATE_RE.test(x)?null:sec);
       out.push(x); prevLi=false;
     });
   });
@@ -3286,7 +3296,7 @@ function wodParseMove(raw){
 function wodFormatInfo(line){
   const out={badge:null,chips:[],residue:[],consumed:false};
   const whole=wodFold(line);
-  const lad=/^(\d+(?:\s*-\s*\d+){2,})$/.exec(whole);
+  const lad=/^(\d+(?:\s*-\s*\d+){2,})\s*(?:…|\.{2,3})?$/.exec(whole); // también abierto: "3 - 6 - 9…"
   if(lad){ out.badge='Escalera'; out.chips.push({k:'ladder',txt:lad[1].replace(/\s*-\s*/g,'-')}); out.consumed=true; return out; }
   const q=x=>String(x||'').replace(/\s/g,'');
   wodCleanRaw(line).trim().split(/\s+[-–—]\s+/).forEach(seg=>{
@@ -3426,6 +3436,7 @@ function wodGridItem(tb){
       if(/^(\d+\s*[º°ª]?\s*(?:[-–—\/]|\sa\s)\s*)+\d+\s*[º°ª]?$/.test(wodCleanRaw(l).trim())){ rws.push({k:'row',scheme:true,reps:'',name:wodCleanRaw(l).trim().replace(/\s*[–—-]\s*/g,' - '),tags:[],chips:[],sub:[]}); return; }
       if(wodIsHeadText(l)){ rws.push({k:'row',head:true,reps:'',name:wodSubText(l),tags:[],chips:[],sub:[]}); return; }
       const mv=wodParseMove(l); if(!mv.name && !mv.reps && mv.tags.length && rws.length){ mv.tags.forEach(t=>rws[rws.length-1].tags.push(t)); return; }
+      if(!mv.name && !mv.reps && mv.iw && rws.length){ const l0=rws[rws.length-1]; if(!l0.iw){ l0.iw=mv.iw; return; } } // "(M: 80/100, H: 100/120)" en su propia línea: es el peso del movimiento de arriba
       rws.push({k:'row',reps:mv.reps,name:mv.name||mv.tags.join(' · '),tags:mv.name?mv.tags:[],star:mv.star,iw:mv.iw,refs:mv.refs,chips:[],sub:[]}); });
     if(titles.length||rws.length) cols.push({titles,rows:rws});
   }
@@ -3488,6 +3499,7 @@ function wodPresent(w,opts){
       if(lastRow){ row.tags.forEach(t=>{ if(!lastRow.tags.includes(t)) lastRow.tags.push(t); }); return; }
       pushNote(row.tags.join(' · '),false); return;
     }
+    if(!row.name && !row.reps && row.iw && lastRow && !lastRow.iw){ lastRow.iw=row.iw; return; } // peso en su propia línea: es del movimiento anterior
     if(!row.name && !row.reps) return;
     // cantidad sin movimiento ("10 – 8 – 6 – 4 – 2 (RONDAS A COMPLETAR)"): es el esquema de la parte, no una fila suelta
     if(!row.name){ if(/^(\d+\s*-\s*){2,}\d+$/.test(row.reps) && !badge) badge='Escalera'; pushSub({txt:row.reps,tags:row.tags,chips:[]},s); return; }
