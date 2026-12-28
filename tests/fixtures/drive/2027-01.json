@@ -1,0 +1,2781 @@
+{
+ "ok": true,
+ "generatedAt": "2026-12-27T23:59:00.000Z",
+ "docs": [
+  {
+   "id": "doc-2027-01",
+   "name": "1. Planificación WOD y ATHX (Enero 2027).docx",
+   "updated": "2026-12-27T20:14:00.550Z",
+   "url": "https://docs.google.com/document/d/doc-2027-01/edit",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "SEMANA 1",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "4/1",
+     "heading": "NORMAL",
+     "bold": false
+    },
+    {
+     "t": "li",
+     "text": "WARM UP",
+     "level": 0
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "MOVILIDAD",
+       ""
+      ],
+      [
+       "WOD",
+       "ATHX"
+      ],
+      [
+       "10 Activaciones de muñeca\n10 Rotación de Tronco (5 c/l)\n10 Tabla Cadera (5 c/l)\n10 Abdominales Agrupados\n10 Buenos Días",
+       ""
+      ]
+     ]
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "3 RONDAS",
+       "3 RONDAS",
+       "3 RONDAS",
+       "3 RONDAS"
+      ],
+      [
+       "WOD A",
+       "WOD B",
+       "ATHX - WORKOUT A",
+       "ATHX - WORKOUT B"
+      ],
+      [
+       "2 Deadlift\n2 Hang Power Clean\n2 Push Jerk\n3 Walk Out\n20” OH Hold",
+       "2 Deadlift\n2 Hang Power Clean\n2 Push Jerk\n20 Jumping Jacks\n20 Skipping",
+       "2 Deadlift\n2 KB Swing\n2 Burpees\n10 Press con Disco\n20” Iso Sled Push",
+       "2 Deadlift\n2 KB Swing\n2 Burpees\n20 Jumping Jacks\n20 Skipping"
+      ]
+     ]
+    },
+    {
+     "t": "li",
+     "text": "WODs / ATHX WORKOUTs",
+     "level": 0
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "WOD A - ENTRE PARTES HAY 2’ DE DESCANSO",
+       "",
+       "ATHX WORKOUT A - ENTRE PARTES HAY 2’ DE DESCANSO",
+       ""
+      ],
+      [
+       "PARTE 1",
+       "PARTE 2",
+       "PARTE 1",
+       "PARTE 2"
+      ],
+      [
+       "OTM x 8 (alterno)",
+       "OT2M x 4 (SUBO PESO)",
+       "OTM x 8 (alterno)",
+       "OT2M x 4 (SUBO PESO)"
+      ],
+      [
+       "3/4/5 Wall Walk\n20 mts Sled Push\n\n(M: 80/100, H:100/120)",
+       "6 Deadlift\n4 Hang Power Clean\n2 Push Jerk",
+       "6/10 Strict Press (c/l)\n20 mts Sled Push\n\n(M: 80/100, H:100/120)",
+       "6 Deadlift\n4 KB Swing (PESADO)\n2 Burpee Push Up"
+      ]
+     ]
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "WOD",
+       "1º",
+       "2º",
+       "3º",
+       "4º",
+       "ATHX",
+       "1º",
+       "2º",
+       "3º",
+       "4º"
+      ],
+      [
+       "Mujeres principiante",
+       "25",
+       "25",
+       "30",
+       "30",
+       "Mujeres principiante",
+       "35",
+       "35",
+       "40",
+       "45"
+      ],
+      [
+       "Mujeres intermedio",
+       "30",
+       "30",
+       "35",
+       "35",
+       "Mujeres intermedio",
+       "40",
+       "40",
+       "45",
+       "50"
+      ],
+      [
+       "Mujeres avanzado",
+       "35",
+       "35",
+       "40",
+       "45",
+       "Mujeres avanzado",
+       "45",
+       "45",
+       "50",
+       "55"
+      ],
+      [
+       "Mujeres Rx",
+       "40",
+       "40",
+       "45",
+       "50",
+       "Mujeres Rx",
+       "50",
+       "50",
+       "55",
+       "60"
+      ],
+      [
+       "Hombres principiante",
+       "45",
+       "45",
+       "50",
+       "50",
+       "Hombres principiante",
+       "50",
+       "50",
+       "55",
+       "60"
+      ],
+      [
+       "Hombres intermedio",
+       "50",
+       "50",
+       "55",
+       "55",
+       "Hombres intermedio",
+       "50",
+       "50",
+       "60",
+       "70"
+      ],
+      [
+       "Hombres avanzado",
+       "55",
+       "55",
+       "60",
+       "65",
+       "Hombres avanzado",
+       "60",
+       "60",
+       "70",
+       "80"
+      ],
+      [
+       "Hombres Rx",
+       "60",
+       "60",
+       "65",
+       "70",
+       "Hombres Rx",
+       "70",
+       "70",
+       "80",
+       "90"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "text": "REST 8’ ENTRE WODs / WORKOUTs – LA PAUSA DEBE SER COMPLETA ANTES DE PASAR AL TRABAJO SIGUIENTE",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "WOD B - ENTRE PARTES HAY 2’ DE DESCANSO",
+       "",
+       "ATHX WORKOUT B - ENTRE PARTES HAY 2’ DE DESCANSO",
+       ""
+      ],
+      [
+       "PARTE 1",
+       "PARTE 2",
+       "PARTE 1",
+       "PARTE 2"
+      ],
+      [
+       "OT2M x 4",
+       "AMRAP 8’ (ÚLTIMO PESO)",
+       "O2TM x 4",
+       "AMRAP 8’ (ÚLTIMO PESO)"
+      ],
+      [
+       "300 mts Run\n(desde abajo)",
+       "6 Deadlift\n4 Hang Power Clean\n2 Push Jerk",
+       "300 mts Run\n(desde abajo)",
+       "6 Deadlift\n4 KB Swing (PESADO)\n2 Burpee Push Up"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "text": "6/1",
+     "heading": "NORMAL",
+     "bold": false
+    },
+    {
+     "t": "li",
+     "text": "WARM UP",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "MOVILIDAD - 2 RONDAS ",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "10 Activaciones de muñeca",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Rotación de Tronco (5 c/l)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Movilidad de Cadera, 90 a 90 (5 c/l)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Espinales Nados Cortos",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Sentadillas Laterales (5 c/l)",
+     "level": 0
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "4 RONDAS",
+       "4 RONDAS",
+       "4 RONDAS"
+      ],
+      [
+       "WOD A",
+       "WOD B",
+       "WOD C"
+      ],
+      [
+       "20” KB Lunges\n20” KB Kang Squat\n20” DU o SU\n20” Rest",
+       "20” Bike\n20” Step Box\n20” Push Press (con disco)\n20” Rest",
+       "20” Walk Out\n20” PGU\n20” Skipping\n20” Rest"
+      ]
+     ]
+    },
+    {
+     "t": "li",
+     "text": "WODs – 19.30 HS",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "WOD A - EN LA TERRAZA",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "FOR TIME",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "40 – 30 – 20 – 10",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "mts Single DB/KB Lunges",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "80 – 60 – 40 – 20 ",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "DU o SU (x2)",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "TC: 9’",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "REST 4’/6’ ENTRE WODs – LA PAUSA DEBE SER COMPLETA ANTES DE PASAR AL WOD SIGUIENTE",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "WOD B",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "AMRAP 9’",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "3 - 6 - 9…",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "Deadlift",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "Burpees",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "Hang Power Clean",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "Burpees",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "Push Jerk",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "Burpees",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "REST 4’/6’ ENTRE WODs – LA PAUSA DEBE SER COMPLETA ANTES DE PASAR AL WOD SIGUIENTE",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "WOD C",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "OT3M x 3 (9’)",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "2 Escaleras Chicas",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "3/4/5 Wall Walk",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "12/16/20 Single DB Snatch (total)",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "8/1",
+     "heading": "NORMAL",
+     "bold": false
+    },
+    {
+     "t": "li",
+     "text": "WARM UP",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "MOVILIDAD - 2 RONDAS ",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "10 Activaciones de muñeca",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Rotación de Tronco (5 c/l)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Movilidad de Cadera, 90 a 90 (5 c/l)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Espinales Nados Cortos",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Sentadillas Laterales (5 c/l)",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "3 RONDAS",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "3 Deadlift",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "3 Hang Power Clean",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "3 Front Squat",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "6 Box Jump",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "20 Jumping Jacks",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "WODs",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "ARMAR TODO PARA HACER EN SECTOR DE CLASES DE HIIT",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "300 mts Run al principio de cada bloque de rondas",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "1 – 2 – 3 – 4 – 5 (RONDAS)",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "10 Single DB/KB Push Jerk (5 c/l)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "5 Burpees",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "5 Box Jump",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "1 Squat Clean",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "*TABLA DE PESOS RECOMENDADOS",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "Squat Clean"
+      ],
+      [
+       "Mujeres principiante",
+       "30/35"
+      ],
+      [
+       "Mujeres intermedio",
+       "40/45"
+      ],
+      [
+       "Mujeres avanzado",
+       "50"
+      ],
+      [
+       "Mujeres Rx",
+       "55"
+      ],
+      [
+       "Hombres principiante",
+       "45/50"
+      ],
+      [
+       "Hombres intermedio",
+       "55/60"
+      ],
+      [
+       "Hombres avanzado",
+       "70"
+      ],
+      [
+       "Hombres Rx",
+       "80"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "text": " TC: 35’/40’",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "SEMANA 2",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "11/1",
+     "heading": "NORMAL",
+     "bold": false
+    },
+    {
+     "t": "li",
+     "text": "WARM UP",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "MOVILIDAD - 2 RONDAS ",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "10 Activaciones de muñeca",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Rotación de Tronco (5 c/l)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Movilidad de Cadera, 90 a 90 (5 c/l)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Plancha Superman",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Squats",
+     "level": 0
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "4 RONDAS",
+       "4 RONDAS"
+      ],
+      [
+       "WOD A",
+       "WOD B"
+      ],
+      [
+       "20” Balanceos\n20” KB American Swing\n20” Skipping\n20” Rest",
+       "20” Step Box\n20” Squats\n20” Down Ups\n20” Rest"
+      ]
+     ]
+    },
+    {
+     "t": "li",
+     "text": "WODs",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "WOD A – INTENSIDAD ALTA",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "3 RONDAS",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "300 mts Run (armar pasillo con conos para no meterse en la clase de HIIT)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "20 C2B/Pull Ups/T2B",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "20 One Arm DB Hang Power Snatch (10 c/l)*",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "TC: 12’",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "REST 6’/8’ ENTRE WODs – LA PAUSA DEBE SER COMPLETA ANTES DE PASAR AL WOD SIGUIENTE",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "WOD B – INTENSIDAD ALTA",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "OBJETIVO",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "60/80/100 Burpees",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "1’ Work x 1’ Rest (x6) – ALTERNO BLOQUE 1 Y BLOQUE 2",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "15 Squats (1° - 3° - 5°)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "MAX OBJETIVO",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Step Box (2° - 4° - 6°)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "MAX OBJETIVO",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "13/1",
+     "heading": "NORMAL",
+     "bold": false
+    },
+    {
+     "t": "p",
+     "text": "A) WARM UP",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "MOVILIDAD - 2 RONDAS ",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "10 Activaciones de muñeca",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Rotación de Tronco (5 c/l)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Movilidad de Cadera, 90 a 90 (5 c/l)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Espinales Nados Cortos",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Sentadillas Laterales (5 c/l)",
+     "level": 0
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "4 RONDAS",
+       "4 RONDAS",
+       "4 RONDAS"
+      ],
+      [
+       "WOD A",
+       "WOD B",
+       "WOD C"
+      ],
+      [
+       "20” KB Lunges\n20” KB Kang Squat\n20” DU o SU\n20” Rest",
+       "20” Bike\n20” Step Box\n20” Push Press (con disco)\n20” Rest",
+       "20” Walk Out\n20” PGU\n20” Skipping\n20” Rest"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "text": "B) WODs – 19.30 HS",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "OTM x 28 (alterno)",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "MINUTO 1: 3/4/5 Wall Walk",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "MINUTO 2: 9/12/15 Single DB/KB Box Step Over",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "MINUTO 3: 3/4/5 Power Clean",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "MINUTO 4: 9/12/15 Burpees",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "MINUTO 5: 1/2/3 Escaleras Chicas",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "MINUTO 6: 15/18/21 Wall Ball",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "MINUTO 7: REST",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "15/1",
+     "heading": "NORMAL",
+     "bold": false
+    },
+    {
+     "t": "li",
+     "text": "WARM UP",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "MOVILIDAD - 2 RONDAS ",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "10 Activaciones de muñeca",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Rotación de Tronco (5 c/l)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Movilidad de Cadera, 90 a 90 (5 c/l)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Espinales Nados Cortos",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Sentadillas Laterales (5 c/l)",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "3 RONDAS - c/u",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "4 Deadlift",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "3 Hang Power Clean",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "2 Push Jerk",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "1 Thrusters",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "6 Box Jump",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "20 Jumping Jacks",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "WODs",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "ARMAR TODO PARA HACER EN SECTOR DE CLASES DE HIIT",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "1 RONDA",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "60 HR Push Ups (DIVIDEN COMO QUIEREN)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "36 Deadlift (DIVIDEN COMO QUIEREN)",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "2 RONDAS",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "30 Burpees (DIVIDEN COMO QUIEREN)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "18 Hang Power Clean (DIVIDEN COMO QUIEREN)",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "3 RONDAS",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "20 Box Jump (DIVIDEN COMO QUIEREN)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "12 Push Jerk (DIVIDEN COMO QUIEREN)",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "4 RONDAS",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "15 Single DB Burpee Box Step Over (DIVIDEN COMO QUIEREN) - DB SOBRE EL HOMBRO",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "9 Thrusters (DIVIDEN COMO QUIEREN)",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "TC: 25’/30’",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "TABLA DE PESOS RECOMENDADOS",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "Deadlift",
+       "Hang Power Clean",
+       "Push Jerk / Thrusters"
+      ],
+      [
+       "Mujeres principiante",
+       "45",
+       "25",
+       "20/25"
+      ],
+      [
+       "Mujeres intermedio",
+       "50",
+       "30",
+       "30"
+      ],
+      [
+       "Mujeres avanzado",
+       "55/60",
+       "35/40",
+       "35"
+      ],
+      [
+       "Mujeres Rx",
+       "65",
+       "45",
+       "40"
+      ],
+      [
+       "Hombres principiante",
+       "60",
+       "40",
+       "30/35"
+      ],
+      [
+       "Hombres intermedio",
+       "65",
+       "45",
+       "40"
+      ],
+      [
+       "Hombres avanzado",
+       "70/75",
+       "50/55",
+       "45"
+      ],
+      [
+       "Hombres Rx",
+       "80",
+       "60/70",
+       "50"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "text": "SEMANA 3",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "18/1",
+     "heading": "NORMAL",
+     "bold": false
+    },
+    {
+     "t": "li",
+     "text": "WARM UP",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "MOVILIDAD - 2 RONDAS ",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "10 Walk Out",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Tabla Montaña",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Movilidad de Cadera, 90 a 90 (5 c/l)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Plancha Superman",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Buenos Días",
+     "level": 0
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "WOD A",
+       "WOD B"
+      ],
+      [
+       "1’30” x 3",
+       "1’30” x 4"
+      ],
+      [
+       "2 Deadlift\n2 Hang Power Clean\n2 Front Squat\n2 Push Jerk\n10 Thrusters con Medball",
+       "4 Dominadas Escapulares\n8 Balanceos\n4 DB Devil Press\n8 V Ups"
+      ]
+     ]
+    },
+    {
+     "t": "li",
+     "text": "WODs",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "WOD A",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "PARTE 1 - TC: 6’",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "1 A 5 - EL OBJETIVO ES TRABAJAR CON UNA BARRA INTERMEDIA/PESADA, ELEGIR EN BASE AL PUSH JERK",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "Deadlift",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "Hang Power Clean",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "Front Squat",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "Hang Squat Clean",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "Push Jerk",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "MUJERES: 25/30/35/40/45",
+     "heading": "NORMAL",
+     "bold": false
+    },
+    {
+     "t": "p",
+     "text": "HOMBRES: 30/40/50/60/70 (TAMBIÉN PUEDEN USAR LAS CARGAS INTERMEDIAS QUE SALTEN DE 5 KG)",
+     "heading": "NORMAL",
+     "bold": false
+    },
+    {
+     "t": "p",
+     "text": "PARTE 2 - TC: 6’",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "FOR TIME - LAS REPETICIONES VAN EN BASE A LA CANTIDAD QUE LOGRE METER EN LOS PRIMEROS 3 MINUTOS",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "80/100/120 Wall Ball",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "REST 6’/8’ ENTRE WODs – LA PAUSA DEBE SER COMPLETA ANTES DE PASAR AL WOD SIGUIENTE",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "WOD B",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "10 A 1 (TC: 12’)",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "T2B/T2C (BUSCAR RECORRIDO COMPLETO, NO REALIZAR K2C)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "Single DB Devil Press (TOTAL)",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "20/1",
+     "heading": "NORMAL",
+     "bold": false
+    },
+    {
+     "t": "li",
+     "text": "WARM UP",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "MOVILIDAD - 2 RONDAS ",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "10 Activaciones de muñeca",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Rotación de Tronco (5 c/l)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Movilidad de Cadera, 90 a 90 (5 c/l)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Espinales Nados Cortos",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Sentadillas Laterales (5 c/l)",
+     "level": 0
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "4 RONDAS",
+       "4 RONDAS",
+       "4 RONDAS"
+      ],
+      [
+       "WOD A",
+       "WOD B",
+       "WOD C"
+      ],
+      [
+       "20” KB Step Box\n20” Walk Out\n20” Push Ups Negativas\n20” Rest",
+       "20” Bike\n20” Push Ups Negativas\n20” Sprawl\n20” Rest",
+       "20” Skipping\n20” Jumping Jacks\n20” Thrusters con disco\n20” Rest"
+      ]
+     ]
+    },
+    {
+     "t": "li",
+     "text": "WODs – 19.30 HS",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "2’ Work x 2’ Work x 2’ Work x 2’ Rest (x4)",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "EL IDEAL ES QUE AL COMPLETAR CADA BLOQUE QUEDE UNA PAUSA DE 30”/40” (SALVO EN EL BLOQUE C)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "ELEGIR UN RANGO DE REPETICIONES QUE PERMITA ESO",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "BLOQUE A",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "12/14/16 Single DB/KB Front Rack Lunges (total)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "2/3/4 Wall Walk",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "BLOQUE B",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "12/14/16 Box Jump",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "2/3/4 Power Clean and Jerk (PESADO)",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "BLOQUE C",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "300 mts Run",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "22/1",
+     "heading": "NORMAL",
+     "bold": false
+    },
+    {
+     "t": "li",
+     "text": "WARM UP",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "MOVILIDAD - 2 RONDAS ",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "10 Activaciones de muñeca",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Rotación de Tronco (5 c/l)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Movilidad de Cadera, 90 a 90 (5 c/l)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Espinales Nados Cortos",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Sentadillas Laterales (5 c/l)",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "3 RONDAS – PARA APROXIMAR AL PESO DEL WOD",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "3 Hang Power Clean",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "2 Front Squat",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "1 Thruster",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "5 Burpees",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Balanceos",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "WODs",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "ARMAR TODO PARA HACER MITAD EN SECTOR HIIT Y MITAD EN SECTOR JAULA ",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "3 RONDAS",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "1°",
+       "300 mts Run",
+       "2°",
+       "300 mts Run",
+       "3°",
+       "300 mts Run"
+      ],
+      [
+       "Pull Ups / T2B / T2C",
+       "10",
+       "",
+       "10",
+       "",
+       "10",
+       ""
+      ],
+      [
+       "Burpees",
+       "10",
+       "",
+       "10",
+       "",
+       "10",
+       ""
+      ],
+      [
+       "Front Squat",
+       "10",
+       "",
+       "8",
+       "",
+       "6",
+       ""
+      ],
+      [
+       "Pull Ups / T2B / T2C",
+       "8",
+       "",
+       "8",
+       "",
+       "8",
+       ""
+      ],
+      [
+       "Burpees",
+       "8",
+       "",
+       "8",
+       "",
+       "8",
+       ""
+      ],
+      [
+       "Hang Power Clean",
+       "8",
+       "",
+       "6",
+       "",
+       "4",
+       ""
+      ],
+      [
+       "Pull Ups / T2B / T2C",
+       "6",
+       "",
+       "6",
+       "",
+       "6",
+       ""
+      ],
+      [
+       "Burpees",
+       "6",
+       "",
+       "6",
+       "",
+       "6",
+       ""
+      ],
+      [
+       "Thrusters",
+       "6",
+       "",
+       "4",
+       "",
+       "2",
+       ""
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "text": "TABLA DE PESOS RECOMENDADOS",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "1°",
+       "2°",
+       "3°"
+      ],
+      [
+       "Mujeres principiante",
+       "20",
+       "25",
+       "30"
+      ],
+      [
+       "Mujeres intermedio",
+       "25",
+       "30",
+       "35"
+      ],
+      [
+       "Mujeres avanzado",
+       "35",
+       "40",
+       "45"
+      ],
+      [
+       "Mujeres Rx",
+       "40",
+       "45",
+       "50"
+      ],
+      [
+       "Hombres principiante",
+       "40",
+       "45",
+       "50"
+      ],
+      [
+       "Hombres intermedio",
+       "50",
+       "55",
+       "60"
+      ],
+      [
+       "Hombres avanzado",
+       "50",
+       "60",
+       "70"
+      ],
+      [
+       "Hombres Rx",
+       "60",
+       "70",
+       "80"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "text": "TC: 25’ / 30’",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "SEMANA 4",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "25/1",
+     "heading": "NORMAL",
+     "bold": false
+    },
+    {
+     "t": "li",
+     "text": "WARM UP",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "MOVILIDAD - 2 RONDAS ",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "10 Walk Out",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Tabla Montaña",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Movilidad de Cadera, 90 a 90 (5 c/l)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Plancha Superman",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Buenos Días",
+     "level": 0
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "3 RONDAS"
+      ],
+      [
+       "2 Clean Deadlift\n2 Hang Clean Pull\n2 Hang Power Clean\n2 Front Squat"
+      ]
+     ]
+    },
+    {
+     "t": "li",
+     "text": "WODs",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "WORKTECH - CLEAN",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "OT2M x 5 (10’)",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "TRABAJAR HASTA UN 80/90% DEL SIGUIENTE COMPLEX",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "1 Power Clean",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "1 Hang Squat Clean",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "1 Squat Clean",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "1 Front Squat",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "WOD - MÁXIMO 5 PERSONAS POR ESTACIÓN",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "OTM x 20 (alterno) – EL OBJETIVO ES QUE QUEDEN AL MENOS 20” DE DESCANSO",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "1 o 2 “Barbell Complex” (70%)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "4/6/8 Burpee Pull Ups o 8/10/12 Burpee Target",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "12/14/16 One Arm DB Hang Clean and Jerk (total)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "20/25/30 Squats",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "27/1",
+     "heading": "NORMAL",
+     "bold": false
+    },
+    {
+     "t": "li",
+     "text": "WARM UP",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "MOV",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "4 RONDAS",
+       "4 RONDAS"
+      ],
+      [
+       "AMRAP 1",
+       "AMRAP 2"
+      ],
+      [
+       "20” KB Goblet Squat\n20” KB Press\n20” Push Ups Negativas\n20” Rest",
+       "20” Deadlift\n20” Hang Power Clean\n20” Sprawl\n20” Rest"
+      ]
+     ]
+    },
+    {
+     "t": "li",
+     "text": "WODs – 19.30 HS",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "AMRAP 6’",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "2 – 4 – 6…",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "Single DB/KB Squat (total)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "Single DB/KB Snatch (total)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "Box Jump",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "2’ REST",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "AMRAP 6’",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "2 – 4 – 6…",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "Single DB/KB Hang Power Clean",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "Single DB/KB Front Rack Lunges (total)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "Burpees",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "2’ REST",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "OTM x 6 – ALTERNO ",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "MINUTO 1 - DEBEN TENER AL MENOS 20” DE DESCANSO",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "SIngle DB/KB Squat (A DONDE LLEGUÉ EN EL AMRAP) – SI NO TENGO DESCANSO BAJO 2 REPS",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "Single DB/KB Push Press (A DONDE LLEGUÉ EN EL AMRAP) – SI NO TENGO DESCANSO BAJO 2 REPS",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "MINUTO 2 - DEBEN TENER AL MENOS 20” DE DESCANSO",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "Box Jump (A DONDE LLEGUÉ EN EL AMRAP) – SI NO TENGO DESCANSO BAJO 2 REPS",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "2’ REST",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "OTM x 6 – ALTERNO ",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "MINUTO 1 - DEBEN TENER AL MENOS 20” DE DESCANSO",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "Single DB/KB Hang Power Clean (A DONDE LLEGUÉ EN EL AMRAP) – SI NO TENGO DESCANSO BAJO 2 REPS",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "Single DB/KB Front Rack Lunges (A DONDE LLEGUÉ EN EL AMRAP) – SI NO TENGO DESCANSO 2 REPS",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "MINUTO 2- DEBEN TENER AL MENOS 20” DE DESCANSO",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "Burpees (A DONDE LLEGUÉ EN EL AMRAP) – SI NO TENGO DESCANSO BAJO 2 REPS",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "29/1",
+     "heading": "NORMAL",
+     "bold": false
+    },
+    {
+     "t": "li",
+     "text": "WARM UP",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "MOVILIDAD - 2 RONDAS ",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "10 Walk Out",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Tabla Montaña",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Movilidad de Cadera, 90 a 90 (5 c/l)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Plancha Superman",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Buenos Días",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "3 RONDAS – PARA APROXIMAR AL PESO Y A LA INTENSIDAD DEL WOD",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "1 Power Clean",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "2 Front Squat",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Burpees",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "WODs",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "ARMAR TODO PARA HACER EN SECTOR DE CLASES DE HIIT",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "FOR TIME - TC: 25’ / 30’",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "1 RONDA",
+       "1 RONDA"
+      ],
+      [
+       "1000 mts Run (CIRCUITO LARGO)",
+       "20 “Barbell Complex”"
+      ],
+      [
+       "80 Single DB/KB Push Jerk (TOTAL)",
+       "40 Single DB/KB Step Box (TOTAL)"
+      ],
+      [
+       "60 Burpees",
+       "60 Burpees"
+      ],
+      [
+       "40 Single DB/KB Step Box",
+       "80 Single DB/KB Push Jerk (TOTAL)"
+      ],
+      [
+       "20 “Barbell Complex”",
+       "1000 mts Run (CIRCUITO LARGO)"
+      ]
+     ]
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "2 RONDAS",
+       "2 RONDAS"
+      ],
+      [
+       "500 mts Run (CIRCUITO LARGO)",
+       "10 “Barbell Complex”"
+      ],
+      [
+       "40 Single DB/KB Push Jerk (TOTAL)",
+       "20 Single DB/KB Step Box (TOTAL)"
+      ],
+      [
+       "30 Burpees",
+       "30 Burpees"
+      ],
+      [
+       "20  Single DB/KB Step Box (TOTAL)",
+       "40 Single DB/KB Push Jerk (TOTAL)"
+      ],
+      [
+       "10 “Barbell Complex”",
+       "500 mts Run (CIRCUITO LARGO)"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "text": "“BARBELL COMPLEX”",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "1 Power Clean",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "2 Front Squat",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "TABLA DE PESOS RECOMENDADOS",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "“Barbell Complex”"
+      ],
+      [
+       "Mujeres principiante",
+       "25/30"
+      ],
+      [
+       "Mujeres intermedio",
+       "35/40"
+      ],
+      [
+       "Mujeres avanzado",
+       "45"
+      ],
+      [
+       "Mujeres Rx",
+       "50"
+      ],
+      [
+       "Hombres principiante",
+       "40/45"
+      ],
+      [
+       "Hombres intermedio",
+       "50/60"
+      ],
+      [
+       "Hombres avanzado",
+       "70"
+      ],
+      [
+       "Hombres Rx",
+       "80"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "text": "SEMANA 5",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "27/1",
+     "heading": "NORMAL",
+     "bold": false
+    },
+    {
+     "t": "li",
+     "text": "WARM UP",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "MOVILIDAD - 2 RONDAS ",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "10 Walk Out",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Tabla Montaña",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Movilidad de Cadera, 90 a 90 (5 c/l)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Plancha Superman",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Buenos Días",
+     "level": 0
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "4 RONDAS",
+       "4 RONDAS"
+      ],
+      [
+       "WOD A",
+       "WOD B"
+      ],
+      [
+       "20” Medball Thrusters\n20” Hang DB/KB Snatch\n20” Step Box\n20” Rest",
+       "20” Push Jerk\n20” Balanceos\n20” Push Ups Negativas\n20” Rest"
+      ]
+     ]
+    },
+    {
+     "t": "li",
+     "text": "WODs",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "WOD A – INTENSIDAD ALTA",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "OT3M – OT4M – OT5M",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "10/15/20 Wall Ball",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10/15/20 Box Jump",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "20/20/20 One Arm DB/KB Snatch (total)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10/15/20 Box Jump",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10/15/20 Wall Ball",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "REST 6’/8’ ENTRE WODs – LA PAUSA DEBE SER COMPLETA ANTES DE PASAR AL WOD SIGUIENTE",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "WOD B – INTENSIDAD ALTA",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "OT3M – OT4M – OT5M",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "10/15/20 STOH",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10/15/20 HR Push Ups",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "4/6 BMU o 10/12 Pull Ups",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10/15/20 HR Push Ups",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10/15/20 STOH",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "29/1",
+     "heading": "NORMAL",
+     "bold": false
+    },
+    {
+     "t": "li",
+     "text": "WARM UP",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "MOVILIDAD - 2 RONDAS ",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "10 Activaciones de muñeca",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Rotación de Tronco (5 c/l)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Tabla Cadera (5 c/l)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Abdominales Agrupados",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Buenos Días",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "OLY – 18.30 HS",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "TÉCNICAS DEL MES: CLEAN/SNATCH",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "SEMANA 2\n(SECTOR HIIT)",
+       "SEMANA 3\n(SECTOR HIIT)",
+       "SEMANA 4\n(SECTOR HIIT)",
+       "SEMANA 5\n(SECTOR HIIT)"
+      ],
+      [
+       "EC – ESPECIFICA\n3 RONDAS\n2 Clean/Snatch Deadlift\n2 Hang Muscle Clean/Snatch\n2 Drop Clean/Snatch\n2 Front Squat/OHS\n\n1’30” x 6 (9’)\n3 Pause Clean/Snatch Deadlift \n3 Clean/Snatch Pull\n(Mid – Low – Floor)\n1 Hang Power Clean/Snatch\n1 Front Squat/OHS\n\n1’30” x 4 (6’)\n1 High Hang Squat Clean/Snatch\n1 Mid Hang Squat Clean/Snatch\n1 Low Hang Squat Clean/Snatch\n\n 1’30” x 6 (9’)\n2 Squat Clean/Snatch\n(SINGLES)",
+       "EC – ESPECIFICA\n3 RONDAS\n2 Clean/Snatch Deadlift\n2 Hang Muscle Clean/Snatch\n2 Drop Clean/Snatch\n2 Front Squat/OHS\n\n1’30” x 6 (9’)\n3 Pause Clean/Snatch Deadlift \n3 Clean/Snatch Pull\n(Mid – Low – Floor)\n1 Hang Power Clean/Snatch\n1 Front Squat/OHS\n\n1’30” x 4 (6’)\n1 High Hang Squat Clean/Snatch\n1 Mid Hang Squat Clean/Snatch\n1 Low Hang Squat Clean/Snatch\n\n 1’30” x 6 (9’)\n2 Squat Clean/Snatch\n(SINGLES)",
+       "EC – ESPECIFICA\n3 RONDAS\n2 Clean/Snatch Deadlift\n2 Hang Muscle Clean/Snatch\n2 Drop Clean/Snatch\n2 Front Squat/OHS\n\n1’30” x 4 (9’)\n3 Pause Clean/Snatch Deadlift \n3 Clean/Snatch Pull\n(Mid – Low – Floor)\n1 Hang Power Clean/Snatch\n1 Front Squat/OHS\n\n1’30” x 4 (6’)\n1 High Hang Squat Clean/Snatch\n1 Mid Hang Squat Clean/Snatch\n1 Low Hang Squat Clean/Snatch\n\n 1’30” x 8 (9’)\n1/2 Squat Clean/Snatch\n(SINGLES)",
+       "EC – ESPECIFICA\n3 RONDAS\n2 Clean/Snatch Deadlift\n2 Hang Muscle Clean/Snatch\n2 Drop Clean/Snatch\n2 Front Squat/OHS\n\n1’30” x 4 (9’)\n3 Pause Clean/Snatch Deadlift \n3 Clean/Snatch Pull\n(Mid – Low – Floor)\n1 Hang Power Clean/Snatch\n1 Front Squat/OHS\n\n1’30” x 4 (6’)\n1 High Hang Squat Clean/Snatch\n1 Mid Hang Squat Clean/Snatch\n1 Low Hang Squat Clean/Snatch\n\n 1’30” x 8 (9’)\n1 Squat Clean/Snatch\n(SINGLES)"
+      ]
+     ]
+    },
+    {
+     "t": "li",
+     "text": "WOD",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "29/1",
+     "heading": "NORMAL",
+     "bold": false
+    },
+    {
+     "t": "li",
+     "text": "WARM UP",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "MOVILIDAD - 2 RONDAS ",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "10 Walk Out",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Rotación de Tronco (5 c/l)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Movilidad de Cadera, 90 a 90 (5 c/l)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Espinales Nados Cortos",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Sentadillas Laterales (5 c/l)",
+     "level": 0
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "4 RONDAS",
+       "4 RONDAS"
+      ],
+      [
+       "AMRAP 1",
+       "AMRAP 2"
+      ],
+      [
+       "20” KB Goblet Squat\n20” KB Press\n20” Push Ups Negativas\n20” Rest",
+       "20” Deadlift\n20” Hang Power Clean\n20” Sprawl\n20” Rest"
+      ]
+     ]
+    },
+    {
+     "t": "li",
+     "text": "WODs – 19.30 HS",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "WOD A – INTENSIDAD ALTA",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "FOR TIME",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "1 A 10",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "Double DB/KB Thrusters (PESADO)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "Burpees Over DB/KBs",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "AMRAP TIEMPO RESTANTE",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "1 Escalera Chica",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "15 Squats",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "TC: 12’",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "REST 4’/6’ ENTRE WODs – LA PAUSA DEBE SER COMPLETA ANTES DE PASAR AL WOD SIGUIENTE",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "WOD B – INTENSIDAD ALTA",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "FOR TIME",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "1 A 10",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "Deadlift",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "Hang Power Clean",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "HSPU",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "AMRAP TIEMPO RESTANTE",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "1 Escalera Grande",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "15 Squats",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "TC: 12’",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "31/1",
+     "heading": "NORMAL",
+     "bold": false
+    },
+    {
+     "t": "li",
+     "text": "WARM UP",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "3 RONDAS",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "20” Work x 10” Rest",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "Tabla Montaña Isométrica",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "Plancha con Rotación de Tronco",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "Sentadilla Lateral",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "3 RONDAS C/U, FORMATO RELEVO – PARA APROXIMAR A LA INTENSIDAD Y AL PESO DEL WOD",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "5 Pull Ups/T2B",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "4 Burpees",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "3 Front Squat",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "2 Hang Squat Clean",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "1 Cluster",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "WODs",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "PARTNER WOD",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "3 RONDAS",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "60 DU o SU (DIVIDEN COMO QUIEREN)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "20 Pull Ups/T2B (DIVIDEN COMO QUIEREN)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "20 Box Jump Over (DIVIDEN COMO QUIEREN)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "20/16/12 Synchro Front Squat/Double DB/KB Front Squat*",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "40 DU o SU (DIVIDEN COMO QUIEREN)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "16 Pull Ups/T2B (DIVIDEN COMO QUIEREN)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "16 Burpees (DIVIDEN COMO QUIEREN)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "16/12/8 Synchro Hang Squat Clean/Double DB/KB Hang Squat Clean*",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "20 DU o SU (DIVIDEN COMO QUIEREN)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "12 Pull Ups/T2B (DIVIDEN COMO QUIEREN)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "12 Lateral Burpee Box Jump Over (DIVIDEN COMO QUIEREN)",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "12/8/4 Synchro Clusters/Double DB/KB Clusters*",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "*PUEDEN CAMBIAR DE ELEMENTO LAS VECES QUE QUIERAN",
+     "heading": "NORMAL",
+     "bold": false
+    },
+    {
+     "t": "p",
+     "text": "TABLA DE PESOS RECOMENDADOS",
+     "heading": "NORMAL",
+     "bold": true
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "1°",
+       "2°",
+       "3°"
+      ],
+      [
+       "Mujeres principiante",
+       "20",
+       "25",
+       "30"
+      ],
+      [
+       "Mujeres intermedio",
+       "25",
+       "30",
+       "35"
+      ],
+      [
+       "Mujeres avanzado",
+       "30",
+       "35",
+       "40"
+      ],
+      [
+       "Hombres principiante",
+       "30",
+       "35",
+       "40"
+      ],
+      [
+       "Hombres intermedio",
+       "35",
+       "40",
+       "45"
+      ],
+      [
+       "Hombres avanzado",
+       "40",
+       "45",
+       "50"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "text": "TC: 35’",
+     "heading": "NORMAL",
+     "bold": true
+    }
+   ]
+  }
+ ],
+ "erroresEsperados": [
+  "27/1 está repetida",
+  "29/1 está repetida"
+ ]
+}

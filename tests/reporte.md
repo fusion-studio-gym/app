@@ -1060,6 +1060,340 @@ En tablas y grillas cada celda muestra su estilo, decidido por su contenido (nun
   - **24** Thrusters {Dividen}
 - tabla de pesos: ▌BLOQUE 1 | ▌BLOQUE 2 | ▌BLOQUE 3 | ▌BLOQUE 4
 
+## 1. Planificación WOD y ATHX (Enero 2027).docx
+
+### SEMANA 1 (2027-01-04)
+
+#### 2027-01-04
+
+Clases con contenido: ‹WOD + ATHX›
+- Warm Up compartido ‹WOD + ATHX›: MOVILIDAD · - 10 Activaciones de muñeca · - 10 Rotación de Tronco (5 c/l) · - 10 Tabla Cadera (5 c/l) · - 10 Abdominales Agrupados · - 10 Buenos Días
+- Warm Up ‹WOD›: TABLA GRILLA · 3 RONDAS | 3 RONDAS · WOD A | WOD B · 2 Deadlift + 2 Hang Power Clean + 2 Push Jerk + 3 Walk Out + 20” OH Hold | 2 Deadlift + 2 Hang Power Clean + 2 Push Jerk + 20 Jumping Jacks + 20 Skipping · FIN TABLA
+- Warm Up ‹ATHX›: TABLA GRILLA · 3 RONDAS | 3 RONDAS · Workout A | Workout B · 2 Deadlift + 2 KB Swing + 2 Burpees + 10 Press con Disco + 20” Iso Sled Push | 2 Deadlift + 2 KB Swing + 2 Burpees + 20 Jumping Jacks + 20 Skipping · FIN TABLA
+
+‹WOD› **WOD A**
+
+- Tu peso: R1 30 · R2 30 · R3 35 · R4 35
+- (i) Entre partes hay 2’ de descanso
+- [columnas] PARTE 1 · OTM x 8 (alterno): **3/4/5** Wall Walk ; **20** mts Sled Push [80 / 100 kg] ‖ PARTE 2 · OT2M x 4 (SUBO PESO): **6** Deadlift ; **4** Hang Power Clean ; **2** Push Jerk
+- (i) Rest 8’ entre WODs / workouts – la pausa debe ser completa antes de pasar al trabajo siguiente
+- tabla de pesos: #1º | #2º | #3º | #4º
+
+‹WOD› **WOD B**
+
+- (i) Entre partes hay 2’ de descanso
+- [columnas] PARTE 1 · OT2M x 4: **300** mts Run {desde abajo} ‖ PARTE 2 · AMRAP 8’ (ÚLTIMO PESO): **6** Deadlift ; **4** Hang Power Clean ; **2** Push Jerk
+
+‹ATHX› **WORKOUT A**
+
+- Tu peso: R1 40 · R2 40 · R3 45 · R4 50
+- (i) Entre partes hay 2’ de descanso
+- [columnas] PARTE 1 · OTM x 8 (alterno): **6/10** Strict Press {c/l} ; **20** mts Sled Push [80 / 100 kg] ‖ PARTE 2 · OT2M x 4 (SUBO PESO): **6** Deadlift ; **4** KB Swing {Pesado} ; **2** Burpee Push Up
+- (i) Rest 8’ entre WODs / workouts – la pausa debe ser completa antes de pasar al trabajo siguiente
+- tabla de pesos: #1º | #2º | #3º | #4º
+
+‹ATHX› **WORKOUT B**
+
+- (i) Entre partes hay 2’ de descanso
+- [columnas] PARTE 1 · O2TM x 4: **300** mts Run {desde abajo} ‖ PARTE 2 · AMRAP 8’ (ÚLTIMO PESO): **6** Deadlift ; **4** KB Swing {Pesado} ; **2** Burpee Push Up
+
+#### 2027-01-06
+
+Clases con contenido: ‹WOD›
+- Warm Up de todas las clases del día: MOVILIDAD - 2 RONDAS · - 10 Activaciones de muñeca · - 10 Rotación de Tronco (5 c/l) · - 10 Movilidad de Cadera, 90 a 90 (5 c/l) · - 10 Espinales Nados Cortos · - 10 Sentadillas Laterales (5 c/l) · TABLA GRILLA · 4 RONDAS | 4 RONDAS | 4 RONDAS · WOD A | WOD B | WOD C · 20” KB Lunges + 20” KB Kang Squat + 20” DU o SU + 20” Rest | 20” Bike + 20” Step Box + 20” Push Press (con disco) + 20” Rest | 20” Walk Out + 20” PGU + 20” Skipping + 20” Rest · FIN TABLA
+
+‹WOD› **WOD A** · `For time` · `TC 9'`
+
+- (i) En la terraza
+- (i) 19.30 HS
+- ▌40 · 30 · 20 · 10
+  - mts Single DB/KB Lunges
+- ▌80 · 60 · 40 · 20
+  - DU o SU {x2}
+- (i) Rest 4’/6’ entre WODs – la pausa debe ser completa antes de pasar al WOD siguiente
+
+‹WOD› **WOD B** · `AMRAP` · `9'`
+
+- ▌3 · 6 · 9…
+  - Deadlift
+  - Burpees
+  - Hang Power Clean
+  - Burpees
+  - Push Jerk
+  - Burpees
+- (i) Rest 4’/6’ entre WODs – la pausa debe ser completa antes de pasar al WOD siguiente
+
+‹WOD› **WOD C** · `OTM` · `OT3M x 3 (9')`
+
+  - **2** Escaleras Chicas
+  - **3/4/5** Wall Walk
+  - **12/16/20** Single DB Snatch {total}
+
+#### 2027-01-08
+
+Clases con contenido: ‹WOD›
+- Warm Up de todas las clases del día: MOVILIDAD - 2 RONDAS · - 10 Activaciones de muñeca · - 10 Rotación de Tronco (5 c/l) · - 10 Movilidad de Cadera, 90 a 90 (5 c/l) · - 10 Espinales Nados Cortos · - 10 Sentadillas Laterales (5 c/l) · 3 RONDAS · - 3 Deadlift · - 3 Hang Power Clean · - 3 Front Squat · - 6 Box Jump · - 20 Jumping Jacks
+
+‹WOD› **WOD** · `Escalera` · `TC 35' / 40'`
+
+- (i) Armar todo para hacer en sector de clases de HIIT
+  - **300** mts Run al principio de cada bloque de rondas
+- ▌1 - 2 - 3 - 4 - 5 {Rondas}
+  - **10** Single DB/KB Push Jerk {5 c/l}
+  - **5** Burpees
+  - **5** Box Jump
+  - **1** Squat Clean [40/45 kg]
+- tabla de pesos: Squat Clean
+
+### SEMANA 2 (2027-01-11)
+
+#### 2027-01-11
+
+Clases con contenido: ‹WOD›
+- Warm Up de todas las clases del día: MOVILIDAD - 2 RONDAS · - 10 Activaciones de muñeca · - 10 Rotación de Tronco (5 c/l) · - 10 Movilidad de Cadera, 90 a 90 (5 c/l) · - 10 Plancha Superman · - 10 Squats · TABLA GRILLA · 4 RONDAS | 4 RONDAS · WOD A | WOD B · 20” Balanceos + 20” KB American Swing + 20” Skipping + 20” Rest | 20” Step Box + 20” Squats + 20” Down Ups + 20” Rest · FIN TABLA
+
+‹WOD› **WOD A** · `Rondas` · `TC 12'`
+
+- (i) Intensidad alta
+- ▌3 rondas
+  - **300** mts Run {armar pasillo con conos para no meterse en la clase de HIIT}
+  - **20** C2B/Pull Ups/T2B
+  - **20** One Arm DB Hang Power Snatch {10 c/l}
+- (i) Rest 6’/8’ entre WODs – la pausa debe ser completa antes de pasar al WOD siguiente
+
+‹WOD› **WOD B** · `Intervalos`
+
+- (i) Intensidad alta
+- (i) Objetivo
+  - **60/80/100** Burpees
+- ▌1' Work x 1' Rest · ALTERNO BLOQUE 1 Y BLOQUE 2 {x6}
+  - **15** Squats {1° - 3° - 5°}
+  - **MAX** Objetivo
+  - **10** Step Box {2° - 4° - 6°}
+  - **MAX** Objetivo
+
+#### 2027-01-13
+
+Clases con contenido: ‹WOD›
+- Warm Up de todas las clases del día: MOVILIDAD - 2 RONDAS · - 10 Activaciones de muñeca · - 10 Rotación de Tronco (5 c/l) · - 10 Movilidad de Cadera, 90 a 90 (5 c/l) · - 10 Espinales Nados Cortos · - 10 Sentadillas Laterales (5 c/l) · TABLA GRILLA · 4 RONDAS | 4 RONDAS | 4 RONDAS · WOD A | WOD B | WOD C · 20” KB Lunges + 20” KB Kang Squat + 20” DU o SU + 20” Rest | 20” Bike + 20” Step Box + 20” Push Press (con disco) + 20” Rest | 20” Walk Out + 20” PGU + 20” Skipping + 20” Rest · FIN TABLA
+
+‹WOD› **WOD** · `OTM` · `x 28` `Alterno`
+
+- (i) 19.30 HS
+- ▌Minuto 1
+  - **3/4/5** Wall Walk
+- ▌Minuto 2
+  - **9/12/15** Single DB/KB Box Step Over
+- ▌Minuto 3
+  - **3/4/5** Power Clean
+- ▌Minuto 4
+  - **9/12/15** Burpees
+- ▌Minuto 5
+  - **1/2/3** Escaleras Chicas
+- ▌Minuto 6
+  - **15/18/21** Wall Ball
+- ▌Minuto 7
+  - Rest
+
+#### 2027-01-15
+
+Clases con contenido: ‹WOD›
+- Warm Up de todas las clases del día: MOVILIDAD - 2 RONDAS · - 10 Activaciones de muñeca · - 10 Rotación de Tronco (5 c/l) · - 10 Movilidad de Cadera, 90 a 90 (5 c/l) · - 10 Espinales Nados Cortos · - 10 Sentadillas Laterales (5 c/l) · 3 RONDAS - c/u · - 4 Deadlift · - 3 Hang Power Clean · - 2 Push Jerk · - 1 Thrusters · - 6 Box Jump · - 20 Jumping Jacks
+
+‹WOD› **WOD** · `Rondas` · `TC 25' / 30'`
+
+- (i) Armar todo para hacer en sector de clases de HIIT
+- ▌1 ronda
+  - **60** HR Push Ups {Dividen como quieren}
+  - **36** Deadlift {Dividen como quieren} [50 kg]
+- ▌2 rondas
+  - **30** Burpees {Dividen como quieren}
+  - **18** Hang Power Clean {Dividen como quieren} [30 kg]
+- ▌3 rondas
+  - **20** Box Jump {Dividen como quieren}
+  - **12** Push Jerk {Dividen como quieren} [30 kg]
+- ▌4 rondas
+  - **15** Single DB Burpee Box Step Over {Dividen como quieren | DB sobre el hombro}
+  - **9** Thrusters {Dividen como quieren} [30 kg]
+- tabla de pesos: Deadlift | Hang Power Clean | Push Jerk / Thrusters
+
+### SEMANA 3 (2027-01-18)
+
+#### 2027-01-18
+
+Clases con contenido: ‹WOD›
+- Warm Up de todas las clases del día: MOVILIDAD - 2 RONDAS · - 10 Walk Out · - 10 Tabla Montaña · - 10 Movilidad de Cadera, 90 a 90 (5 c/l) · - 10 Plancha Superman · - 10 Buenos Días · TABLA GRILLA · WOD A | WOD B · 1’30” x 3 | 1’30” x 4 · 2 Deadlift + 2 Hang Power Clean + 2 Front Squat + 2 Push Jerk + 10 Thrusters con Medball | 4 Dominadas Escapulares + 8 Balanceos + 4 DB Devil Press + 8 V Ups · FIN TABLA
+
+‹WOD› **WOD A** · `For time`
+
+- ▌Parte 1 `TC 6'`
+  - **1 A 5** El objetivo es trabajar con una barra intermedia/pesada, elegir en base al push jerk
+  - Deadlift
+  - Hang Power Clean
+  - Front Squat
+  - Hang Squat Clean
+  - Push Jerk
+- (¶) Mujeres: 25/30/35/40/45
+- (i) Hombres: 30/40/50/60/70 (también pueden usar las cargas intermedias que salten de 5 kg)
+- ▌Parte 2 `TC 6'`
+- ▌For time · las repeticiones van en base a la cantidad que logre meter en los primeros 3 minutos
+  - **80/100/120** Wall Ball
+- (i) Rest 6’/8’ entre WODs – la pausa debe ser completa antes de pasar al WOD siguiente
+- ⚠ Línea mostrada como texto libre: "MUJERES: 25/30/35/40/45"
+
+‹WOD› **WOD B**
+
+- ▌10 A 1 {TC: 12'}
+  - T2B/t2c {Buscar recorrido completo, no realizar K2C}
+  - Single DB Devil Press {Total}
+
+#### 2027-01-20
+
+Clases con contenido: ‹WOD›
+- Warm Up de todas las clases del día: MOVILIDAD - 2 RONDAS · - 10 Activaciones de muñeca · - 10 Rotación de Tronco (5 c/l) · - 10 Movilidad de Cadera, 90 a 90 (5 c/l) · - 10 Espinales Nados Cortos · - 10 Sentadillas Laterales (5 c/l) · TABLA GRILLA · 4 RONDAS | 4 RONDAS | 4 RONDAS · WOD A | WOD B | WOD C · 20” KB Step Box + 20” Walk Out + 20” Push Ups Negativas + 20” Rest | 20” Bike + 20” Push Ups Negativas + 20” Sprawl + 20” Rest | 20” Skipping + 20” Jumping Jacks + 20” Thrusters con disco + 20” Rest · FIN TABLA
+
+‹WOD› **WOD**
+
+- (i) 19.30 HS
+  - **2'** Work x 2' Work x 2' Work x 2' Rest {x4}
+  - El ideal es que al completar cada bloque quede una pausa de 30"/40" {Salvo en el bloque C}
+  - Elegir un rango de repeticiones que permita eso
+- ▌Bloque A
+  - **12/14/16** Single DB/KB Front Rack Lunges {total}
+  - **2/3/4** Wall Walk
+- ▌Bloque B
+  - **12/14/16** Box Jump
+  - **2/3/4** Power Clean and Jerk {Pesado}
+- ▌Bloque C
+  - **300** mts Run
+
+#### 2027-01-22
+
+Clases con contenido: ‹WOD›
+- Warm Up de todas las clases del día: MOVILIDAD - 2 RONDAS · - 10 Activaciones de muñeca · - 10 Rotación de Tronco (5 c/l) · - 10 Movilidad de Cadera, 90 a 90 (5 c/l) · - 10 Espinales Nados Cortos · - 10 Sentadillas Laterales (5 c/l) · 3 RONDAS – PARA APROXIMAR AL PESO DEL WOD · - 3 Hang Power Clean · - 2 Front Squat · - 1 Thruster · - 5 Burpees · - 10 Balanceos
+
+‹WOD› **WOD** · `Rondas` · `TC 25' / 30'`
+
+- Tu peso: R1 25 · R2 30 · R3 35
+- (i) Armar todo para hacer mitad en sector HIIT y mitad en sector jaula
+- ▌3 rondas
+- [grilla]  | #1° | **300** mts Run | #2° | **300** mts Run | #3° | **300** mts Run // Pull Ups / T2B / T2C | #10 |  | #10 |  | #10 |  // Burpees | #10 |  | #10 |  | #10 |  // Front Squat | #10 |  | #8 |  | #6 |  // Pull Ups / T2B / T2C | #8 |  | #8 |  | #8 |  // Burpees | #8 |  | #8 |  | #8 |  // Hang Power Clean | #8 |  | #6 |  | #4 |  // Pull Ups / T2B / T2C | #6 |  | #6 |  | #6 |  // Burpees | #6 |  | #6 |  | #6 |  // Thrusters | #6 |  | #4 |  | #2 | 
+- tabla de pesos: #1° | #2° | #3°
+
+### SEMANA 4 (2027-01-25)
+
+⚠ ERROR: La fecha 27/1 está repetida (también en la línea 430)
+
+⚠ ERROR: La fecha 29/1 está repetida (también en la línea 472)
+
+⚠ ERROR: La fecha 29/1 está repetida (también en la línea 472)
+
+⚠ 29/1: "B) WOD" está vacío
+
+⚠ 27/1 cae en la misma semana que "SEMANA 4" pero está bajo "SEMANA 5"
+
+⚠ 29/1 cae en la misma semana que "SEMANA 4" pero está bajo "SEMANA 5"
+
+⚠ 29/1 cae en la misma semana que "SEMANA 4" pero está bajo "SEMANA 5"
+
+⚠ 31/1 cae en la misma semana que "SEMANA 4" pero está bajo "SEMANA 5"
+
+#### 2027-01-25
+
+Clases con contenido: ‹WOD›
+- Warm Up de todas las clases del día: MOVILIDAD - 2 RONDAS · - 10 Walk Out · - 10 Tabla Montaña · - 10 Movilidad de Cadera, 90 a 90 (5 c/l) · - 10 Plancha Superman · - 10 Buenos Días · 3 RONDAS · - 2 Clean Deadlift · - 2 Hang Clean Pull · - 2 Hang Power Clean · - 2 Front Squat
+
+‹WOD› **WOD** · `OTM`
+
+- (i) Máximo 5 personas por estación
+- (i) Worktech - clean
+- ▌OT2M x 5 {10'}
+- (i) Trabajar hasta un 80/90% del siguiente complex
+  - **1** Power Clean
+  - **1** Hang Squat Clean
+  - **1** Squat Clean
+  - **1** Front Squat
+- ▌OTM x 20 · el objetivo es que queden al menos 20" de descanso `Alterno`
+  - **1** o 2 "Barbell Complex" {70%}
+  - **4/6/8** Burpee Pull Ups o 8/10/12 Burpee Target
+  - **12/14/16** One Arm DB Hang Clean and Jerk {total}
+  - **20/25/30** Squats
+
+#### 2027-01-27
+
+Clases con contenido: ‹WOD›
+- Warm Up de todas las clases del día: MOVILIDAD - 2 RONDAS · - 10 Walk Out · - 10 Tabla Montaña · - 10 Movilidad de Cadera, 90 a 90 (5 c/l) · - 10 Plancha Superman · - 10 Buenos Días · TABLA GRILLA · 4 RONDAS | 4 RONDAS · WOD A | WOD B · 20” Medball Thrusters + 20” Hang DB/KB Snatch + 20” Step Box + 20” Rest | 20” Push Jerk + 20” Balanceos + 20” Push Ups Negativas + 20” Rest · FIN TABLA
+
+‹WOD› **WOD A** · `OTM` · `OT3M` `OT4M` `OT5M`
+
+- (i) Intensidad alta
+  - **10/15/20** Wall Ball
+  - **10/15/20** Box Jump
+  - **20/20/20** One Arm DB/KB Snatch {total}
+  - **10/15/20** Box Jump
+  - **10/15/20** Wall Ball
+- (i) Rest 6’/8’ entre WODs – la pausa debe ser completa antes de pasar al WOD siguiente
+
+‹WOD› **WOD B** · `OTM` · `OT3M` `OT4M` `OT5M`
+
+- (i) Intensidad alta
+  - **10/15/20** Stoh
+  - **10/15/20** HR Push Ups
+  - **4/6** BMU o 10/12 Pull Ups
+  - **10/15/20** HR Push Ups
+  - **10/15/20** Stoh
+
+#### 2027-01-29
+
+Clases con contenido: ‹WOD›
+- Warm Up de todas las clases del día: MOVILIDAD - 2 RONDAS · - 10 Walk Out · - 10 Rotación de Tronco (5 c/l) · - 10 Movilidad de Cadera, 90 a 90 (5 c/l) · - 10 Espinales Nados Cortos · - 10 Sentadillas Laterales (5 c/l) · TABLA GRILLA · 4 RONDAS | 4 RONDAS · AMRAP 1 | AMRAP 2 · 20” KB Goblet Squat + 20” KB Press + 20” Push Ups Negativas + 20” Rest | 20” Deadlift + 20” Hang Power Clean + 20” Sprawl + 20” Rest · FIN TABLA
+
+‹WOD› **WOD A** · `For time` · `TC 12'`
+
+- (i) Intensidad alta
+- (i) 19.30 HS
+  - 1 A 10
+  - Double DB/KB Thrusters {Pesado}
+  - Burpees Over DB/KBs
+- ▌AMRAP tiempo restante
+  - **1** Escalera Chica
+  - **15** Squats
+- (i) Rest 4’/6’ entre WODs – la pausa debe ser completa antes de pasar al WOD siguiente
+
+‹WOD› **WOD B** · `For time` · `TC 12'`
+
+- (i) Intensidad alta
+  - 1 A 10
+  - Deadlift
+  - Hang Power Clean
+  - HSPU
+- ▌AMRAP tiempo restante
+  - **1** Escalera Grande
+  - **15** Squats
+
+#### 2027-01-31
+
+Clases con contenido: ‹WOD›
+- Warm Up de todas las clases del día: 3 RONDAS · 20” Work x 10” Rest · - Tabla Montaña Isométrica · - Plancha con Rotación de Tronco · - Sentadilla Lateral · 3 RONDAS C/U, FORMATO RELEVO – PARA APROXIMAR A LA INTENSIDAD Y AL PESO DEL WOD · - 5 Pull Ups/T2B · - 4 Burpees · - 3 Front Squat · - 2 Hang Squat Clean · - 1 Cluster
+
+‹WOD› **PARTNER WOD** · `Rondas` · `Partner` `TC 35'`
+
+- ▌3 rondas
+  - **60** DU o SU {Dividen como quieren}
+  - **20** Pull Ups/T2B {Dividen como quieren}
+  - **20** Box Jump Over {Dividen como quieren}
+  - **20/16/12** Synchro Front Squat/Double DB/KB Front Squat [R1 25 · R2 30 · R3 35]
+  - **40** DU o SU {Dividen como quieren}
+  - **16** Pull Ups/T2B {Dividen como quieren}
+  - **16** Burpees {Dividen como quieren}
+  - **16/12/8** Synchro Hang Squat Clean/Double DB/KB Hang Squat Clean [R1 25 · R2 30 · R3 35]
+  - **20** DU o SU {Dividen como quieren}
+  - **12** Pull Ups/T2B {Dividen como quieren}
+  - **12** Lateral Burpee Box Jump Over {Dividen como quieren}
+  - **12/8/4** Synchro Clusters/Double DB/KB Clusters [R1 25 · R2 30 · R3 35]
+- (i) Pueden cambiar de elemento las veces que quieran
+- tabla de pesos: #1° | #2° | #3°
+
 ## 98. Caso sintético Diciembre 2026 · regla de estilo por contenido
 
 ### SEMANA 3 (2026-12-14)
@@ -1100,6 +1434,111 @@ En tablas y grillas cada celda muestra su estilo, decidido por su contenido (nun
   - **5** Deadlift [50 kg]
   - **10** Thrusters [25 kg]
 - tabla de pesos: Deadlift | Thrusters
+
+## 99. Caso sintético de clases Enero 2027
+
+### SEMANA 1 (2027-01-04)
+
+⚠ 9/1: "WORKOUT B - AMRAP 6'" no dice de qué clase es: quedó compartido (WOD y ATHX)
+
+#### 2027-01-04
+
+Clases con contenido: ‹WOD + ATHX›
+- Warm Up compartido ‹WOD + ATHX›: MOVILIDAD · 2 RONDAS · - 10 Cat Cow · - 8 c/l World's Greatest Stretch
+- Warm Up ‹WOD›: TABLA GRILLA · TITULO | ACTIVACIÓN · WOD A | WOD B · 2 RONDAS + 8 Air Squats + 6 Ring Rows | 3 RONDAS + 5 Burpees + 10 KB Swing · FIN TABLA
+- Warm Up ‹ATHX›: ACTIVACIÓN · 2 RONDAS · - 200 mts Run · - 10 Good Mornings
+
+‹WOD› **WOD A** · `AMRAP` · `12'`
+
+  - **10** Power Clean [R1 25 · R2 30 · R3 35 · R4 40]
+  - **12** Box Jump
+  - **14** T2B/K2C
+- (i) Rest 8' entre WODs / Workouts
+- tabla de pesos: #1º | #2º | #3º | #4º
+
+‹WOD› **WOD B** · `For time` · `TC 10'`
+
+- ▌21 · 15 · 9
+  - Thrusters
+  - Pull Ups
+
+‹ATHX› **WORKOUT A** · `For time` · `TC 18'`
+
+- (i) Rest 2' entre rondas
+- ▌4 rondas
+  - **500** mts Row
+  - **20** Sandbag Lunges
+  - **10** Deadlift
+- (i) Rest 8' entre WODs / Workouts
+
+‹ATHX› **WORKOUT B** · `OTM` · `12'`
+
+- ▌Min 1
+  - **12** Cal Bike
+- ▌Min 2
+  - **8** Front Squat [R1 35 · R2 40 · R3 45 · R4 50]
+- tabla de pesos: #1º | #2º | #3º | #4º
+
+#### 2027-01-06
+
+Clases con contenido: ‹WOD + ATHX›
+- Warm Up compartido ‹WOD + ATHX›: - 400 mts Run
+- Warm Up ‹ATHX›: ACTIVACIÓN ATHX · - 10 Scap Pull Ups
+- Warm Up compartido ‹WOD + ATHX›: MOVILIDAD GENERAL · - 1' Couch Stretch c/l
+
+‹WOD› **WOD A** · `For time` · `TC 15'`
+
+  - **50** Wall Ball
+  - **40** Cal Row
+- (i) Rest 6' entre WODs
+
+‹WOD› **WOD B** · `AMRAP` · `8'`
+
+  - **8** Burpees
+  - **10** Snatch
+
+‹ATHX› **WORKOUT A** · _«Motor»_ · `AMRAP` · `20'`
+
+  - **400** mts Run
+  - **20** Dumbbell Snatch
+  - **12** Squat Clean [35 kg]
+- tabla de pesos «Squat Clean»: (una columna)
+
+#### 2027-01-08
+
+Clases con contenido: ‹WOD›
+- Warm Up de todas las clases del día: - 10 Jumping Jacks
+
+‹WOD› **PARTNER WOD** · `For time` · `Partner` `TC 30'`
+
+  - **100** Wall Ball
+  - **80** Cal Row
+
+#### 2027-01-09
+
+Clases con contenido: ‹WOD + ATHX›
+- Warm Up de todas las clases del día: - 5 Inchworm
+
+‹WOD› **WOD A** · `AMRAP` · `10'`
+
+  - **10** Air Squats
+
+‹WOD + ATHX› **WORKOUT B** · `AMRAP` · `6'`
+
+  - **6** Devil Press
+
+‹ATHX› **WORKOUT A** · `For time`
+
+  - **30** Burpees
+
+#### 2027-01-10
+
+Clases con contenido: ‹WOD + ATHX›
+
+‹WOD + ATHX› **PARTNER WORKOUT** · `AMRAP` · `Partner` `30'`
+
+  - **20** Synchro Burpees
+  - **400** mts Run
 
 ## 99. Caso sintético Diciembre 2026
 

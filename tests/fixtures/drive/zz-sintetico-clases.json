@@ -1,0 +1,466 @@
+{
+ "ok": true,
+ "generatedAt": "2026-12-27T12:00:00.000Z",
+ "docs": [
+  {
+   "id": "doc-clases",
+   "name": "99. Caso sintético de clases Enero 2027",
+   "updated": "2026-12-27T12:00:00.000Z",
+   "url": "",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "SEMANA 1",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "4/1",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "WARM UP",
+     "level": 0
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "MOVILIDAD",
+       ""
+      ],
+      [
+       "WOD",
+       "ATHX"
+      ],
+      [
+       "2 RONDAS\n10 Cat Cow\n8 c/l World's Greatest Stretch",
+       ""
+      ]
+     ]
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "ACTIVACIÓN",
+       "",
+       ""
+      ],
+      [
+       "WOD A",
+       "WOD B",
+       "ATHX"
+      ],
+      [
+       "2 RONDAS\n8 Air Squats\n6 Ring Rows",
+       "3 RONDAS\n5 Burpees\n10 KB Swing",
+       "2 RONDAS\n200 mts Run\n10 Good Mornings"
+      ]
+     ]
+    },
+    {
+     "t": "li",
+     "text": "WODs / ATHX WORKOUTs",
+     "level": 0
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "WOD A – AMRAP 12'",
+       "ATHX - WORKOUT A – Rest 2' entre rondas - FOR TIME - TC 18'"
+      ],
+      [
+       "10 Power Clean*\n12 Box Jump\n14 T2B/K2C",
+       "4 RONDAS\n500 mts Row\n20 Sandbag Lunges\n10 Deadlift"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Rest 8' entre WODs / Workouts",
+     "bold": true
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "WOD B",
+       "ATHX - WORKOUT B"
+      ],
+      [
+       "FOR TIME - TC 10'\n21 - 15 - 9\nThrusters\nPull Ups",
+       "OTM 12'\nMIN 1: 12 Cal Bike\nMIN 2: 8 Front Squat*"
+      ]
+     ]
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "WOD A",
+       "1º",
+       "2º",
+       "3º",
+       "4º",
+       "ATHX WORKOUT B",
+       "1º",
+       "2º",
+       "3º",
+       "4º"
+      ],
+      [
+       "Mujeres principiante",
+       "20",
+       "25",
+       "30",
+       "35",
+       "Mujeres principiante",
+       "30",
+       "35",
+       "40",
+       "45"
+      ],
+      [
+       "Mujeres intermedio",
+       "25",
+       "30",
+       "35",
+       "40",
+       "Mujeres intermedio",
+       "35",
+       "40",
+       "45",
+       "50"
+      ],
+      [
+       "Mujeres avanzado",
+       "30",
+       "35",
+       "40",
+       "45",
+       "Mujeres avanzado",
+       "40",
+       "45",
+       "50",
+       "55"
+      ],
+      [
+       "Mujeres Rx",
+       "35",
+       "40",
+       "45",
+       "50",
+       "Mujeres Rx",
+       "45",
+       "50",
+       "55",
+       "60"
+      ],
+      [
+       "Hombres principiante",
+       "40",
+       "45",
+       "50",
+       "55",
+       "Hombres principiante",
+       "50",
+       "55",
+       "60",
+       "65"
+      ],
+      [
+       "Hombres intermedio",
+       "45",
+       "50",
+       "55",
+       "60",
+       "Hombres intermedio",
+       "55",
+       "60",
+       "65",
+       "70"
+      ],
+      [
+       "Hombres avanzado",
+       "50",
+       "55",
+       "60",
+       "65",
+       "Hombres avanzado",
+       "60",
+       "65",
+       "70",
+       "75"
+      ],
+      [
+       "Hombres Rx",
+       "55",
+       "60",
+       "65",
+       "70",
+       "Hombres Rx",
+       "65",
+       "70",
+       "75",
+       "80"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "text": "6/1",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "A) WARM UP",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "400 mts Run",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "ACTIVACIÓN ATHX",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "10 Scap Pull Ups",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "MOVILIDAD GENERAL",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "1' Couch Stretch c/l",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "B) WODs",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "WOD A – FOR TIME – TC 15'",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "50 Wall Ball",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "40 Cal Row",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "Rest 6' entre WODs",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "WOD B - AMRAP 8'",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "8 Burpees",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "10 Snatch",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "C) ATHX WORKOUTs",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "WORKOUT A – \"Motor\" – AMRAP 20'",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "400 mts Run",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "20 Dumbbell Snatch",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "12 Squat Clean",
+     "level": 0
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "ATHX - Squat Clean",
+       ""
+      ],
+      [
+       "Mujeres principiante",
+       "30"
+      ],
+      [
+       "Mujeres intermedio",
+       "35"
+      ],
+      [
+       "Mujeres avanzado",
+       "40"
+      ],
+      [
+       "Mujeres Rx",
+       "45"
+      ],
+      [
+       "Hombres principiante",
+       "50"
+      ],
+      [
+       "Hombres intermedio",
+       "55"
+      ],
+      [
+       "Hombres avanzado",
+       "60"
+      ],
+      [
+       "Hombres Rx",
+       "65"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "text": "8/1",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "A) WARM UP",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "10 Jumping Jacks",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "B) WOD",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "PARTNER WOD - FOR TIME - TC 30'",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "100 Wall Ball",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "80 Cal Row",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "9/1",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "A) WARM UP",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "5 Inchworm",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "B) WODs / ATHX WORKOUTs",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "ATHX – WORKOUT A – FOR TIME",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "30 Burpees",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "WOD A - AMRAP 10'",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "10 Air Squats",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "WORKOUT B - AMRAP 6'",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "6 Devil Press",
+     "level": 0
+    },
+    {
+     "t": "p",
+     "text": "10/1",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "B) WODs / ATHX WORKOUTs",
+     "bold": true
+    },
+    {
+     "t": "p",
+     "text": "PARTNER WORKOUT – AMRAP 30'",
+     "bold": true
+    },
+    {
+     "t": "li",
+     "text": "20 Synchro Burpees",
+     "level": 0
+    },
+    {
+     "t": "li",
+     "text": "400 mts Run",
+     "level": 0
+    }
+   ]
+  }
+ ]
+}

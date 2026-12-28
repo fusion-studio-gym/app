@@ -180,7 +180,7 @@ async function adminLogin(page,pw){
     await page.waitForSelector('.wod-hello');
     let home=await page.locator('.page-tabbed').innerText();
     assert.ok(/WOD de mañana · Miércoles 25\/11/i.test(home)); assert.ok(home.includes('Ver WOD'));
-    assert.ok(home.includes('El viernes 4/12 no hay clase.')); assert.ok(home.includes('Esta semana: 1 WOD'));
+    assert.ok(home.includes('El viernes 4/12 no hay clase.')); assert.ok(home.includes('Esta semana: 1 registro'));
     const av=await page.evaluate(()=>{ const c=getComputedStyle(document.querySelector('.nav-avatar')); return [c.backgroundColor,c.borderTopColor,c.color]; });
     assert.deepStrictEqual(av,['rgb(0, 0, 0)','rgb(43, 53, 224)','rgb(124, 134, 255)'],'avatar negro con borde azul');
     await shot(page,'wod-07-inicio-manana');
@@ -233,7 +233,8 @@ async function adminLogin(page,pw){
     await page.locator('button:has-text("Guardar registro")').first().click();
     await page.waitForTimeout(300);
     let logs=(await V(page,'wod_logs_f1_v1')).logs;
-    const la=logs['2026-11-25_A'];
+    const la=logs['2026-11-25_wod_A'];
+    assert.strictEqual(la.classId,'wod','cada registro guarda su clase');
     assert.deepStrictEqual([la.level,la.resultText,la.kgText,la.notes,la.feeling],['intermedio','132 reps','DL 80','Bien de ritmo',undefined]);
     // popup de un día anterior: registro viejo visible y registrar el WOD A olvidado
     await page.evaluate(()=>wodTab('reg')); await page.waitForTimeout(400);
@@ -274,7 +275,7 @@ async function adminLogin(page,pw){
     await page.locator('#wod-sheet-root button:has-text("Guardar registro")').click();
     await page.waitForTimeout(300);
     logs=(await V(page,'wod_logs_f1_v1')).logs;
-    assert.deepStrictEqual([logs['2026-11-23_A'].resultText,logs['2026-11-23_A'].level],['8 rondas','rx']);
+    assert.deepStrictEqual([logs['2026-11-23_wod_A'].resultText,logs['2026-11-23_wod_A'].level],['8 rondas','rx']);
     assert.strictEqual(logs['2026-11-23_B'].reps,54,'el registro viejo no se toca');
     await shot(page,'wod-10-popup');
     await page.evaluate(()=>wodCloseSheet());
@@ -285,7 +286,7 @@ async function adminLogin(page,pw){
     await noHScroll(page);
     await page.evaluate(()=>wodTab('home')); await page.waitForTimeout(300);
     home=await page.locator('.page-tabbed').innerText();
-    assert.ok(home.includes('Esta semana: 3 WODs')); assert.ok(/racha\s*1 semana/i.test(home));
+    assert.ok(home.includes('Esta semana: 3 registros')); assert.ok(/racha\s*1 semana/i.test(home));
     assert.deepStrictEqual(errors,[]);
     db=await page.evaluate(()=>window.__fakeDb); await page.close();
 
